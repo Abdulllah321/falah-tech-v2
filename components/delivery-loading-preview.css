@@ -1,0 +1,134 @@
+.deliveryLoadingPreview {
+  width: 100%;
+  min-width: 0;
+}
+
+.deliveryLoadingPreview .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.deliveryLoadingPreview .deliveryLoadingWindow {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: 18px;
+  width: calc(100% - 36px);
+  height: 246px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.deliveryLoadingPreview .ss-stage[data-layout="compact"] .deliveryLoadingWindow {
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  width: calc(100% - 28px);
+  height: 224px;
+}
+
+.deliveryLoadingPreview .deliveryLoadingWindowBody {
+  display: grid;
+  align-content: start;
+  padding: 8px 14px 12px;
+  background: var(--ss-canvas);
+}
+
+.deliveryLoadingPreview .deliveryLoadingWindow .ss-window__title,
+.deliveryLoadingPreview .deliveryLoadingWindow .ss-row__title {
+  font-family: var(--ss-font);
+}
+
+.deliveryLoadingPreview .deliveryLoadingRefresh {
+  display: inline-flex;
+  min-height: 30px;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border-radius: var(--ss-radius-sm);
+  background: var(--ss-accent-soft);
+  color: var(--ss-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  will-change: transform;
+  white-space: nowrap;
+}
+
+.deliveryLoadingPreview .deliveryLoadingRefreshIcon {
+  display: inline-flex;
+}
+
+.deliveryLoadingPreview .deliveryLoadingRefresh:has(.deliveryLoadingRefreshIcon[data-hover]),
+.deliveryLoadingPreview .deliveryLoadingRefresh:has(.deliveryLoadingRefreshIcon[data-pressed]) {
+  background: color-mix(in srgb, var(--ss-accent) 22%, white);
+}
+
+.deliveryLoadingPreview .deliveryLoadingRows {
+  display: grid;
+  height: 160px;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.deliveryLoadingPreview .deliveryLoadingRowGroup {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.deliveryLoadingPreview .ss-stage[data-layout="compact"] .deliveryLoadingRows {
+  height: 142px;
+}
+
+.deliveryLoadingPreview .deliveryLoadingWindow .ss-badge {
+  font-size: 12px;
+}
+
+.deliveryLoadingPreview .deliveryLoadingSlot {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-items: center;
+}
+
+.deliveryLoadingPreview .deliveryLoadingSlot > * {
+  grid-area: 1 / 1;
+}
+
+.deliveryLoadingPreview .deliveryLoadingSkeleton,
+.deliveryLoadingPreview .deliveryLoadingReal {
+  transition: opacity 160ms ease;
+}
+
+.deliveryLoadingPreview .deliveryLoadingReal {
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.deliveryLoadingPreview .deliveryLoadingSlot[data-ready] .deliveryLoadingSkeleton {
+  opacity: 0;
+}
+
+.deliveryLoadingPreview .deliveryLoadingSlot[data-ready] .deliveryLoadingReal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deliveryLoadingPreview .deliveryLoadingSlot:not([data-ready])::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.55),
+      transparent
+    );
+    content: "";
+    pointer-events: none;
+    transform: translateX(-100%);
+    animation: deliveryLoadingShimmer 1.5s linear infinite;
+  }
+
+  @keyframes deliveryLoadingShimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}

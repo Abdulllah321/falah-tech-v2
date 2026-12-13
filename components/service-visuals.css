@@ -1,0 +1,140 @@
+.serviceVisual {
+  position: relative;
+  overflow: hidden;
+  margin: 4px -30px 20px;
+}
+
+.ssv-stage .ss-stage {
+  overflow: hidden;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ssv-stage .ssv-window {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  width: 400px;
+  height: 224px;
+  border-radius: var(--ss-radius-window);
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ssv-stage .ssv-window-body {
+  background: var(--ss-canvas);
+}
+
+.ssv-stage .ssv-panel {
+  width: 320px;
+  max-width: 100%;
+  padding: 10px 12px;
+}
+
+.ssv-stage .ssv-heading {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ss-text);
+  font-family: var(--ss-font);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.ssv-stage .ssv-tabs {
+  margin-bottom: 3px;
+}
+
+.ssv-stage .ssv-tabs .ss-tabs__bar {
+  background: var(--ss-accent);
+}
+
+.ssv-stage .ssv-tabs .ss-tabs__tab[data-on] {
+  color: var(--ss-accent-text);
+}
+
+.ssv-stage .ssv-window .ss-badge {
+  font-size: 10px;
+}
+
+.service .serviceVisual + h3 {
+  margin-top: 18px;
+}
+
+.ssv-stage .ss-row__title {
+  font-family: var(--ss-font);
+}
+
+.ssv-stage .ss-roll {
+  color: inherit;
+}
+
+.ssv-stage .ss-window__title {
+  font-family: var(--ss-font);
+}
+
+.ssv-stage .ss-window__bar {
+  border-bottom-color: var(--ss-line);
+}
+
+.ssv-stage .ss-stage[data-layout="compact"] .ssv-window {
+  top: 22px;
+  left: 22px;
+  width: 354px;
+  height: 224px;
+}
+
+.ssv-stage .ss-stage[data-layout="compact"] .ssv-panel {
+  width: 284px;
+}
+
+.serviceVisual--detail {
+  overflow: visible;
+  margin: 0;
+}
+
+.ssv-stage--detail .ssv-window {
+  top: 32px;
+  left: 32px;
+  width: 760px;
+  height: 460px;
+}
+
+.ssv-stage--detail .ssv-window-body {
+  background: var(--ss-canvas);
+}
+
+.ssv-stage--detail .ssv-panel {
+  width: 600px;
+  padding: 16px 24px;
+}
+
+.ssv-stage--detail .ssv-moduleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ssv-stage--detail .ssv-moduleHead .ssv-tabs {
+  margin-bottom: 0;
+}
+
+.ssv-stage--detail .ss-stage[data-layout="compact"] .ssv-window {
+  top: 24px;
+  left: 24px;
+  width: 420px;
+  height: 380px;
+}
+
+.ssv-stage--detail .ss-stage[data-layout="compact"] .ssv-panel {
+  width: 310px;
+  padding: 10px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssv-stage .ssv-window,
+  .ssv-stage .ss-tabs__bar {
+    transition: none;
+  }
+}

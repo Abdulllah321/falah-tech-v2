@@ -1,0 +1,76 @@
+.relatedSystemPreview {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+.relatedSystemPreview .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.relatedSystemPreviewWindow {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: 22px;
+  width: calc(100% - 10px);
+  height: 190px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.relatedSystemPreviewWindowCompact {
+  inset-block-start: 14px;
+  inset-inline-start: 18px;
+  width: calc(100% - 10px);
+  height: 154px;
+}
+
+.relatedSystemPreview .ss-window__title,
+.relatedSystemPreview .ss-row__title {
+  font-family: var(--ss-font);
+}
+
+.relatedSystemPreviewBody {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 7px 12px 8px;
+  background: var(--ss-canvas);
+}
+
+.relatedSystemPreviewSummary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 6px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.relatedSystemPreviewSummary .ss-text {
+  color: var(--ss-text-strong);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.relatedSystemPreviewSummary .ss-badge {
+  flex: none;
+  font-size: 9px;
+}
+
+.relatedSystemPreviewRows {
+  display: grid;
+  gap: 2px;
+}
+
+.relatedSystemPreviewRows .ss-row {
+  min-width: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--ss-line-faint);
+}
+
+.relatedSystemPreviewRows .ss-row:last-child {
+  box-shadow: none;
+}
