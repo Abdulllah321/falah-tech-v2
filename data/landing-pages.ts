@@ -196,7 +196,7 @@ export const servicePages: ServiceLandingPageEntry[] = [
     related: [
       {
         title: "Selected work",
-        href: "/#work",
+        href: "/work",
         description: "Explore systems and tools built for operational teams.",
       },
       {

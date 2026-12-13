@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { type LookTokens, Stage } from "../kit/stage";
 import type { Act } from "../kit/act";
 import { Bar, Window, Text } from "../kit/window";
@@ -10,6 +9,7 @@ import { Badge } from "../kit/controls/Badge";
 import { Tabs } from "../kit/controls/Tabs";
 import { Roll } from "../kit/motion/Roll";
 import type { ServiceVisualKind } from "@/data/landing-pages";
+import { useSiteMotionPaused } from "@/components/use-site-motion-paused";
 import "./service-visuals.css";
 
 type WorkflowState = { phase: number };
@@ -121,22 +121,6 @@ async function engineeringDetailSequence(a: Act<EngineeringState>) {
   await a.wait(2500);
   await a.set({ completed: 4 });
   await a.wait(2500);
-}
-
-function useSiteMotionPaused() {
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const body = document.body;
-    const update = () => setPaused(body.classList.contains("motion-paused"));
-    update();
-
-    const observer = new MutationObserver(update);
-    observer.observe(body, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  return paused;
 }
 
 function WorkflowVisual({

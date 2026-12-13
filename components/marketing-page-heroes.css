@@ -1,0 +1,351 @@
+.pageHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 83% 42%, rgba(20, 184, 166, 0.12), transparent 31%),
+    radial-gradient(circle at 8% 94%, rgba(248, 239, 191, 0.48), transparent 26%),
+    var(--paper);
+}
+
+.pageHeroDiscuss {
+  background:
+    radial-gradient(circle at 16% 35%, rgba(248, 239, 191, 0.58), transparent 27%),
+    radial-gradient(circle at 84% 52%, rgba(20, 184, 166, 0.1), transparent 31%),
+    var(--paper);
+}
+
+.pageHero::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -210px;
+  inset-inline-end: -145px;
+  width: 410px;
+  height: 410px;
+  border: 1px solid rgba(20, 184, 166, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 46px rgba(20, 184, 166, 0.025),
+    0 0 0 92px rgba(20, 184, 166, 0.018);
+  content: "";
+  pointer-events: none;
+}
+
+.pageHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(28px, 4.8vw, 58px);
+  align-items: center;
+  padding-block: 56px 64px;
+}
+
+.pageHeroCopy {
+  min-width: 0;
+}
+
+.pageHeroCopy > * {
+  animation: pageHeroEnter 300ms var(--ease) both;
+}
+
+.pageHeroCopy > h1 {
+  max-width: 700px;
+  font-size: clamp(3rem, 5.4vw, 5.5rem);
+  line-height: 0.98;
+  animation-delay: 100ms;
+}
+
+.pageHeroCopy > p {
+  max-width: 560px;
+  margin-top: 21px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+  animation-delay: 200ms;
+}
+
+.pageHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 27px;
+  animation-delay: 300ms;
+}
+
+.pageHeroActions .btn {
+  gap: 10px;
+}
+
+.pageHeroActions .btn span {
+  font-size: 1.15em;
+  line-height: 1;
+  transition: transform 220ms var(--ease);
+}
+
+.pageHeroActions .btn:hover span {
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .pageHeroActions .btn:hover span {
+  transform: translateX(-3px);
+}
+
+.pageHeroTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  animation-delay: 400ms;
+}
+
+.pageHeroTags li {
+  padding: 6px 10px;
+  border: 1px solid rgba(19, 41, 43, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  color: #435958;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.pageHeroScene {
+  width: 100%;
+  min-width: 0;
+}
+
+.marketingHeroScene {
+  width: 100%;
+  min-width: 0;
+}
+
+.marketingHeroStage .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.marketingSceneWindow {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline-start: 32px;
+  width: 656px;
+  height: 470px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.marketingSceneBody {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 14px 22px 12px;
+  background: var(--ss-canvas);
+}
+
+.marketingSceneHeader {
+  display: grid;
+  gap: 5px;
+  margin-block-end: 10px;
+  padding-inline-start: 10px;
+}
+
+.marketingSceneHeading {
+  color: var(--ss-text-strong);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.marketingSceneSubheading {
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.marketingSceneRows {
+  display: grid;
+  min-height: 0;
+  flex: 0 0 300px;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.marketingSceneRowGroup {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.marketingSceneSlot {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-items: center;
+}
+
+.marketingSceneSlot > * {
+  grid-area: 1 / 1;
+}
+
+.marketingSceneSkeleton,
+.marketingSceneReal {
+  transition: opacity 160ms ease;
+}
+
+.marketingSceneReal {
+  min-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.marketingSceneDetail {
+  overflow: hidden;
+  color: var(--ss-text);
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.marketingSceneBadgeSlot {
+  justify-items: end;
+}
+
+.marketingSceneSlot[data-ready] .marketingSceneSkeleton {
+  opacity: 0;
+}
+
+.marketingSceneSlot[data-ready] .marketingSceneReal {
+  opacity: 1;
+}
+
+.marketingSceneWindow-discussion .marketingSceneBody {
+  background: #fbfcfa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketingSceneSlot:not([data-ready]) .marketingSceneSkeleton {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .marketingSceneSlot:not([data-ready]) .marketingSceneSkeleton::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.55),
+      transparent
+    );
+    content: "";
+    pointer-events: none;
+    transform: translateX(-100%);
+    animation: marketingSceneShimmer 1.5s linear infinite;
+  }
+
+  @keyframes marketingSceneShimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@keyframes pageHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 980px) {
+  .pageHeroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 48px 56px;
+  }
+
+  .pageHeroCopy > h1 {
+    max-width: 820px;
+    font-size: clamp(3rem, 7.5vw, 5.2rem);
+  }
+
+  .pageHeroCopy > p {
+    max-width: 680px;
+  }
+
+  .pageHeroScene {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .pageHeroGrid {
+    gap: 25px;
+    padding-block: 42px 48px;
+  }
+
+  .pageHeroCopy > h1 {
+    font-size: clamp(2.65rem, 10.2vw, 4rem);
+  }
+
+  .pageHeroCopy > p {
+    margin-top: 17px;
+    font-size: 0.96rem;
+  }
+
+  .pageHeroActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .pageHeroActions .btn {
+    width: 100%;
+  }
+
+  .pageHeroScene {
+    width: calc(100% + 28px);
+    max-width: none;
+    margin-inline: -14px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneWindow {
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    width: 500px;
+    height: 420px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneBody {
+    padding: 12px 170px 12px 12px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneRows {
+    flex: 1 1 0;
+    margin-block-end: 32px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneHeader {
+    gap: 4px;
+    margin-block-end: 5px;
+    padding-inline-start: 8px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneHeading {
+    font-size: 13px;
+  }
+
+  .marketingHeroScene .ss-stage[data-layout="compact"] .marketingSceneSubheading {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageHeroActions .btn span {
+    transition: none;
+    transform: none;
+  }
+}
+
+body.motion-paused .pageHeroCopy > * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { type LookTokens, Stage } from "@/kit/stage";
 import type { Act } from "@/kit/act";
 import { Window, Text } from "@/kit/window";
@@ -8,6 +7,7 @@ import { Row } from "@/kit/parts/Row";
 import { Check } from "@/kit/parts/Check";
 import { Badge } from "@/kit/controls/Badge";
 import { Roll } from "@/kit/motion/Roll";
+import { useSiteMotionPaused } from "@/components/use-site-motion-paused";
 import "./banking-operations-visual.css";
 
 type BankingActivityState = {
@@ -55,22 +55,6 @@ async function bankingActivitySequence(a: Act<BankingActivityState>) {
   await a.wait(2000);
   await a.set({ reportReady: true });
   await a.wait(2400);
-}
-
-function useSiteMotionPaused() {
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const body = document.body;
-    const update = () => setPaused(body.classList.contains("motion-paused"));
-    update();
-
-    const observer = new MutationObserver(update);
-    observer.observe(body, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  return paused;
 }
 
 export function BankingOperationsVisual() {

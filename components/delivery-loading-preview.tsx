@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { RotateCw } from "lucide-react";
 import { Badge } from "@/kit/controls/Badge";
 import { type Act } from "@/kit/act";
@@ -9,6 +9,7 @@ import { Stage, type LookTokens } from "@/kit/stage";
 import { useReducedMotion } from "@/kit/reduced-motion";
 import { Bar, Text, Window } from "@/kit/window";
 import { Row } from "@/kit/parts/Row";
+import { useSiteMotionPaused } from "@/components/use-site-motion-paused";
 import "./delivery-loading-preview.css";
 
 type DeliveryPlanState = { readyRows: number };
@@ -84,22 +85,6 @@ async function deliveryLoadingSequence(a: Act<DeliveryPlanState>) {
     a.layout === "compact" ? cursorHome.compact : cursorHome.wide,
     { duration: 500 },
   );
-}
-
-function useSiteMotionPaused() {
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const body = document.body;
-    const update = () => setPaused(body.classList.contains("motion-paused"));
-    update();
-
-    const observer = new MutationObserver(update);
-    observer.observe(body, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  return paused;
 }
 
 function DeliverySkeletonSlot({

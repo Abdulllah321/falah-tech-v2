@@ -132,7 +132,7 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
                 <h1>{page.title}</h1>
                 <p>{page.intro}</p>
                 <div className="detailActions">
-                  <a className="btn btnPrimary" href="#contact">
+                  <a className="btn btnPrimary" href="/contact#contact">
                     Discuss a project
                   </a>
                   <a className="btn btnOutline" href={categoryHref}>
