@@ -60,11 +60,11 @@ export function RelatedSystemPreview() {
         {(_state, _rect, layout) => {
           const workflows =
             layout === "compact"
-              ? ["Member profiles", "Payments and renewals"]
+              ? ["Workflow automation", "Roles and permissions"]
               : [
-                  "Member profiles",
-                  "Payments and renewals",
-                  "Branch and role access",
+                  "Workflow automation",
+                  "Roles and permissions",
+                  "Dashboards and sync",
                 ];
 
           return (

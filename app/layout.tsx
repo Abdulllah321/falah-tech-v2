@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+import { LenisProvider } from "@/components/lenis-provider";
 import "./globals.css";
 
 const siteUrl = "https://www.falah-tech.com";
@@ -88,6 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <LenisProvider />
         {children}
         <Script src="/site.js" strategy="afterInteractive" />
       </body>

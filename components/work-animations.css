@@ -1,0 +1,747 @@
+/* ========================================================================== */
+/* 1. Falah Tech Ripple Reveal (concentric SVG circles + clip-path handoff)   */
+/* ========================================================================== */
+.ftRippleWrap {
+  position: relative;
+  overflow-x: clip;
+}
+
+.falahtech-pinned {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 76svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 5rem 2rem;
+  overflow: hidden;
+  background: var(--paper);
+  text-align: center;
+}
+
+.falahtech-pinned h2 {
+  position: relative;
+  z-index: 2;
+  max-width: min(82vw, 820px);
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+.falahtech-pinned p {
+  position: relative;
+  z-index: 2;
+  max-width: 38rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.falahtech-pinned .eyebrow {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.ftRippleHint {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.75rem;
+  padding: 7px 14px;
+  border: 1px solid rgba(19, 41, 43, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--tealDark);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.falahtech-reveal-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.falahtech-reveal-layers circle:nth-child(1) {
+  fill: #102b2f;
+}
+.falahtech-reveal-layers circle:nth-child(2) {
+  fill: #ddf7f0;
+}
+.falahtech-reveal-layers circle:nth-child(3) {
+  fill: #ffffff;
+}
+.falahtech-reveal-layers circle:nth-child(4) {
+  fill: #087f73;
+}
+.falahtech-reveal-layers circle:nth-child(5) {
+  fill: #e7f9f4;
+}
+.falahtech-reveal-layers circle:nth-child(6) {
+  fill: #2dd4bf;
+}
+.falahtech-reveal-layers circle:nth-child(7) {
+  fill: #ffffff;
+}
+
+.falahtech-reveal {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background: #ffffff;
+  will-change: clip-path;
+}
+
+/* ========================================================================== */
+/* 2. Falah Tech Snake Timeline (scrubbed SVG curve + elastic split words)    */
+/* ========================================================================== */
+.falahtech-timeline {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 36px;
+  border: 1px solid rgba(19, 41, 43, 0.08);
+  border-radius: 28px;
+  background: #ffffff;
+}
+
+.falahtech-timeline-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.falahtech-timeline-track,
+.falahtech-timeline-progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.falahtech-timeline-track {
+  stroke: #d6ede5;
+}
+
+.falahtech-timeline-progress {
+  stroke: var(--tealDark);
+  will-change: stroke-dashoffset;
+}
+
+.falahtech-timeline-anchor {
+  fill: var(--tealDark);
+}
+
+.falahtech-service {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+
+.falahtech-service-word {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.35rem, 3.1vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--navy);
+  will-change: transform;
+}
+
+.falahtech-service-word-left {
+  right: calc(100% + 1.1vw);
+}
+
+.falahtech-service-word-right {
+  left: calc(100% + 1.1vw);
+  color: var(--tealDark);
+}
+
+.falahtech-service-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 6.2vw, 86px);
+  height: clamp(56px, 6.2vw, 86px);
+  border: 1.5px solid #bfe0d6;
+  border-radius: 20px;
+  background: #f2faf7;
+  color: var(--tealDark);
+  box-shadow: 0 14px 32px -16px rgba(16, 43, 47, 0.28);
+  will-change: transform;
+}
+
+.falahtech-service-sub {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(19, 41, 43, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.falahtech-service-sub span {
+  font-weight: 800;
+  color: var(--tealDark);
+}
+
+.falahtech-service-sub b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ========================================================================== */
+/* 3. Sticky Module Cards (with framed live workflow screens)                 */
+/* ========================================================================== */
+.ftStickyStack {
+  position: relative;
+  display: grid;
+  gap: 24px;
+}
+
+.ftStickyCard {
+  position: sticky;
+  top: 96px;
+  overflow: hidden;
+  padding: 36px 38px;
+  border: 1px solid rgba(19, 41, 43, 0.1);
+  border-radius: 26px;
+  box-shadow: 0 16px 40px -18px rgba(16, 43, 47, 0.16);
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.ftStickyCard--navy {
+  background: var(--navy);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ftStickyCard--paper {
+  background: #fff;
+  color: var(--ink);
+}
+
+.ftStickyCard--mint {
+  background: linear-gradient(155deg, #ffffff 0%, #e4f8f2 100%);
+  border-color: rgba(20, 184, 166, 0.24);
+  color: var(--ink);
+}
+
+.ftStickyCard--warm {
+  background: linear-gradient(155deg, #ffffff 0%, #faf3d4 100%);
+  border-color: rgba(232, 130, 14, 0.2);
+  color: var(--ink);
+}
+
+.ftStickyVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--navy);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ftStickyHead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(19, 41, 43, 0.08);
+}
+
+.ftStickyCard--navy .ftStickyHead {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.ftStickyMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ftStickyNum {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(20, 184, 166, 0.14);
+  color: var(--tealDark);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ftStickyCard--navy .ftStickyNum {
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--teal2);
+}
+
+.ftStickyTag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tealDark);
+}
+
+.ftStickyCard--navy .ftStickyTag {
+  color: var(--teal2);
+}
+
+.ftStickyMetric {
+  text-align: right;
+}
+
+.ftStickyMetric small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.ftStickyCard--navy .ftStickyMetric small {
+  color: #88aba6;
+}
+
+.ftStickyMetric strong {
+  display: block;
+  margin-top: 2px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ftStickyCard--navy .ftStickyMetric strong {
+  color: #fff;
+}
+
+.ftStickyBody {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: 26px;
+}
+
+.ftStickyCopy h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.ftStickyCopy p {
+  margin-top: 12px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.ftStickyCard--navy .ftStickyCopy p {
+  color: #b8d3ce;
+}
+
+.ftStickyPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ftStickyPills span {
+  padding: 5px 11px;
+  border: 1px solid rgba(19, 41, 43, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ftStickyCard--navy .ftStickyPills span {
+  border-color: rgba(45, 212, 191, 0.25);
+  background: rgba(45, 212, 191, 0.1);
+  color: var(--teal2);
+}
+
+.ftModuleScreen {
+  overflow: hidden;
+  border: 1px solid rgba(19, 41, 43, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 40px -20px rgba(16, 43, 47, 0.2);
+}
+
+.ftStickyCard--navy .ftModuleScreen {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #0b2024;
+  color: #e9f5f3;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.45);
+}
+
+.ftModuleScreenBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 15px;
+  border-bottom: 1px solid rgba(19, 41, 43, 0.08);
+  background: #f5f8f6;
+  font-size: 0.72rem;
+}
+
+.ftStickyCard--navy .ftModuleScreenBar {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ftScreenDots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ftScreenDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c8d8d3;
+}
+
+.ftScreenDots i:first-child {
+  background: #f87171;
+}
+
+.ftScreenDots i:nth-child(2) {
+  background: #fbbf24;
+}
+
+.ftScreenDots i:last-child {
+  background: #34d399;
+}
+
+.ftModuleScreenBar b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ftStickyCard--navy .ftModuleScreenBar b {
+  color: #e6f3f1;
+}
+
+.ftModuleScreenBar em {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  color: var(--tealDark);
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.ftStickyCard--navy .ftModuleScreenBar em {
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--teal2);
+}
+
+.ftModuleScreenFlow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 15px 10px;
+}
+
+.ftFlowBadge {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid rgba(19, 41, 43, 0.08);
+  border-radius: 12px;
+  background: #f7faf8;
+}
+
+.ftStickyCard--navy .ftFlowBadge {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ftFlowBadge--accent {
+  border-color: rgba(20, 184, 166, 0.28);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.ftFlowBadge small {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.ftStickyCard--navy .ftFlowBadge small {
+  color: #88aba6;
+}
+
+.ftFlowBadge strong {
+  display: block;
+  margin-top: 2px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ftStickyCard--navy .ftFlowBadge strong {
+  color: #fff;
+}
+
+.ftFlowArrow {
+  flex: none;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.ftModuleScreenRows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 15px 15px;
+  list-style: none;
+}
+
+.ftModuleScreenRows li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(19, 41, 43, 0.08);
+  border-radius: 11px;
+  background: #fafcfb;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ftStickyCard--navy .ftModuleScreenRows li {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ftRowCheck {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(20, 184, 166, 0.14);
+  color: var(--tealDark);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.ftStickyCard--navy .ftRowCheck {
+  background: rgba(45, 212, 191, 0.18);
+  color: var(--teal2);
+}
+
+.ftRowText {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ftStickyCard--navy .ftRowText {
+  color: #dcece9;
+}
+
+.ftRowState {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(19, 41, 43, 0.06);
+  color: var(--soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.ftStickyCard--navy .ftRowState {
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ec0ba;
+}
+
+/* ========================================================================== */
+/* 4. Falah Tech Chat FAQ (exact circle -> typing -> width/height morph)      */
+/* ========================================================================== */
+.falahtech-faq-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.falahtech-faq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.falahtech-faq-row {
+  display: flex;
+  align-items: center;
+}
+
+.falahtech-faq-q-slot {
+  justify-content: flex-start;
+}
+
+.falahtech-faq-a-slot {
+  justify-content: flex-end;
+}
+
+.falahtech-faq-msg {
+  position: relative;
+  max-width: 72%;
+  padding: 1.5rem 2rem;
+  border-radius: 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  box-shadow: 0 14px 32px -16px rgba(16, 43, 47, 0.2);
+}
+
+.falahtech-faq-question {
+  background-color: #ddf7f0;
+  border-color: rgba(20, 184, 166, 0.25);
+  color: var(--navy);
+}
+
+.falahtech-faq-answer {
+  background-color: var(--navy);
+  border-color: rgba(45, 212, 191, 0.28);
+  color: #e9f5f3;
+}
+
+.falahtech-faq-content {
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.falahtech-faq-content p {
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.falahtech-faq-typing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.falahtech-faq-typing span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--navy);
+  animation: falahtechTypingPulse 1s infinite ease-in-out;
+}
+
+.falahtech-faq-answer .falahtech-faq-typing span {
+  background-color: var(--teal2);
+}
+
+.falahtech-faq-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.falahtech-faq-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes falahtechTypingPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .ftStickyCard {
+    position: relative;
+    top: auto;
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .ftStickyBody {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ftStickyMetric {
+    text-align: left;
+  }
+
+  .falahtech-faq-msg {
+    max-width: 92%;
+  }
+
+  .falahtech-service-word {
+    font-size: 4.5vw;
+  }
+
+  .falahtech-service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ftStickyCard {
+    position: relative;
+    top: auto;
+  }
+
+  .falahtech-faq-typing {
+    display: none;
+  }
+}

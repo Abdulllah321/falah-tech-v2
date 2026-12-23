@@ -2,7 +2,6 @@ import {
   AboutSection,
   ContactSection,
   HeroSection,
-  IndustriesSection,
   ProcessSection,
   ProofStrip,
   ServicesSection,
@@ -23,7 +22,6 @@ export default function HomePage() {
         <ProofStrip />
         <ServicesSection />
         <WorkSection />
-        <IndustriesSection />
         <AboutSection />
         <ProcessSection />
         <ContactSection />

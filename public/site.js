@@ -194,19 +194,7 @@
     });
   }
 
-  if(FINE&&!RM){
-    document.querySelectorAll("[data-magnetic]").forEach(el=>{
-      el.addEventListener("mousemove",e=>{
-        const r=el.getBoundingClientRect();
-        el.style.setProperty("--mx",((e.clientX-r.left-r.width/2)*.13)+"px");
-        el.style.setProperty("--my",((e.clientY-r.top-r.height/2)*.17)+"px");
-      });
-      el.addEventListener("mouseleave",()=>{
-        el.style.setProperty("--mx","0px");
-        el.style.setProperty("--my","0px");
-      });
-    });
-  }
+  // Magnetic button offset removed for crisp, anchored button interactions.
 
   const filterPill=document.getElementById("filterPill");
   const filterBtns=[...document.querySelectorAll(".filter")];

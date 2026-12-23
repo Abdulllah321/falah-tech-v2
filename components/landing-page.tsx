@@ -7,7 +7,6 @@ import {
   TopBanner,
 } from "@/components/site-sections";
 import { ServiceVisual } from "@/components/service-visuals";
-import { BankingOperationsVisual } from "@/components/banking-operations-visual";
 import { RelatedSystemPreview } from "@/components/related-system-preview";
 import { DeliveryLoadingPreview } from "@/components/delivery-loading-preview";
 
@@ -15,43 +14,35 @@ const siteUrl = "https://www.falah-tech.com";
 
 export function LandingPage({ page }: { page: LandingPageEntry }) {
   const isService = page.kind === "service";
-  const isBanking = page.kind === "industry" && page.slug === "banking";
-  const isSystemAdaptation =
-    page.kind === "service" && page.slug === "system-adaptation";
-  const path = `/${page.kind === "service" ? "services" : "industries"}/${page.slug}`;
-  const categoryHref = page.kind === "service" ? "/#services" : "/#industries";
+  const isSystemAdaptation = page.slug === "system-adaptation";
+  const path = `/services/${page.slug}`;
+  const categoryHref = "/services";
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": page.kind === "service" ? "Service" : "WebPage",
+    "@type": "Service",
     name: page.title,
     url: `${siteUrl}${path}`,
     description: page.description,
-    ...(page.kind === "service"
-      ? {
-          serviceType: page.title,
-          provider: {
-            "@type": "Organization",
-            name: "Falah Tech",
-            url: siteUrl,
-          },
-        }
-      : { about: page.title }),
+    serviceType: page.title,
+    provider: {
+      "@type": "Organization",
+      name: "Falah Tech",
+      url: siteUrl,
+    },
   };
   const relatedIntro = (
     <>
       <div>
         <span className="eyebrow">Explore more</span>
-        <h2>Related services and industries.</h2>
+        <h2>Related services and work.</h2>
       </div>
-      <p>Explore other areas of Falah Tech’s work and delivery.</p>
+      <p>Explore other areas of Falah Tech’s services and production work.</p>
     </>
   );
   const relatedCards = page.related.map((related, index) => {
-    const category = related.href.startsWith("/industries/")
-      ? "Industry"
-      : related.href.startsWith("/services/")
-        ? "Service"
-        : "More to explore";
+    const category = related.href.startsWith("/services/")
+      ? "Service"
+      : "Selected work";
     const position = ["featured", "second", "third"][index] ?? "support";
     const cardContent = (
       <>
@@ -107,9 +98,7 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <section
-          className={`detailHero${isService ? " detailHeroService" : ""}${isBanking ? " detailHeroBanking" : ""}`}
-        >
+        <section className="detailHero detailHeroService">
           <div className="container">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
               <ol>
@@ -117,16 +106,12 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
                   <a href="/#home">Home</a>
                 </li>
                 <li>
-                  <a href={categoryHref}>
-                    {page.kind === "service" ? "Services" : "Industries"}
-                  </a>
+                  <a href={categoryHref}>Services</a>
                 </li>
                 <li aria-current="page">{page.title}</li>
               </ol>
             </nav>
-            <div
-              className={`detailHeroGrid${isService ? " detailHeroGridService" : ""}${isBanking ? " detailHeroGridBanking" : ""}`}
-            >
+            <div className="detailHeroGrid detailHeroGridService">
               <div className="detailHeroCopy">
                 <span className="eyebrow">{page.eyebrow}</span>
                 <h1>{page.title}</h1>
@@ -136,47 +121,22 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
                     Discuss a project
                   </a>
                   <a className="btn btnOutline" href={categoryHref}>
-                    Explore {page.kind === "service" ? "services" : "industries"}
+                    Explore services
                   </a>
                 </div>
               </div>
-              {page.kind === "service" ? (
-                <div className="detailHeroVisual">
-                  <ServiceVisual
-                    kind={page.visualKind}
-                    presentation="detail"
-                  />
-                </div>
-              ) : isBanking ? (
-                <div className="detailHeroVisual detailHeroBankingVisual">
-                  <BankingOperationsVisual />
-                </div>
-              ) : (
-                <aside
-                  className="detailHighlights"
-                  aria-label="Page highlights"
-                >
-                  <span className="detailHighlightsLabel">Areas of focus</span>
-                  <ul>
-                    {page.capabilities.map((capability) => (
-                      <li key={capability.title}>{capability.title}</li>
-                    ))}
-                  </ul>
-                </aside>
-              )}
+              <div className="detailHeroVisual">
+                <ServiceVisual kind={page.visualKind} presentation="detail" />
+              </div>
             </div>
           </div>
         </section>
 
-        <section
-          className={`section detailOverview sectionAlt${isService ? " detailOverviewService" : ""}${isBanking ? " detailOverviewBanking" : ""}`}
-        >
+        <section className="section detailOverview sectionAlt detailOverviewService">
           <div className="container">
             <div className="sectionHead">
               <div>
-                <span className="eyebrow">
-                  {page.kind === "service" ? "What we do" : "Operational needs"}
-                </span>
+                <span className="eyebrow">What we do</span>
                 <h2>{page.overviewHeading}</h2>
               </div>
               <p>{page.overview}</p>
@@ -184,7 +144,7 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
             <div className="detailCapabilityGrid">
               {page.capabilities.map((capability, index) => (
                 <article
-                  className={`detailCapability${isService ? " detailCapabilityService" : ""}${isBanking ? " detailCapabilityBanking" : ""}`}
+                  className="detailCapability detailCapabilityService"
                   key={capability.title}
                 >
                   <span>{String(index + 1).padStart(2, "0")}</span>
@@ -236,7 +196,7 @@ export function LandingPage({ page }: { page: LandingPageEntry }) {
         </section>
 
         <section
-          className={`section relatedPages${isBanking ? " relatedPagesBanking" : ""}${isSystemAdaptation ? " relatedPagesSystemAdaptation" : ""}${isService && !isSystemAdaptation ? " relatedPagesService" : ""}`}
+          className={`section relatedPages${isSystemAdaptation ? " relatedPagesSystemAdaptation" : ""}${isService && !isSystemAdaptation ? " relatedPagesService" : ""}`}
         >
           <div className="container">
             {!isSystemAdaptation && (

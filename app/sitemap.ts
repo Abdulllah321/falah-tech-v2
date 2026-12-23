@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { industryPages, servicePages } from "@/data/landing-pages";
+import { servicePages } from "@/data/landing-pages";
+import { workProjects } from "@/data/work-projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -7,6 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://www.falah-tech.com",
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: "https://www.falah-tech.com/services",
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: "https://www.falah-tech.com/work",
@@ -23,10 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...industryPages.map(({ slug }) => ({
-      url: `https://www.falah-tech.com/industries/${slug}`,
+    ...workProjects.map(({ slug }) => ({
+      url: `https://www.falah-tech.com/work/${slug}`,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.8,
     })),
   ];
 }

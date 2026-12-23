@@ -1,4 +1,3 @@
-import { industryPages } from "@/data/landing-pages";
 import { ServiceVisual } from "@/components/service-visuals";
 import { fragments } from "./fragments";
 
@@ -97,43 +96,6 @@ export function ServicesSection() {
                 {service.link} <span aria-hidden="true">→</span>
               </a>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function IndustriesSection() {
-  return (
-    <section className="section industrySection sectionAlt" id="industries">
-      <div className="container">
-        <div className="sectionHead">
-          <div>
-            <span className="eyebrow">Industry experience</span>
-            <h2>Software for complex operating environments.</h2>
-          </div>
-          <p>
-            Explore Falah Tech’s work across banking, retail, hospitality, legal,
-            and membership operations.
-          </p>
-        </div>
-        <div className="industryGrid">
-          {industryPages.map((industry, index) => (
-            <a
-              className="industryCard"
-              href={`/industries/${industry.slug}`}
-              key={industry.slug}
-            >
-              <span className="industryNumber">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{industry.title}</h3>
-              <p>{industry.description}</p>
-              <span className="industryCardLink">
-                Explore industry <span aria-hidden="true">→</span>
-              </span>
-            </a>
           ))}
         </div>
       </div>

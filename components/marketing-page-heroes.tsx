@@ -145,6 +145,54 @@ const discussionRows: SceneRow[] = [
   },
 ];
 
+const servicesRows: SceneRow[] = [
+  {
+    title: "Custom business systems",
+    detail: "ERP · Workflow automation · Dashboards",
+    badge: "01",
+    titleWidth: 162,
+    detailWidth: 204,
+    badgeWidth: 28,
+    tone: "accent",
+  },
+  {
+    title: "System adaptation",
+    detail: "Proven patterns · Custom modules · Branding",
+    badge: "02",
+    titleWidth: 124,
+    detailWidth: 214,
+    badgeWidth: 28,
+    tone: "neutral",
+  },
+  {
+    title: "Product engineering",
+    detail: "Architecture · Build · Technical ownership",
+    badge: "03",
+    titleWidth: 136,
+    detailWidth: 206,
+    badgeWidth: 28,
+    tone: "neutral",
+  },
+  {
+    title: "Workflow-first discovery",
+    detail: "Users, roles, bottlenecks & integrations",
+    badge: "Scope",
+    titleWidth: 156,
+    detailWidth: 208,
+    badgeWidth: 48,
+    tone: "neutral",
+  },
+  {
+    title: "Deployment & support",
+    detail: "Release, documentation & ongoing care",
+    badge: "Live",
+    titleWidth: 146,
+    detailWidth: 200,
+    badgeWidth: 38,
+    tone: "neutral",
+  },
+];
+
 async function resolveRows(a: Act<LoadingState>) {
   await a.wait(850);
   a.mark("resolve");
@@ -252,7 +300,7 @@ function HeroScene({
   subheading,
   rows,
 }: {
-  kind: "work" | "discussion";
+  kind: "work" | "discussion" | "services";
   title: string;
   heading: string;
   subheading: string;
@@ -284,7 +332,11 @@ function HeroScene({
             title={title}
             toolbar={
               <Badge tone="neutral">
-                {kind === "work" ? "8 projects" : "5 steps"}
+                {kind === "work"
+                  ? "8 projects"
+                  : kind === "services"
+                    ? "3 models"
+                    : "5 steps"}
               </Badge>
             }
             className={`marketingSceneWindow marketingSceneWindow-${kind}`}
@@ -376,6 +428,49 @@ export function DiscussProjectHero() {
           heading="A focused first conversation"
           subheading="Start with the workflow, people, and outcome"
           rows={discussionRows}
+        />
+      </div>
+    </section>
+  );
+}
+
+export function ServicesPageHero() {
+  return (
+    <section
+      className="pageHero pageHeroServices"
+      aria-labelledby="services-page-title"
+    >
+      <div className="container pageHeroGrid">
+        <div className="pageHeroCopy">
+          <span className="eyebrow">Services</span>
+          <h1 id="services-page-title">
+            The right delivery model for serious software.
+          </h1>
+          <p>
+            Commission a tailored operational system, adapt an established
+            product concept to your workflows, or bring in direct engineering
+            ownership from discovery through deployment.
+          </p>
+          <div className="pageHeroActions">
+            <a className="btn btnPrimary" href="/contact#contact">
+              Discuss a project <span aria-hidden="true">→</span>
+            </a>
+            <a className="btn btnOutline" href="#services">
+              Compare delivery models
+            </a>
+          </div>
+          <ul className="pageHeroTags" aria-label="Service models">
+            <li>Custom business systems</li>
+            <li>System adaptation</li>
+            <li>Product engineering</li>
+          </ul>
+        </div>
+        <HeroScene
+          kind="services"
+          title="Services"
+          heading="Three ways to work together"
+          subheading="Tailored to the stage and complexity of your system"
+          rows={servicesRows}
         />
       </div>
     </section>
