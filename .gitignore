@@ -5,3 +5,5 @@ out/
 .vercel/
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+.vercel
