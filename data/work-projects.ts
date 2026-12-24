@@ -346,9 +346,9 @@ export const workProjects: WorkProject[] = [
     ],
   },
   {
-    slug: "restai",
-    title: "RestAI",
-    metaTitle: "RestAI — Restaurant & Catering Operations Platform | Falah Tech",
+    slug: "dineora",
+    title: "Dineora",
+    metaTitle: "Dineora — Restaurant & Catering Operations Platform | Falah Tech",
     kicker: "Hospitality",
     category: "Business product",
     shortDescription:
@@ -357,6 +357,14 @@ export const workProjects: WorkProject[] = [
       "A complete restaurant and catering platform uniting counter POS, table service, kitchen display tickets, live sold-out menu control, events, loyalty, and multi-branch operations.",
     tags: ["POS", "KDS", "Catering", "Loyalty"],
     inquiryNeed: "Restaurant or catering platform",
+    introVideo: {
+      title: "Dineora — 60-Second Platform Introduction",
+      subtitle:
+        "See how Dineora connects counter POS, tables, kitchen pass tickets, live sold-out control, catering, and multi-branch restaurant operations.",
+      duration: "1:00 walkthrough",
+      posterSrc: "/projects/dineora/intro-poster.jpg",
+      videoSrc: "/projects/dineora/intro.mp4",
+    },
     stats: [
       { label: "Operations", value: "POS + KDS + Tables" },
       { label: "Menu control", value: "Live sold-out" },
@@ -457,7 +465,7 @@ export const workProjects: WorkProject[] = [
     ],
     faqs: [
       {
-        question: "Can RestAI be adapted for our restaurant group and branding?",
+        question: "Can Dineora be adapted for our restaurant group and branding?",
         answer:
           "Yes. Through our System Adaptation model, we tailor the modules, menu structure, branch permissions, and branding directly to your restaurant or catering business.",
       },

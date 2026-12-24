@@ -69,7 +69,7 @@ const workRows: SceneRow[] = [
     tone: "neutral",
   },
   {
-    title: "RestAI",
+    title: "Dineora",
     detail: "Orders · Kitchen · Multi-branch",
     badge: "Hospitality",
     titleWidth: 44,
