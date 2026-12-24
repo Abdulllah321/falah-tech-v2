@@ -755,7 +755,7 @@ export const workProjects: WorkProject[] = [
       title: "Omni REST v0.5 — From Prisma Schema to Production API",
       subtitle:
         "Watch how one Prisma schema powers full CRUD, bulk writes, relation filtering, aggregations, fieldGuards, and Swagger UI across 7 Node/Edge frameworks.",
-      duration: "2:00 walkthrough",
+      duration: "1:06 film",
       posterSrc: "/projects/omni-rest/intro-poster.jpeg",
       videoSrc: "/projects/omni-rest/intro.mp4",
     },
