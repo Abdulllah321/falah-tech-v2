@@ -358,10 +358,10 @@ export const workProjects: WorkProject[] = [
     tags: ["POS", "KDS", "Catering", "Loyalty"],
     inquiryNeed: "Restaurant or catering platform",
     introVideo: {
-      title: "Dineora — 60-Second Platform Introduction",
+      title: "Dineora — Friday Night Platform Film",
       subtitle:
         "See how Dineora connects counter POS, tables, kitchen pass tickets, live sold-out control, catering, and multi-branch restaurant operations.",
-      duration: "1:00 walkthrough",
+      duration: "2:00 film",
       posterSrc: "/projects/dineora/intro-poster.jpg",
       videoSrc: "/projects/dineora/intro.mp4",
     },
@@ -911,11 +911,11 @@ export const workProjects: WorkProject[] = [
     tags: ["Tauri v2.11 + Rust", "Windows & Android", "Argon2id + TPM 2.0", "Zero-Downtime CI/CD"],
     inquiryNeed: "Product engineering support",
     introVideo: {
-      title: "Server Command Center v1.6 — Fleet Cockpit Walkthrough",
+      title: "Server Command Center v1.6 — Fleet Cockpit Film",
       subtitle:
         "See how multi-server telemetry, Ctrl+K quick jump, atomic zero-downtime rebuilds, multi-tab SSH terminals, SFTP, and the 3-tier encrypted vault run natively on Windows and Android.",
-      duration: "2:02 walkthrough",
-      posterSrc: "/projects/server-command-center/intro-poster.jpeg",
+      duration: "1:00 film",
+      posterSrc: "/projects/server-command-center/intro-poster.png",
       videoSrc: "/projects/server-command-center/intro.mp4",
     },
     gallery: [
