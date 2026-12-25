@@ -17,9 +17,14 @@ import {
   ProjectVisualGallery,
 } from "@/components/work-media-showcase";
 import { workVisuals } from "@/components/work-visuals";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo";
 import "./work-project-page.css";
-
-const siteUrl = "https://www.falah-tech.com";
 
 export function WorkProjectPage({ project }: { project: WorkProject }) {
   const currentIndex = workProjects.findIndex((p) => p.slug === project.slug);
@@ -29,18 +34,66 @@ export function WorkProjectPage({ project }: { project: WorkProject }) {
     workProjects[(currentIndex + 2) % workProjects.length],
   ];
 
+  const projectUrl = absoluteUrl(`/work/${project.slug}`);
+  const primaryImage = absoluteUrl(
+    project.introVideo?.posterSrc ??
+      project.gallery?.[0]?.src ??
+      DEFAULT_OG_IMAGE,
+  );
+
+  const structuredDataGraph: Record<string, unknown>[] = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", pathname: "/" },
+      { name: "Selected Work", pathname: "/work" },
+      { name: project.title, pathname: `/work/${project.slug}` },
+    ]),
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${projectUrl}#software`,
+      name: project.title,
+      applicationCategory: `${project.kicker} Software`,
+      operatingSystem: "Web, Windows, Linux, iOS, Android",
+      description: project.heroSummary,
+      url: projectUrl,
+      image: primaryImage,
+      featureList: project.modules.map((m) => `${m.tag}: ${m.title}`),
+      creator: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
+
+  if (project.faqs.length > 0) {
+    structuredDataGraph.push({
+      "@type": "FAQPage",
+      "@id": `${projectUrl}#faq`,
+      mainEntity: project.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  if (project.introVideo?.videoSrc) {
+    structuredDataGraph.push({
+      "@type": "VideoObject",
+      "@id": `${projectUrl}#video`,
+      name: project.introVideo.title,
+      description: project.introVideo.subtitle,
+      thumbnailUrl: [absoluteUrl(project.introVideo.posterSrc)],
+      contentUrl: absoluteUrl(project.introVideo.videoSrc),
+      embedUrl: `${projectUrl}#walkthrough`,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      author: { "@type": "Organization", name: SITE_NAME },
+    });
+  }
+
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: project.title,
-    applicationCategory: project.kicker,
-    description: project.heroSummary,
-    url: `${siteUrl}/work/${project.slug}`,
-    creator: {
-      "@type": "Organization",
-      name: "Falah Tech",
-      url: siteUrl,
-    },
+    "@graph": structuredDataGraph,
   };
 
   return (

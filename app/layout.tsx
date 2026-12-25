@@ -2,68 +2,96 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { LenisProvider } from "@/components/lenis-provider";
+import {
+  CORE_KEYWORDS,
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_TITLE,
+  SITE_URL,
+  buildRootJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
-const siteUrl = "https://www.falah-tech.com";
-const siteTitle = "Falah Tech | Custom Software & Business Systems";
-const siteDescription =
-  "Founder-led custom software development for ERP, retail, banking workflows, restaurants, legal teams, membership operations and infrastructure tools.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: siteTitle,
-  description: siteDescription,
-  applicationName: "Falah Tech",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: CORE_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Technology",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    siteName: "Falah Tech",
-    title: siteTitle,
-    description: siteDescription,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     locale: "en_US",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: siteTitle,
-    description: siteDescription,
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   icons: {
-    icon: "https://www.falah-tech.com/favicon.ico?favicon.0bb51d37.ico",
+    icon: [
+      { url: "/brand/falah-tech-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
+  manifest: "/manifest.webmanifest",
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
+      "max-video-preview": -1,
       "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F8F2",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F8F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#102B2F" },
+  ],
+  width: "device-width",
+  initialScale: 1,
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Falah Tech",
-  url: siteUrl,
-  email: "hello@falah-tech.com",
-  description: siteDescription,
-  areaServed: "Worldwide",
-  serviceType: [
-    "Custom software development",
-    "ERP development",
-    "Retail and POS systems",
-    "Workflow automation",
-    "Product engineering",
-  ],
-};
+const structuredData = buildRootJsonLd();
 
 export default function RootLayout({
   children,

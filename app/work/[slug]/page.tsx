@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WorkProjectPage } from "@/components/work-project-page";
 import { getWorkProject, workProjects } from "@/data/work-projects";
+import { DEFAULT_OG_IMAGE, SITE_NAME, buildSocialMeta } from "@/lib/seo";
 
 type WorkDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -24,26 +25,29 @@ export async function generateMetadata({
   }
 
   const pathname = `/work/${project.slug}`;
+  const cleanTitle = project.metaTitle.replace(/\s*\|\s*Falah Tech$/i, "");
+  const ogImage =
+    project.introVideo?.posterSrc ??
+    project.gallery?.[0]?.src ??
+    DEFAULT_OG_IMAGE;
 
   return {
-    title: project.metaTitle,
+    title: cleanTitle,
     description: project.shortDescription,
-    alternates: {
-      canonical: pathname,
-    },
-    openGraph: {
-      type: "website",
-      url: pathname,
-      siteName: "Falah Tech",
-      title: project.metaTitle,
+    keywords: [
+      project.title,
+      project.kicker,
+      project.category,
+      ...project.tags,
+      SITE_NAME,
+    ],
+    ...buildSocialMeta({
+      title: `${cleanTitle} | ${SITE_NAME}`,
       description: project.shortDescription,
-      locale: "en_US",
-    },
-    twitter: {
-      card: "summary",
-      title: project.metaTitle,
-      description: project.shortDescription,
-    },
+      pathname,
+      image: ogImage,
+      imageAlt: `${project.title} — ${project.kicker} by ${SITE_NAME}`,
+    }),
   };
 }
 
