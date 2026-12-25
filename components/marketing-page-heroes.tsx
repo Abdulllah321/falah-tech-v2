@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Badge } from "@/kit/controls/Badge";
 import { Divider } from "@/kit/parts/Divider";
 import { Row } from "@/kit/parts/Row";
@@ -48,54 +48,6 @@ const sceneTokens = {
   "--ss-radius-window": "15px",
   "--ss-radius-lg": "10px",
 } satisfies LookTokens;
-
-const workRows: SceneRow[] = [
-  {
-    title: "Shariah Support & Services",
-    detail: "Branch visits · Interviews · Reporting",
-    badge: "Banking",
-    titleWidth: 174,
-    detailWidth: 208,
-    badgeWidth: 58,
-    tone: "accent",
-  },
-  {
-    title: "Full Retail ERP",
-    detail: "Procurement · Inventory · POS",
-    badge: "Retail",
-    titleWidth: 106,
-    detailWidth: 178,
-    badgeWidth: 48,
-    tone: "neutral",
-  },
-  {
-    title: "Dineora",
-    detail: "Orders · Kitchen · Multi-branch",
-    badge: "Hospitality",
-    titleWidth: 44,
-    detailWidth: 182,
-    badgeWidth: 78,
-    tone: "neutral",
-  },
-  {
-    title: "Membership Management",
-    detail: "Payments · Access · Renewals",
-    badge: "Membership",
-    titleWidth: 164,
-    detailWidth: 176,
-    badgeWidth: 88,
-    tone: "neutral",
-  },
-  {
-    title: "Case Management",
-    detail: "Court calendar · Cases · Districts",
-    badge: "Legal",
-    titleWidth: 118,
-    detailWidth: 198,
-    badgeWidth: 44,
-    tone: "neutral",
-  },
-];
 
 const discussionRows: SceneRow[] = [
   {
@@ -354,6 +306,196 @@ function HeroScene({
   );
 }
 
+type ShowcaseSystem = {
+  slug: string;
+  shortName: string;
+  domain: string;
+  name: string;
+  stackLine: string;
+  proofBadge: string;
+  accent: string;
+  imageSrc: string;
+  imageAlt: string;
+};
+
+const flagshipSystems: ShowcaseSystem[] = [
+  {
+    slug: "membership-management",
+    shortName: "MMS Club OS",
+    domain: "Gym & Club OS",
+    name: "MMS — V-FIT Arena",
+    stackLine: "React 19 · NestJS · Prisma 7 · Tauri Offline Edge · QR/RFID",
+    proofBadge: "18 Modules · Multi-Tenant",
+    accent: "#a3e635",
+    imageSrc: "/projects/membership-management/kiosk-and-portal.jpeg",
+    imageAlt: "MMS Kiosk Turnstile, Class Schedule, and Member Portal",
+  },
+  {
+    slug: "server-command-center",
+    shortName: "Server Fleet",
+    domain: "Infrastructure Ops",
+    name: "Server Command Center",
+    stackLine: "10-Server Linux Fleet · Live SSH Telemetry · Automated Backups",
+    proofBadge: "10 Nodes · Real-Time Ops",
+    accent: "#38bdf8",
+    imageSrc: "/projects/server-command-center/intro-poster.png",
+    imageAlt: "Server Command Center ten-server telemetry dashboard",
+  },
+  {
+    slug: "shariah-support-services",
+    shortName: "Shariah Bank",
+    domain: "Enterprise Banking",
+    name: "Shariah Support & Services",
+    stackLine: "Branch Inspections · Scholar Interviews · Executive Compliance BI",
+    proofBadge: "Banking Scale · Web + Mobile",
+    accent: "#2dd4bf",
+    imageSrc: "/projects/shariah-support-services/command-center-analytics.jpg",
+    imageAlt: "Shariah Support & Services executive compliance analytics",
+  },
+  {
+    slug: "dineora",
+    shortName: "Dineora POS",
+    domain: "Hospitality Platform",
+    name: "Dineora — Restaurant OS",
+    stackLine: "POS · Live Kitchen Pass (KDS) · Multi-Branch · Catering & Loyalty",
+    proofBadge: "Live POS → KDS Flow",
+    accent: "#fb923c",
+    imageSrc: "/projects/dineora/intro-poster.jpg",
+    imageAlt: "Dineora hospitality POS and kitchen platform",
+  },
+  {
+    slug: "omni-rest",
+    shortName: "OmniREST",
+    domain: "Developer Tooling",
+    name: "OmniREST API Engine",
+    stackLine: "Multi-DB Adapters · OpenAPI Generation · RBAC & Query Builder",
+    proofBadge: "Zero-Boilerplate APIs",
+    accent: "#c084fc",
+    imageSrc: "/projects/omni-rest/system-flow.jpeg",
+    imageAlt: "OmniREST multi-database API engine architecture",
+  },
+];
+
+function WorkPortfolioDeck() {
+  const paused = useSiteMotionPaused();
+  const reducedMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  const isPlaying = !paused && !reducedMotion && !hovered;
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % flagshipSystems.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  const active = flagshipSystems[activeIndex];
+  const goPrev = () =>
+    setActiveIndex(
+      (prev) => (prev - 1 + flagshipSystems.length) % flagshipSystems.length,
+    );
+  const goNext = () =>
+    setActiveIndex((prev) => (prev + 1) % flagshipSystems.length);
+
+  return (
+    <div
+      className="workReelWrap"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{ ["--reel-accent" as string]: active.accent }}
+    >
+      {/* Subtle layered depth plates behind the active stage */}
+      <div className="workReelBackPlate workReelBackPlate2" aria-hidden="true" />
+      <div className="workReelBackPlate workReelBackPlate1" aria-hidden="true" />
+
+      <div className="workReelStage">
+        <div className="workReelViewport">
+          {flagshipSystems.map((sys, idx) => (
+            <img
+              key={sys.slug}
+              src={sys.imageSrc}
+              alt={sys.imageAlt}
+              className={`workReelImg${idx === activeIndex ? " isVisible" : ""}`}
+              loading={idx === 0 ? "eager" : "lazy"}
+            />
+          ))}
+          <div className="workReelScrim" aria-hidden="true" />
+
+          <div className="workReelTopHud">
+            <span className="workReelPill">
+              <i aria-hidden="true" />
+              <b>0{activeIndex + 1} / 0{flagshipSystems.length}</b>
+              <span>{active.domain}</span>
+            </span>
+
+            <div className="workReelTopRight">
+              <span className="workReelProof">{active.proofBadge}</span>
+              <div className="workReelArrows">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous featured system"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next featured system"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="workReelBottomHud">
+            <div className="workReelMeta">
+              <h2>{active.name}</h2>
+              <p>{active.stackLine}</p>
+            </div>
+            <a className="workReelCta" href={`/work/${active.slug}`}>
+              Explore system <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div
+          className="workReelDock"
+          role="tablist"
+          aria-label="Switch featured production system"
+        >
+          {flagshipSystems.map((sys, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={sys.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`workReelThumb${isActive ? " isActive" : ""}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                <span className="workReelThumbFrame">
+                  <img src={sys.imageSrc} alt="" aria-hidden="true" />
+                  <span
+                    className={`workReelProgress${isActive && isPlaying ? " isRunning" : ""}`}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="workReelThumbLabel">{sys.shortName}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function WorkPageHero() {
   return (
     <section className="pageHero pageHeroWork" aria-labelledby="work-page-title">
@@ -383,13 +525,7 @@ export function WorkPageHero() {
             <li>Developer tools</li>
           </ul>
         </div>
-        <HeroScene
-          kind="work"
-          title="Selected work"
-          heading="Production systems"
-          subheading="A cross-section of operational software"
-          rows={workRows}
-        />
+        <WorkPortfolioDeck />
       </div>
     </section>
   );

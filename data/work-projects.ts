@@ -650,8 +650,39 @@ export const workProjects: WorkProject[] = [
       "A court hearings and cause-list portal for law firms: track every case, hearing, district and court date across the month.",
     heroSummary:
       "A dedicated court hearings and cause-list portal for law firms to organize matters, track monthly hearings across districts, and keep every lawyer aligned on upcoming court dates.",
-    tags: ["Court calendar", "Cases", "Districts", "Users"],
+    tags: ["Court calendar", "Case diary", "Cause lists", "WhatsApp templates"],
     inquiryNeed: "Legal case management",
+    introVideo: {
+      title: "Case Management — Court Calendar, Diary & WhatsApp Walkthrough",
+      subtitle:
+        "See how litigation teams track hearings by district, review orders alongside petitions in the case diary, print cause lists in one click, and notify clients with 15 WhatsApp templates.",
+      duration: "1:20 walkthrough",
+      posterSrc: "/projects/case-management/intro-poster.jpg",
+      videoSrc: "/projects/case-management/intro.mp4",
+    },
+    gallery: [
+      {
+        tag: "Court Calendar",
+        title: "Monthly & District-Filtered Hearing Schedule",
+        caption:
+          "Filter hearings across districts, inspect tomorrow's cases and latest notes, and reschedule court dates without losing track of appearances.",
+        src: "/projects/case-management/court-calendar.jpg",
+      },
+      {
+        tag: "Case File & Diary",
+        title: "Parties, Advocates, Orders & Petitions in One File",
+        caption:
+          "Open the full case diary to review previous hearing proceedings, read court orders alongside petitions, and keep both parties and advocate details structured.",
+        src: "/projects/case-management/case-diary.jpg",
+      },
+      {
+        tag: "Cause Lists & Client Alerts",
+        title: "One-Click Printable Cause Lists & 15 WhatsApp Templates",
+        caption:
+          "Generate printable daily cause lists and master case reports in one click, then notify clients of new hearing dates using 15 ready-to-send WhatsApp templates.",
+        src: "/projects/case-management/cause-list-and-whatsapp.jpg",
+      },
+    ],
     stats: [
       { label: "Calendar", value: "Monthly & Daily" },
       { label: "Coverage", value: "Multi-district" },

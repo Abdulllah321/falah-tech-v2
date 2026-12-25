@@ -88,19 +88,71 @@
         <article class="card c6 blue reveal" data-category="product">
           <div class="visual" aria-hidden="true">
             <div class="mmsStage">
-              <div class="mmsDash">
-                <div class="mmsTop"><div><small>Member profile</small><b>Member #1024</b></div><em>Active</em></div>
-                <div class="mmsMember"><div class="mmsAvatar">M</div><div><b>Main Branch</b><span>Gold Membership · Renews 9 Jan</span></div></div>
-                <div class="mmsTimeline">
-                  <div><i></i><div><b>Payment received</b><span>Gateway confirmed</span></div></div>
-                  <div><i></i><div><b>Access renewed</b><span>Turnstile synced</span></div></div>
-                  <div><i></i><div><b>WhatsApp reminder</b><span>Class at 7 PM today</span></div></div>
+              <div class="mmsApp">
+                <aside class="mmsSide">
+                  <div class="mmsBrand">
+                    <span class="mmsBars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div><b>V-FIT Arena</b><span>MMS · Club OS</span></div>
+                  </div>
+                  <div class="mmsBranch"><i aria-hidden="true"></i>Karachi · Clifton</div>
+                  <div class="mmsGroup">OVERVIEW</div>
+                  <div class="mmsNav on">Dashboard</div>
+                  <div class="mmsNav">Point of Sale</div>
+                  <div class="mmsNav">Inventory</div>
+                  <div class="mmsGroup">MEMBERSHIP</div>
+                  <div class="mmsNav">Members</div>
+                  <div class="mmsNav">Kiosk Turnstile</div>
+                  <div class="mmsNav">Attendance</div>
+                  <div class="mmsNav">Schedule</div>
+                  <div class="mmsGroup">FINANCE</div>
+                  <div class="mmsNav">Payments &amp; Invoices</div>
+                </aside>
+                <div class="mmsMain">
+                  <div class="mmsHead">
+                    <div><b>Branch Operations</b><span>Multi-tenant · Tauri Edge Synced</span></div>
+                    <em class="mmsOcc"><i aria-hidden="true"></i>68 / 120 on floor</em>
+                  </div>
+                  <div class="mmsKpis">
+                    <div class="mmsKpi"><small>Active Members</small><b>1,482</b><span>+38 this mo</span></div>
+                    <div class="mmsKpi"><small>Expiring 48h</small><b>14</b><span class="warn">WA alerts sent</span></div>
+                    <div class="mmsKpi"><small>Today POS</small><b>94.2k</b><span>80mm thermal</span></div>
+                  </div>
+                  <div class="mmsFeed">
+                    <div class="mmsFeedHead"><span>Live Kiosk Turnstile</span><em>Anti-passback ON</em></div>
+                    <div class="mmsScan"><b>Ayesha K.</b><span>VIP · Multi-Branch</span><em class="ok">QR Unlocked</em></div>
+                    <div class="mmsScan"><b>Hamza R.</b><span>Power CrossFit · 5:30 PM</span><em class="ok">RFID OK</em></div>
+                    <div class="mmsScan"><b>Bilal M.</b><span>Renews in 24h</span><em class="wa">WA Sent</em></div>
+                  </div>
+                  <div class="mmsClasses">
+                    <div class="mmsClass"><div><b>Power CrossFit</b><span>18 / 20</span></div><div class="mmsMeter"><i style="width:90%"></i></div></div>
+                    <div class="mmsClass"><div><b>Core &amp; Mobility</b><span>12 / 15</span></div><div class="mmsMeter"><i style="width:80%"></i></div></div>
+                  </div>
                 </div>
               </div>
-              <div class="mmsPhone"><div class="mmsNotch"></div><div class="mmsChat received">Your membership has been renewed.</div><div class="mmsChat sent">Access valid until 9 Jan.</div><div class="mmsChat received">Class reminder: 7 PM today.</div></div>
+              <div class="mmsGate">
+                <div class="mmsGateTop"><small>KIOSK GATE 01</small><em><i aria-hidden="true"></i>UNLOCKED</em></div>
+                <div class="mmsGateBody">
+                  <div class="mmsQr" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none">
+                      <rect x="2" y="2" width="10" height="10" rx="2" stroke="#081322" stroke-width="2.6"/>
+                      <rect x="5.5" y="5.5" width="3" height="3" fill="#081322"/>
+                      <rect x="24" y="2" width="10" height="10" rx="2" stroke="#081322" stroke-width="2.6"/>
+                      <rect x="27.5" y="5.5" width="3" height="3" fill="#081322"/>
+                      <rect x="2" y="24" width="10" height="10" rx="2" stroke="#081322" stroke-width="2.6"/>
+                      <rect x="5.5" y="27.5" width="3" height="3" fill="#081322"/>
+                      <path d="M16 4h4v4h-4zm0 8h4v4h-4zm-8 4h4v4H8zm8 4h4v4h-4zm8-4h4v4h-4zm4 4h4v4h-4zm-12 8h4v4h-4zm8 0h4v4h-4zm4-4h4v4h-4z" fill="#081322"/>
+                    </svg>
+                  </div>
+                  <div class="mmsGateInfo">
+                    <b>V-FIT Member Pass</b>
+                    <span>/portal · 18d left</span>
+                    <strong>Access active</strong>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="cardCopy"><span class="kicker">Gyms and clubs</span><h3><a class="cardTitleLink" href="/work/membership-management">Membership Management</a></h3><p>Member lifecycle, payments, access renewal, reminders, WhatsApp messaging, branches, roles and offline-first operation.</p><div class="meta"><span>Payments</span><span>WhatsApp</span><span>Multi-branch</span><span>Offline-first</span></div><span class="cardExplore" aria-hidden="true">Explore system <i>→</i></span></div>
+          <div class="cardCopy"><span class="kicker">Enterprise gyms &amp; clubs</span><h3><a class="cardTitleLink" href="/work/membership-management">Membership Management</a></h3><p>Multi-tenant, multi-branch gym OS uniting QR/RFID turnstile access, 80mm pro-shop POS, tax invoicing, class scheduling, WhatsApp retention, Tauri offline edge, and a member /portal.</p><div class="meta"><span>QR/RFID Gate</span><span>80mm POS</span><span>Tauri Edge</span><span>Member /portal</span></div><span class="cardExplore" aria-hidden="true">Explore system <i>→</i></span></div>
         </article>
 
         <article class="card c8 peach reveal" data-category="product">
