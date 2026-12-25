@@ -1,4 +1,5 @@
 import { ServiceVisual } from "@/components/service-visuals";
+import { ShowcaseReel } from "@/components/showcase-reel";
 import { fragments } from "./fragments";
 
 export function TopBanner() {
@@ -10,7 +11,57 @@ export function SiteHeader() {
 }
 
 export function HeroSection() {
-  return <>{fragments.hero}</>;
+  return (
+    <section className="hero" id="home">
+      <div className="heroGrid heroGridShowcase container">
+        <div className="heroCopy">
+          <span className="eyebrow">Founder-led software studio</span>
+          <h1>
+            Software built around how your business{" "}
+            <span>actually works.</span>
+          </h1>
+          <p>
+            Falah Tech designs complete operational systems, from ERP, retail
+            POS and banking workflows to restaurant platforms, club operating
+            systems, legal case management and infrastructure tools.
+          </p>
+          <div className="heroActions">
+            <a className="btn btnPrimary" href="/work">
+              Explore all 8 systems{" "}
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a className="btn btnOutline" href="/contact#contact">
+              Discuss your project
+            </a>
+          </div>
+          <div className="heroProof">
+            <div className="proofPips">
+              <i>MMS</i>
+              <i>SCC</i>
+              <i>SSS</i>
+            </div>
+            <span>
+              8 production systems across banking, retail, hospitality, gyms,
+              legal services and DevOps.
+            </span>
+          </div>
+        </div>
+        <div className="heroReelCol">
+          <ShowcaseReel />
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function ProofStrip() {

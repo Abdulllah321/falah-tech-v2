@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { LenisProvider } from "@/components/lenis-provider";
+import { IntroVideoLightbox } from "@/components/intro-video-lightbox";
 import {
   CORE_KEYWORDS,
   DEFAULT_OG_IMAGE,
@@ -119,6 +120,7 @@ export default function RootLayout({
       <body>
         <LenisProvider />
         {children}
+        <IntroVideoLightbox />
         <Script src="/site.js" strategy="afterInteractive" />
       </body>
     </html>

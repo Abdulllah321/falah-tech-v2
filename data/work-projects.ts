@@ -1132,14 +1132,21 @@ export const workProjects: WorkProject[] = [
     tags: ["Tauri v2 + Rust", "Offline SQLite", "Khata / Udhaar", "58mm & 80mm POS"],
     inquiryNeed: "Retail POS",
     introVideo: {
-      title: "Retail POS — Counter Speed & Khata Walkthrough",
+      title: "Al Madina Retail POS — Offline Counter, Khata & Inventory Film",
       subtitle:
-        "See how keyboard-only billing (F2–F9), Roman Urdu fuzzy search, Kachi Parchi estimates, and automatic Khata & stock ledgers run 100% offline on Windows and Android.",
-      duration: "2:00 walkthrough",
+        "See how keyboard-only billing (F2–F8), barcode scanning, hardware size/brand catalogs, quotations, Customer Khata/Udhaar, supplier purchases, and closing drawer reconciliation run 100% offline on Windows and Android.",
+      duration: "1:00 film",
       posterSrc: "/projects/retail-pos/intro-poster.jpg",
       videoSrc: "/projects/retail-pos/intro.mp4",
     },
     gallery: [
+      {
+        tag: "Live Counter UI",
+        title: "Real Bilingual Hardware Counter Screen (F2–F8 Shortcuts & Quick Items)",
+        caption:
+          "Actual Al Madina POS counter screen featuring quick-tap hardware items, barcode auto-scan (F3), inline PKR rate editing, Walk-in/Udhaar toggle (F5), Hold bill (F4), and one-key Checkout (F8).",
+        src: "/projects/retail-pos/live-billing-ui.png",
+      },
       {
         tag: "Offline Architecture",
         title: "Windows & Android Native Stack (Tauri v2 + Rust + SQLite WAL)",

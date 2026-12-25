@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Badge } from "@/kit/controls/Badge";
 import { Divider } from "@/kit/parts/Divider";
 import { Row } from "@/kit/parts/Row";
@@ -8,6 +8,7 @@ import type { Act } from "@/kit/act";
 import { Stage, type LookTokens } from "@/kit/stage";
 import { useReducedMotion } from "@/kit/reduced-motion";
 import { Bar, Text, Window } from "@/kit/window";
+import { ShowcaseReel } from "@/components/showcase-reel";
 import { useSiteMotionPaused } from "@/components/use-site-motion-paused";
 import "./marketing-page-heroes.css";
 
@@ -306,196 +307,6 @@ function HeroScene({
   );
 }
 
-type ShowcaseSystem = {
-  slug: string;
-  shortName: string;
-  domain: string;
-  name: string;
-  stackLine: string;
-  proofBadge: string;
-  accent: string;
-  imageSrc: string;
-  imageAlt: string;
-};
-
-const flagshipSystems: ShowcaseSystem[] = [
-  {
-    slug: "membership-management",
-    shortName: "MMS Club OS",
-    domain: "Gym & Club OS",
-    name: "MMS — V-FIT Arena",
-    stackLine: "React 19 · NestJS · Prisma 7 · Tauri Offline Edge · QR/RFID",
-    proofBadge: "18 Modules · Multi-Tenant",
-    accent: "#a3e635",
-    imageSrc: "/projects/membership-management/kiosk-and-portal.jpeg",
-    imageAlt: "MMS Kiosk Turnstile, Class Schedule, and Member Portal",
-  },
-  {
-    slug: "server-command-center",
-    shortName: "Server Fleet",
-    domain: "Infrastructure Ops",
-    name: "Server Command Center",
-    stackLine: "10-Server Linux Fleet · Live SSH Telemetry · Automated Backups",
-    proofBadge: "10 Nodes · Real-Time Ops",
-    accent: "#38bdf8",
-    imageSrc: "/projects/server-command-center/intro-poster.png",
-    imageAlt: "Server Command Center ten-server telemetry dashboard",
-  },
-  {
-    slug: "shariah-support-services",
-    shortName: "Shariah Bank",
-    domain: "Enterprise Banking",
-    name: "Shariah Support & Services",
-    stackLine: "Branch Inspections · Scholar Interviews · Executive Compliance BI",
-    proofBadge: "Banking Scale · Web + Mobile",
-    accent: "#2dd4bf",
-    imageSrc: "/projects/shariah-support-services/command-center-analytics.jpg",
-    imageAlt: "Shariah Support & Services executive compliance analytics",
-  },
-  {
-    slug: "dineora",
-    shortName: "Dineora POS",
-    domain: "Hospitality Platform",
-    name: "Dineora — Restaurant OS",
-    stackLine: "POS · Live Kitchen Pass (KDS) · Multi-Branch · Catering & Loyalty",
-    proofBadge: "Live POS → KDS Flow",
-    accent: "#fb923c",
-    imageSrc: "/projects/dineora/intro-poster.jpg",
-    imageAlt: "Dineora hospitality POS and kitchen platform",
-  },
-  {
-    slug: "omni-rest",
-    shortName: "OmniREST",
-    domain: "Developer Tooling",
-    name: "OmniREST API Engine",
-    stackLine: "Multi-DB Adapters · OpenAPI Generation · RBAC & Query Builder",
-    proofBadge: "Zero-Boilerplate APIs",
-    accent: "#c084fc",
-    imageSrc: "/projects/omni-rest/system-flow.jpeg",
-    imageAlt: "OmniREST multi-database API engine architecture",
-  },
-];
-
-function WorkPortfolioDeck() {
-  const paused = useSiteMotionPaused();
-  const reducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
-
-  const isPlaying = !paused && !reducedMotion && !hovered;
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % flagshipSystems.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
-
-  const active = flagshipSystems[activeIndex];
-  const goPrev = () =>
-    setActiveIndex(
-      (prev) => (prev - 1 + flagshipSystems.length) % flagshipSystems.length,
-    );
-  const goNext = () =>
-    setActiveIndex((prev) => (prev + 1) % flagshipSystems.length);
-
-  return (
-    <div
-      className="workReelWrap"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{ ["--reel-accent" as string]: active.accent }}
-    >
-      {/* Subtle layered depth plates behind the active stage */}
-      <div className="workReelBackPlate workReelBackPlate2" aria-hidden="true" />
-      <div className="workReelBackPlate workReelBackPlate1" aria-hidden="true" />
-
-      <div className="workReelStage">
-        <div className="workReelViewport">
-          {flagshipSystems.map((sys, idx) => (
-            <img
-              key={sys.slug}
-              src={sys.imageSrc}
-              alt={sys.imageAlt}
-              className={`workReelImg${idx === activeIndex ? " isVisible" : ""}`}
-              loading={idx === 0 ? "eager" : "lazy"}
-            />
-          ))}
-          <div className="workReelScrim" aria-hidden="true" />
-
-          <div className="workReelTopHud">
-            <span className="workReelPill">
-              <i aria-hidden="true" />
-              <b>0{activeIndex + 1} / 0{flagshipSystems.length}</b>
-              <span>{active.domain}</span>
-            </span>
-
-            <div className="workReelTopRight">
-              <span className="workReelProof">{active.proofBadge}</span>
-              <div className="workReelArrows">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous featured system"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next featured system"
-                >
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="workReelBottomHud">
-            <div className="workReelMeta">
-              <h2>{active.name}</h2>
-              <p>{active.stackLine}</p>
-            </div>
-            <a className="workReelCta" href={`/work/${active.slug}`}>
-              Explore system <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div
-          className="workReelDock"
-          role="tablist"
-          aria-label="Switch featured production system"
-        >
-          {flagshipSystems.map((sys, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={sys.slug}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`workReelThumb${isActive ? " isActive" : ""}`}
-                onClick={() => setActiveIndex(idx)}
-              >
-                <span className="workReelThumbFrame">
-                  <img src={sys.imageSrc} alt="" aria-hidden="true" />
-                  <span
-                    className={`workReelProgress${isActive && isPlaying ? " isRunning" : ""}`}
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="workReelThumbLabel">{sys.shortName}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function WorkPageHero() {
   return (
     <section className="pageHero pageHeroWork" aria-labelledby="work-page-title">
@@ -506,10 +317,10 @@ export function WorkPageHero() {
             Systems built for the work behind the business.
           </h1>
           <p>
-            Explore eight production systems across banking, retail,
+            Explore all eight production systems across banking, retail,
             hospitality, membership operations, legal services, and developer
-            tooling. Each project focuses on the real workflows software needs
-            to support.
+            tooling. Preview any system&apos;s intro film directly or open the
+            full architecture breakdown.
           </p>
           <div className="pageHeroActions">
             <a className="btn btnPrimary" href="/contact#contact">
@@ -520,12 +331,12 @@ export function WorkPageHero() {
             </a>
           </div>
           <ul className="pageHeroTags" aria-label="Work categories">
-            <li>Enterprise systems</li>
-            <li>Business products</li>
-            <li>Developer tools</li>
+            <li>8 production systems</li>
+            <li>Interactive intro films</li>
+            <li>Direct technical ownership</li>
           </ul>
         </div>
-        <WorkPortfolioDeck />
+        <ShowcaseReel />
       </div>
     </section>
   );
