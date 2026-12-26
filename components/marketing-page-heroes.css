@@ -39,6 +39,15 @@
   padding-block: 56px 64px;
 }
 
+.pageHeroWork .pageHeroGrid {
+  padding-block: 38px 52px;
+}
+
+.pageHeroWork .pageHeroCopy > h1 {
+  font-size: clamp(2.5rem, 3.9vw, 3.85rem);
+  line-height: 1.05;
+}
+
 .pageHeroCopy {
   min-width: 0;
 }
