@@ -297,7 +297,12 @@ export function parseAssistantTokens(raw: string): ParsedAssistantMessage {
   });
 
   text = text.replace(/\[\[LEAD_FORM:([^\]]+)\]\]/gi, (_, need: string) => {
-    if (!leadNeed) leadNeed = need.trim();
+    if (!leadNeed) {
+      const cleaned = need.trim();
+      leadNeed = /^(exact\s+need|need|topic|system)$/i.test(cleaned)
+        ? "Custom business software"
+        : cleaned;
+    }
     return "";
   });
 

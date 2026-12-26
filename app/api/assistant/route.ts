@@ -145,11 +145,45 @@ function sanitizeAssistantOutput(
     }
   }
 
-  // Scrub marketer jargon "lead form" into client-friendly walkthrough language
+  // Scrub marketer jargon "lead form" & placeholder LEAD_FORM values
   out = out.replace(/\bfill out our lead form\b/gi, "share your details below for a free live walkthrough");
   out = out.replace(/\bour lead form\b/gi, "the quick walkthrough request card below");
+  out = out.replace(/\[\[LEAD_FORM:(?:Exact\s+Need|Need|Topic)\]\]/gi, "[[LEAD_FORM:Custom business software]]");
 
   return out;
+}
+
+const SYSTEM_AUTO_TAG_RULES: [RegExp, string][] = [
+  [/\bFull\s+Retail\s+ERP\b/i, "full-retail-erp"],
+  [/\bAl[\s\u00A0\u202F]+Madina\s+Retail\s+POS\b/i, "retail-pos"],
+  [/\bMembership[\s-]+Management(\s+System|\s*\(MMS\))?\b/i, "membership-management"],
+  [/\bDineora\b/i, "dineora"],
+  [/\bCase\s+Management\s+Portal\b/i, "case-management"],
+  [/\bShariah\s+Support\s*&\s*Services\b/i, "shariah-support-services"],
+  [/\bServer\s+Command\s+Center\b/i, "server-command-center"],
+  [/\bOmni[\s\u00A0\u202F]*REST\b/i, "omni-rest"],
+];
+
+/**
+ * Ensures that whenever the model explicitly recommends one of our 8 named systems
+ * in prose, its interactive [[SYSTEM:slug]] Watch-Intro card is guaranteed to appear.
+ */
+function inferMissingSystemTags(sanitizedText: string): string {
+  const existing = new Set<string>();
+  const matches = sanitizedText.matchAll(/\[\[SYSTEM:([a-z0-9-]+)\]\]/gi);
+  for (const m of matches) {
+    existing.add(m[1].toLowerCase());
+  }
+  if (existing.size >= 2) return "";
+
+  const additions: string[] = [];
+  for (const [pattern, slug] of SYSTEM_AUTO_TAG_RULES) {
+    if (existing.size + additions.length >= 2) break;
+    if (!existing.has(slug) && pattern.test(sanitizedText)) {
+      additions.push(`[[SYSTEM:${slug}]]`);
+    }
+  }
+  return additions.length > 0 ? `\n${additions.join("\n")}` : "";
 }
 
 /**
@@ -477,6 +511,18 @@ export async function POST(req: Request) {
           }
         }
         flushSafeWindow(true);
+        const finalSanitized = sanitizeAssistantOutput(
+          rawAccumulated,
+          allowDevStackTerms,
+        );
+        const autoSystemTags = inferMissingSystemTags(finalSanitized);
+        if (autoSystemTags) {
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({ token: autoSystemTags })}\n\n`,
+            ),
+          );
+        }
         controller.enqueue(
           encoder.encode(
             `data: ${JSON.stringify({ done: true, provider: `groq:${usedModel}` })}\n\n`,
