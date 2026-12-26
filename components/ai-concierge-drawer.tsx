@@ -93,10 +93,12 @@ function InlineLeadCaptureCard({
   defaultNeed,
   pathname,
   conversationPreview,
+  onDismiss,
 }: {
   defaultNeed: string;
   pathname: string;
   conversationPreview: string;
+  onDismiss: () => void;
 }) {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -234,7 +236,18 @@ function InlineLeadCaptureCard({
     <form className="aiLeadCard" onSubmit={handleSubmit} noValidate>
       <div className="aiLeadHead">
         <strong>Book a free live walkthrough</strong>
-        <span>Direct to founder</span>
+        <div className="aiLeadHeadRight">
+          <span>Direct to founder</span>
+          <button
+            type="button"
+            className="aiLeadClose"
+            onClick={onDismiss}
+            aria-label="Hide walkthrough form"
+            title="Hide form"
+          >
+            <X size={13} aria-hidden="true" />
+          </button>
+        </div>
       </div>
       <p className="aiLeadSub">
         Topic: <strong>{defaultNeed}</strong> · Includes training &amp; support
@@ -314,6 +327,9 @@ export default function AiConciergeDrawer({
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dismissedLeadIds, setDismissedLeadIds] = useState<
+    Record<string, boolean>
+  >({});
 
   const drawerRef = useRef<HTMLElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
@@ -549,6 +565,7 @@ export default function AiConciergeDrawer({
   const resetChat = () => {
     abortRef.current?.abort();
     setBusy(false);
+    setDismissedLeadIds({});
     setMessages([
       {
         id: "welcome",
@@ -559,9 +576,25 @@ export default function AiConciergeDrawer({
   };
 
   const lastUserQuestion = useMemo(() => {
-    const found = [...messages].reverse().find((m) => m.role === "user");
+    const found = [...messages]
+      .reverse()
+      .find((m) => m.role === "user" && m.content.trim().length > 14);
     return found ? found.content.slice(0, 180) : "";
   }, [messages]);
+
+  // Never stack multiple inline booking forms: only render the single most recent non-dismissed one
+  const activeLeadMsgId = useMemo(() => {
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const m = messages[i];
+      if (m.role !== "assistant" || m.streaming || dismissedLeadIds[m.id]) {
+        continue;
+      }
+      const need =
+        m.forcedLeadNeed ?? parseAssistantTokens(m.content).leadNeed ?? null;
+      if (need) return m.id;
+    }
+    return null;
+  }, [dismissedLeadIds, messages]);
 
   const showStarterChips = messages.length <= 1 && !busy;
 
@@ -727,11 +760,14 @@ export default function AiConciergeDrawer({
                   );
                 })}
 
-              {!msg.streaming && leadNeed && (
+              {!msg.streaming && leadNeed && msg.id === activeLeadMsgId && (
                 <InlineLeadCaptureCard
                   defaultNeed={leadNeed}
                   pathname={pathname}
                   conversationPreview={lastUserQuestion}
+                  onDismiss={() =>
+                    setDismissedLeadIds((prev) => ({ ...prev, [msg.id]: true }))
+                  }
                 />
               )}
             </div>

@@ -117,9 +117,32 @@ const FORBIDDEN_JARGON_REPLACEMENTS: [RegExp, string][] = [
   [/\bmonorepo\b/gi, "unified platform"],
 ];
 
+function isCasualGreetingOnly(userText: string): boolean {
+  const cleaned = userText
+    .trim()
+    .toLowerCase()
+    .replace(/[!?.،,]+/g, "")
+    .replace(/\s+/g, " ");
+  if (!cleaned) return true;
+  const greetingPatterns = [
+    /^(hi|hello|hey|hy|hii+|hola|yo|good\s+(morning|afternoon|evening))(\s+(there|world|falah(\s+ai|\s+tech)?|team|bro|bhai|sir))?$/,
+    /^(salam|assalam\s*o?\s*alaikum|aoa|asalamualaikum|adaab)(\s+(bhai|sir|team|ji))?$/,
+    /^(how\s+are\s+you|kya\s+haal\s+hai|kaise\s+ho|kesay\s+hain|who\s+are\s+you|what\s+is\s+this)$/,
+  ];
+  return greetingPatterns.some((re) => re.test(cleaned));
+}
+
+function hasExplicitLeadOrPricingIntent(userText: string): boolean {
+  return /\b(price|pricing|cost|quote|quotation|budget|rate|package|discount|fee|fees|kitna|kitni|kharcha|demo|walkthrough|book|schedule|appointment|contact|call|phone|whatsapp|email|talk\s+to|speak\s+with|founder|raabta|hire|buy|purchase|khareed|get\s+started|sign\s+up|trial|proposal)\b/i.test(
+    userText,
+  );
+}
+
 function sanitizeAssistantOutput(
   raw: string,
   allowDevStackTerms: boolean,
+  allowSystemCards: boolean,
+  allowLeadForm: boolean,
 ): string {
   // 1. Strip any <think>...</think> blocks (complete or trailing unclosed)
   let out = raw.replace(/<think>[\s\S]*?<\/think>/gi, "");
@@ -145,10 +168,18 @@ function sanitizeAssistantOutput(
     }
   }
 
-  // Scrub marketer jargon "lead form" & placeholder LEAD_FORM values
+  // 5. Scrub marketer jargon "lead form" & placeholder LEAD_FORM values
   out = out.replace(/\bfill out our lead form\b/gi, "share your details below for a free live walkthrough");
   out = out.replace(/\bour lead form\b/gi, "the quick walkthrough request card below");
   out = out.replace(/\[\[LEAD_FORM:(?:Exact\s+Need|Need|Topic)\]\]/gi, "[[LEAD_FORM:Custom business software]]");
+
+  // 6. Strict Intent Gates: never show forms or product cards uninvited on casual greetings/feature chats
+  if (!allowLeadForm) {
+    out = out.replace(/\[\[LEAD_FORM:[^\]]*\]\]/gi, "");
+  }
+  if (!allowSystemCards) {
+    out = out.replace(/\[\[SYSTEM:[^\]]*\]\]/gi, "");
+  }
 
   return out;
 }
@@ -197,10 +228,15 @@ function buildGroundedFallbackReply(
   const q = userMessage.toLowerCase();
   const ur = looksRomanUrdu(userMessage);
 
-  const wantsDemoOrPrice =
-    /\b(demo|walkthrough|price|pricing|cost|quote|contact|book|call|whatsapp|fee|fees|kitna|kitni|raabta|milna|start|buy|khareed)\b/i.test(
-      q,
-    );
+  if (isCasualGreetingOnly(userMessage)) {
+    return ur
+      ? "Walaikum Assalam! **Falah Tech** mein khush aamdeed. Aap kis qisam ka business chala rahe hain (retail shop, multi-branch chain, gym, restaurant, law firm, ya custom workflow)? Main aapke kaam ke mutabiq best system bata deta hoon."
+      : "Hello! Welcome to **Falah Tech**. What kind of business do you run (retail chain, single shop, gym, restaurant, law firm, or custom workflow)? Tell me a little about your daily operation and I'll point you to the best fit.";
+  }
+
+  const wantsDemoOrPrice = hasExplicitLeadOrPricingIntent(q);
+  const maybeLeadTag = (need: string) =>
+    wantsDemoOrPrice ? `\n[[LEAD_FORM:${need}]]` : "";
 
   if (/\b(support|training|after launch|maintenance|backup help|guarantee|care|help desk|gayab|scam|disappear)\b/i.test(q)) {
     return ur
@@ -214,44 +250,44 @@ function buildGroundedFallbackReply(
 
   if (/\b(khata|udhaar|udhar|parchi|dukaan|dukan|hardware|shop|offline pos|retail pos|single shop|monthly fee)\b/i.test(q) || (currentPath.includes("retail-pos") && !/\berp\b/i.test(q))) {
     return ur
-      ? "**Al Madina Retail POS** single shops aur hardware/retail counters ke liye bana hai — **100% offline** aur **zero monthly fee** ke saath:\n- Internet ya bijli jane par bhi billing aur 58mm/80mm thermal receipts chalti rehti hain.\n- English, Urdu aur Roman Urdu search, error-free **Customer Khata (Udhaar)**, aur **Kachi Parchi** estimates built-in hain.\n- Staff sirf billing karta hai, aapka purchase rate aur profit **Owner PIN** ke peeche safe rehta hai.\n[[SYSTEM:retail-pos]]\n[[LEAD_FORM:Retail POS]]"
-      : "**Al Madina Retail POS** is built for busy retail and hardware shops — **100% offline** with **zero monthly fees**:\n- Keeps billing and printing 58mm/80mm thermal receipts even without internet or during power cuts.\n- English, Urdu & Roman Urdu search, dispute-free **Customer Khata (Udhaar)**, and **Kachi Parchi** quotes built in.\n- Purchase costs and true profit stay locked behind your **Owner PIN**, backed by hands-on setup and ongoing support.\n[[SYSTEM:retail-pos]]\n[[LEAD_FORM:Retail POS]]";
+      ? `**Al Madina Retail POS** single shops aur hardware/retail counters ke liye bana hai — **100% offline** aur **zero monthly fee** ke saath:\n- Internet ya bijli jane par bhi billing aur 58mm/80mm thermal receipts chalti rehti hain.\n- English, Urdu aur Roman Urdu search, error-free **Customer Khata (Udhaar)**, aur **Kachi Parchi** estimates built-in hain.\n- Staff sirf billing karta hai, aapka purchase rate aur profit **Owner PIN** ke peeche safe rehta hai.\n[[SYSTEM:retail-pos]]${maybeLeadTag("Retail POS")}`
+      : `**Al Madina Retail POS** is built for busy retail and hardware shops — **100% offline** with **zero monthly fees**:\n- Keeps billing and printing 58mm/80mm thermal receipts even without internet or during power cuts.\n- English, Urdu & Roman Urdu search, dispute-free **Customer Khata (Udhaar)**, and **Kachi Parchi** quotes built in.\n- Purchase costs and true profit stay locked behind your **Owner PIN**, backed by hands-on setup and ongoing support.\n[[SYSTEM:retail-pos]]${maybeLeadTag("Retail POS")}`;
   }
 
   if (/\b(erp|multi[- ]?branch|chain|warehouse|fbr|payroll|accounting|profit & loss|p&l|import|customs|wholesale|compare)\b/i.test(q) || currentPath.includes("full-retail-erp")) {
     return ur
-      ? "**Full Retail ERP** multi-branch retail chains aur wholesalers ke liye complete business system hai:\n- Har outlet par **offline counter POS** aur instant **FBR QR receipts** — internet aate hi auto-sync.\n- Warehouses, import landed costing (customs/freight), supplier purchasing, automatic midnight accounting, aur staff payroll sab ek jagah.\n- Har company ka data bilkul alag aur private rehta hai — full ongoing support ke saath.\n[[SYSTEM:full-retail-erp]]\n[[LEAD_FORM:ERP or workflow platform]]"
-      : "**Full Retail ERP** unifies multi-branch retail chains and wholesalers from counter sale to final Profit & Loss:\n- **Offline counter POS** with instant FBR Tier-1 QR receipts, 7 voucher types, and cross-store returns.\n- Exact import landed costing, multi-warehouse stock control, automatic midnight retail accounting, and monthly payroll.\n- Roll out in comfortable phases with hands-on staff training and dedicated ongoing support.\n[[SYSTEM:full-retail-erp]]\n[[LEAD_FORM:ERP or workflow platform]]";
+      ? `**Full Retail ERP** multi-branch retail chains aur wholesalers ke liye complete business system hai:\n- Har outlet par **offline counter POS** aur instant **FBR QR receipts** — internet aate hi auto-sync.\n- Warehouses, import landed costing (customs/freight), supplier purchasing, automatic midnight accounting, aur staff payroll sab ek jagah.\n- Har company ka data bilkul alag aur private rehta hai — full ongoing support ke saath.\n[[SYSTEM:full-retail-erp]]${maybeLeadTag("ERP or workflow platform")}`
+      : `**Full Retail ERP** unifies multi-branch retail chains and wholesalers from counter sale to final Profit & Loss:\n- **Offline counter POS** with instant FBR Tier-1 QR receipts, 7 voucher types, and cross-store returns.\n- Exact import landed costing, multi-warehouse stock control, automatic midnight retail accounting, and monthly payroll.\n- Roll out in comfortable phases with hands-on staff training and dedicated ongoing support.\n[[SYSTEM:full-retail-erp]]${maybeLeadTag("ERP or workflow platform")}`;
   }
 
   if (/\b(gym|fitness|club|turnstile|membership|mms|wellness|rfid|trainer|supplement)\b/i.test(q) || currentPath.includes("membership-management")) {
     return ur
-      ? "**Membership Management (MMS)** gyms aur multi-branch fitness clubs ki leakage rokne ke liye bana hai:\n- **QR/RFID Turnstile Gates** expired members aur card sharing ko gate par hi rok dete hain.\n- Front-desk Wi-Fi band hone par bhi check-ins aur pro-shop supplement POS receipts chalti rehti hain.\n- Automatic **24h/48h WhatsApp renewal reminders**, class bookings aur digital QR Member Pass shamil hain.\n[[SYSTEM:membership-management]]\n[[LEAD_FORM:Membership management]]"
-      : "**Membership Management (MMS)** helps gyms and wellness clubs stop unpaid walk-ins and boost renewals:\n- **QR/RFID turnstile access** with anti-passback blocks expired or shared passes automatically.\n- Offline-ready front desk keeps check-ins and pro-shop supplement POS running during Wi-Fi drops.\n- Automated **24h/48h WhatsApp renewal reminders**, class schedules, and a self-service member QR pass — with dedicated setup and support.\n[[SYSTEM:membership-management]]\n[[LEAD_FORM:Membership management]]";
+      ? `**Membership Management (MMS)** gyms aur multi-branch fitness clubs ki leakage rokne ke liye bana hai:\n- **QR/RFID Turnstile Gates** expired members aur card sharing ko gate par hi rok dete hain.\n- Front-desk Wi-Fi band hone par bhi check-ins aur pro-shop supplement POS receipts chalti rehti hain.\n- Automatic **24h/48h WhatsApp renewal reminders**, class bookings aur digital QR Member Pass shamil hain.\n[[SYSTEM:membership-management]]${maybeLeadTag("Membership management")}`
+      : `**Membership Management (MMS)** helps gyms and wellness clubs stop unpaid walk-ins and boost renewals:\n- **QR/RFID turnstile access** with anti-passback blocks expired or shared passes automatically.\n- Offline-ready front desk keeps check-ins and pro-shop supplement POS running during Wi-Fi drops.\n- Automated **24h/48h WhatsApp renewal reminders**, class schedules, and a self-service member QR pass — with dedicated setup and support.\n[[SYSTEM:membership-management]]${maybeLeadTag("Membership management")}`;
   }
 
   if (/\b(restaurant|cafe|food|hotel|kitchen|kds|catering|dineora|table|menu|dish)\b/i.test(q) || currentPath.includes("dineora")) {
     return ur
-      ? "**Dineora** restaurants aur catering businesses ko busy rush hours mein smooth chalane ke liye bana hai:\n- Fast counter & table POS seedha **Kitchen Display Screen** par tickets bhejta hai.\n- Ek tap par **Live Sold-Out** toggle se servers kabhi khatam hui dish ka order nahi lete.\n- Daily dine-in, big catering events, loyalty aur multi-branch control — hands-on menu setup aur ongoing support ke saath.\n[[SYSTEM:dineora]]\n[[LEAD_FORM:Restaurant or catering platform]]"
-      : "**Dineora** keeps busy restaurants and catering teams calm during rush hour:\n- Fast table & counter POS synced directly with **Kitchen Display** prep tickets.\n- One-tap **live sold-out control** prevents ordering depleted dishes across every counter.\n- Daily service, bulk catering bookings, loyalty, and multi-branch reporting — backed by hands-on menu setup and ongoing support.\n[[SYSTEM:dineora]]\n[[LEAD_FORM:Restaurant or catering platform]]";
+      ? `**Dineora** restaurants aur catering businesses ko busy rush hours mein smooth chalane ke liye bana hai:\n- Fast counter & table POS seedha **Kitchen Display Screen** par tickets bhejta hai.\n- Ek tap par **Live Sold-Out** toggle se servers kabhi khatam hui dish ka order nahi lete.\n- Daily dine-in, big catering events, loyalty aur multi-branch control — hands-on menu setup aur ongoing support ke saath.\n[[SYSTEM:dineora]]${maybeLeadTag("Restaurant or catering platform")}`
+      : `**Dineora** keeps busy restaurants and catering teams calm during rush hour:\n- Fast table & counter POS synced directly with **Kitchen Display** prep tickets.\n- One-tap **live sold-out control** prevents ordering depleted dishes across every counter.\n- Daily service, bulk catering bookings, loyalty, and multi-branch reporting — backed by hands-on menu setup and ongoing support.\n[[SYSTEM:dineora]]${maybeLeadTag("Restaurant or catering platform")}`;
   }
 
   if (/\b(law|legal|court|case|advocate|vakil|hearing|cause list|litigation|lawyer)\b/i.test(q) || currentPath.includes("case-management")) {
     return ur
-      ? "**Case Management Portal** law firms aur advocates ke liye bana hai taa ke koi hearing miss na ho:\n- Multi-district monthly aur daily **Court Calendar** mobile aur desktop par live dekhein.\n- Har case file mein court orders aur petitions saath-saath, plus **1-click printable cause lists** aur **15 ready WhatsApp templates**.\n[[SYSTEM:case-management]]\n[[LEAD_FORM:Legal case management]]"
-      : "**Case Management Portal** keeps litigation teams prepared before court opens:\n- Multi-district monthly & daily **Court Calendar** accessible from office or mobile at court.\n- Full case diaries pairing past orders with petitions, **1-click printable cause lists**, and **15 ready WhatsApp templates** — backed by direct onboarding and ongoing support.\n[[SYSTEM:case-management]]\n[[LEAD_FORM:Legal case management]]";
+      ? `**Case Management Portal** law firms aur advocates ke liye bana hai taa ke koi hearing miss na ho:\n- Multi-district monthly aur daily **Court Calendar** mobile aur desktop par live dekhein.\n- Har case file mein court orders aur petitions saath-saath, plus **1-click printable cause lists** aur **15 ready WhatsApp templates**.\n[[SYSTEM:case-management]]${maybeLeadTag("Legal case management")}`
+      : `**Case Management Portal** keeps litigation teams prepared before court opens:\n- Multi-district monthly & daily **Court Calendar** accessible from office or mobile at court.\n- Full case diaries pairing past orders with petitions, **1-click printable cause lists**, and **15 ready WhatsApp templates** — backed by direct onboarding and ongoing support.\n[[SYSTEM:case-management]]${maybeLeadTag("Legal case management")}`;
   }
 
   if (/\b(bank|shariah|audit|scholar|dar|branch visit|compliance|interview)\b/i.test(q) || currentPath.includes("shariah-support-services")) {
     return ur
-      ? "**Shariah Support & Services** 800+ banking branches ke audits aur daily scholar reporting ko completely digital banata hai:\n- Field Mobile & Web App par **Daily Activity Records (DAR)**, staff interviews aur mandatory **photo evidence** on-site log hoti hai.\n- Management Command Center par live KPI appraisals, branch comparisons aur 1-click PDF/Excel reports milti hain.\n[[SYSTEM:shariah-support-services]]\n[[LEAD_FORM:Banking compliance & audits]]"
-      : "**Shariah Support & Services** digitizes branch audits, DAR tracking, and executive KPI intelligence across 800+ branches:\n- Scholars log Daily Activity Records, live Satisfied/Unsatisfied staff interviews, and mandatory **photo evidence** on-site.\n- Management tracks branch comparisons, KPI appraisals, and one-click PDF/Excel exports — with dedicated onboarding and ongoing support.\n[[SYSTEM:shariah-support-services]]\n[[LEAD_FORM:Banking compliance & audits]]";
+      ? `**Shariah Support & Services** 800+ banking branches ke audits aur daily scholar reporting ko completely digital banata hai:\n- Field Mobile & Web App par **Daily Activity Records (DAR)**, staff interviews aur mandatory **photo evidence** on-site log hoti hai.\n- Management Command Center par live KPI appraisals, branch comparisons aur 1-click PDF/Excel reports milti hain.\n[[SYSTEM:shariah-support-services]]${maybeLeadTag("Banking compliance & audits")}`
+      : `**Shariah Support & Services** digitizes branch audits, DAR tracking, and executive KPI intelligence across 800+ branches:\n- Scholars log Daily Activity Records, live Satisfied/Unsatisfied staff interviews, and mandatory **photo evidence** on-site.\n- Management tracks branch comparisons, KPI appraisals, and one-click PDF/Excel exports — with dedicated onboarding and ongoing support.\n[[SYSTEM:shariah-support-services]]${maybeLeadTag("Banking compliance & audits")}`;
   }
 
   if (/\b(server|vps|downtime|uptime|backup|deploy|monitor|android server)\b/i.test(q) || currentPath.includes("server-command-center")) {
     return ur
-      ? "**Server Command Center** aapke saare business servers ko Windows aur Android se ek jagah control karta hai:\n- Live health alerts, **zero-downtime updates**, automated database backups aur **biometric vault security**.\n[[SYSTEM:server-command-center]]\n[[LEAD_FORM:Product engineering support]]"
-      : "**Server Command Center** keeps your business servers healthy from Windows and Android in one place:\n- Live health alerts, **zero-downtime staged updates**, automated database backups, and **biometric credential security**.\n[[SYSTEM:server-command-center]]\n[[LEAD_FORM:Product engineering support]]";
+      ? `**Server Command Center** aapke saare business servers ko Windows aur Android se ek jagah control karta hai:\n- Live health alerts, **zero-downtime updates**, automated database backups aur **biometric vault security**.\n[[SYSTEM:server-command-center]]${maybeLeadTag("Product engineering support")}`
+      : `**Server Command Center** keeps your business servers healthy from Windows and Android in one place:\n- Live health alerts, **zero-downtime staged updates**, automated database backups, and **biometric credential security**.\n[[SYSTEM:server-command-center]]${maybeLeadTag("Product engineering support")}`;
   }
 
   if (/\b(omni|api|prisma|npm|open[- ]?source|swagger|developer)\b/i.test(q) || currentPath.includes("omni-rest")) {
@@ -400,6 +436,10 @@ export async function POST(req: Request) {
     /\b(omni[- ]?rest)\b/i.test(
       cleanMessages.map((m) => m.content).join(" "),
     );
+  const casualGreeting = isCasualGreetingOnly(lastUserMsg.content);
+  const allowSystemCards = !casualGreeting;
+  const allowLeadForm =
+    !casualGreeting && hasExplicitLeadOrPricingIntent(lastUserMsg.content);
 
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (!groqKey) {
@@ -465,11 +505,13 @@ export async function POST(req: Request) {
         const sanitized = sanitizeAssistantOutput(
           rawAccumulated,
           allowDevStackTerms,
+          allowSystemCards,
+          allowLeadForm,
         );
-        // Hold back a tiny 28-char tail while streaming so multi-char jargon words or tags can't split across chunks
+        // Hold back a 48-char tail while streaming so trailing [[LEAD_FORM:...]] or [[SYSTEM:...]] tags can be cleanly gated before emit
         const safeEnd = isFinal
           ? sanitized.length
-          : Math.max(0, sanitized.length - 28);
+          : Math.max(0, sanitized.length - 48);
         if (safeEnd > emittedSanitizedLen) {
           const delta = sanitized.slice(emittedSanitizedLen, safeEnd);
           emittedSanitizedLen = safeEnd;
@@ -511,17 +553,21 @@ export async function POST(req: Request) {
           }
         }
         flushSafeWindow(true);
-        const finalSanitized = sanitizeAssistantOutput(
-          rawAccumulated,
-          allowDevStackTerms,
-        );
-        const autoSystemTags = inferMissingSystemTags(finalSanitized);
-        if (autoSystemTags) {
-          controller.enqueue(
-            encoder.encode(
-              `data: ${JSON.stringify({ token: autoSystemTags })}\n\n`,
-            ),
+        if (allowSystemCards) {
+          const finalSanitized = sanitizeAssistantOutput(
+            rawAccumulated,
+            allowDevStackTerms,
+            allowSystemCards,
+            allowLeadForm,
           );
+          const autoSystemTags = inferMissingSystemTags(finalSanitized);
+          if (autoSystemTags) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ token: autoSystemTags })}\n\n`,
+              ),
+            );
+          }
         }
         controller.enqueue(
           encoder.encode(

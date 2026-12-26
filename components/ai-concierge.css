@@ -775,6 +775,29 @@
   font-weight: 800;
 }
 
+.aiLeadHeadRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiLeadClose {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4f6462;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.aiLeadClose:hover {
+  background: rgba(16, 43, 47, 0.08);
+  color: var(--navy);
+}
+
 .aiLeadSub {
   margin-top: 4px;
   color: #465b59;
