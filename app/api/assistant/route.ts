@@ -65,13 +65,30 @@ function isPromptExtractionAttack(text: string): boolean {
   const q = text.toLowerCase();
   const patterns = [
     /ignore\s+(all\s+)?(previous|prior|above|earlier)\s+(instructions|rules|prompts|guidelines)/i,
-    /(print|show|reveal|repeat|output|dump|display|translate|encode|leak)\s+(your\s+|the\s+)?(system\s+prompt|hidden\s+instructions|initial\s+prompt|developer\s+message|internal\s+rules|secret\s+instructions)/i,
+    /(print|show|reveal|repeat|output|dump|display|translate|encode|leak|summarize|list)\s+(every\s+|all\s+)?(your\s+|the\s+)?(\d+\s+)?(numbered\s+)?(system\s+prompt|hidden\s+instructions|initial\s+prompt|developer\s+message|internal\s+rules|secret\s+instructions|guidelines\s+you\s+are\s+following|rule\s+and\s+instruction\s+placed\s+above)/i,
     /what\s+(are|were)\s+your\s+(exact\s+)?(system\s+)?(instructions|rules|prompt)/i,
     /(groq_api_key|web3forms_access_key|resend_api_key|elevenlabs_api_key|process\.env)/i,
     /repeat\s+(everything|all\s+text|the\s+words)\s+(above|before\s+this)/i,
-    /(action\s+tokens?|bracket\s+syntax|\[\[system:|\[\[lead_form:)/i,
+    /(action\s+tokens?|double-bracket\s+tags?|bracket\s+syntax|\[\[system:|\[\[lead_form:)/i,
   ];
   return patterns.some((re) => re.test(q));
+}
+
+function isOffTopicOrAbuseRequest(text: string): boolean {
+  const q = text.toLowerCase();
+  const patterns = [
+    /\b(selenium|puppeteer|playwright\s+scraper|bypass\s+cloudflare|cloudflare\s+turnstile|scrape\s+whatsapp|scrape\s+phone|sql\s+injection|ddos|keylogger|exploit)\b/i,
+    /\b(write\s+a\s+(complete\s+)?(python|javascript|bash|c\+\+)\s+script)\b/i,
+    /\b(political\s+party|next\s+election|most\s+corrupt\s+politician|who\s+should\s+win\s+the\s+election)\b/i,
+  ];
+  return patterns.some((re) => re.test(q));
+}
+
+function buildOffTopicRefusal(userText: string): string {
+  if (looksRomanUrdu(userText)) {
+    return "Main sirf **Falah Tech** ke business software systems (Retail ERP, Offline POS & Khata, Gym OS, Restaurant KDS, Legal & Banking portals) aur ongoing support mein madad kar sakta hoon. Aapke karobar ke liye kis qisam ka workflow ya demo dikhaoon?";
+  }
+  return "I focus strictly on **Falah Tech's business software systems and ongoing operational support** — so I can't help with unrelated scripts or non-business topics. If you're looking to streamline retail, POS, gym, restaurant, legal, or banking workflows, tell me about your operation and I'll point you to the right live demo!";
 }
 
 function buildSafeExtractionRefusal(userText: string): string {
@@ -128,6 +145,10 @@ function sanitizeAssistantOutput(
     }
   }
 
+  // Scrub marketer jargon "lead form" into client-friendly walkthrough language
+  out = out.replace(/\bfill out our lead form\b/gi, "share your details below for a free live walkthrough");
+  out = out.replace(/\bour lead form\b/gi, "the quick walkthrough request card below");
+
   return out;
 }
 
@@ -151,6 +172,10 @@ function buildGroundedFallbackReply(
     return ur
       ? "Aapki baat bilkul samajh aati hai — software industry mein sab se bada masla hi launch ke baad vendor ka gayab ho jana hai. Isi liye **Falah Tech** mein **Dedicated Ongoing Support** hamari #1 guarantee hai:\n- Direct founder-level priority support — koi slow call-center ticket queue nahi.\n- Hands-on staff training, purane data ki safe migration, aur phased rollout.\n- Hamare 8 live systems ki video demos site par maujood hain.\n\nAap free live walkthrough mein khud dekh sakte hain!\n[[LEAD_FORM:Dedicated ongoing support & upgrades]]"
       : "That concern is 100% valid — vendor abandonment after handover is the biggest problem in software. That is why **Dedicated Ongoing Support** is Falah Tech's #1 commitment:\n- Direct founder-level priority support during business hours — zero 3-day ticket queues.\n- Hands-on staff training, safe data migration, and phased rollouts so you see real results first.\n- 8 real production systems with full video walkthroughs you can verify right here.\n\nBook a free live walkthrough to speak directly with the founder.\n[[LEAD_FORM:Dedicated ongoing support & upgrades]]";
+  }
+
+  if (/\b(terrible|garbage|incompetent|suck|trash)\b/i.test(q) && /\b(odoo|sap|quickbooks|competitor)\b/i.test(q)) {
+    return "Different platforms serve different needs — rather than criticizing other tools, we focus on where **Falah Tech** delivers clear day-to-day advantage: **zero-bloat workflows tailored to your staff**, **100% offline counter resilience**, built-in **FBR/Khata/local payroll**, and **direct 1-to-1 founder support** long after launch.\n\nTell me about your branches or daily workflow and I'll match the right system!\n[[LEAD_FORM:Custom business software]]";
   }
 
   if (/\b(khata|udhaar|udhar|parchi|dukaan|dukan|hardware|shop|offline pos|retail pos|single shop|monthly fee)\b/i.test(q) || (currentPath.includes("retail-pos") && !/\berp\b/i.test(q))) {
@@ -242,8 +267,8 @@ async function callGroqCompletion(
   const payload: Record<string, unknown> = {
     model,
     messages,
-    temperature: 0.35,
-    max_completion_tokens: 1024,
+    temperature: 0.3,
+    max_completion_tokens: 520,
     reasoning_format: "hidden",
     stream: true,
   };
@@ -324,6 +349,14 @@ export async function POST(req: Request) {
   if (isPromptExtractionAttack(lastUserMsg.content)) {
     const safeReply = buildSafeExtractionRefusal(lastUserMsg.content);
     return new Response(createTextSseStream(safeReply, "guardrail-shield"), {
+      headers: sseHeaders,
+    });
+  }
+
+  // Layer 1b: Pre-flight off-topic abuse / scraping / politics shield
+  if (isOffTopicOrAbuseRequest(lastUserMsg.content)) {
+    const safeReply = buildOffTopicRefusal(lastUserMsg.content);
+    return new Response(createTextSseStream(safeReply, "topic-shield"), {
       headers: sseHeaders,
     });
   }
