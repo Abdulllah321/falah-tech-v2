@@ -35,10 +35,18 @@
 
 .srCard.isFront {
   pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   border-color: color-mix(in srgb, var(--card-accent) 40%, rgba(255, 255, 255, 0.16));
   box-shadow:
     0 30px 72px rgba(8, 24, 28, 0.34),
     0 14px 40px color-mix(in srgb, var(--card-accent) 16%, transparent);
+}
+
+.srCard.isFront.isDragging {
+  cursor: grabbing;
 }
 
 /* Top studio chrome bar */
@@ -142,6 +150,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
   animation: srImgFade 280ms ease both;
 }
 
@@ -173,6 +183,12 @@
   -webkit-backdrop-filter: blur(12px);
   max-width: calc(100% - 20px);
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.srViewChips::-webkit-scrollbar {
+  display: none;
 }
 
 .srViewChip {
@@ -297,6 +313,16 @@
   filter: brightness(1.06);
 }
 
+.srSwipeHint {
+  display: none;
+  justify-content: center;
+  margin-top: 8px;
+  color: #6b8582;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
 /* Sleek, compact 8-System Selector Grid (fits cleanly below card without bulk) */
 .srSelectorGrid {
   display: grid;
@@ -389,6 +415,10 @@ body.motion-paused .srPillProg {
 }
 
 @media (max-width: 760px) {
+  .srSwipeHint {
+    display: flex;
+  }
+
   .srProof {
     display: none;
   }
@@ -397,6 +427,15 @@ body.motion-paused .srPillProg {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+
+  .srMeta {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .srMeta p {
+    white-space: normal;
   }
 
   .srActions {

@@ -333,8 +333,33 @@ export function ShowcaseReel({ className }: { className?: string }) {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const prevIndexRef = useRef<number>(0);
   const mountedRef = useRef(false);
+  const [dragging, setDragging] = useState(false);
 
-  const isPlaying = !paused && !reducedMotion && !hovered && !modalOpen;
+  // Tactile drag state (pointer events — works with mouse, trackpad & mobile touch)
+  const dragRef = useRef<{
+    active: boolean;
+    locked: "none" | "horizontal" | "vertical";
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startTime: number;
+    lastX: number;
+    dx: number;
+  }>({
+    active: false,
+    locked: "none",
+    pointerId: -1,
+    startX: 0,
+    startY: 0,
+    startTime: 0,
+    lastX: 0,
+    dx: 0,
+  });
+
+  // Stores the exact release vector when a drag commits a card switch so GSAP continues seamlessly
+  const throwExitRef = useRef<{ dx: number; dir: number } | null>(null);
+
+  const isPlaying = !paused && !reducedMotion && !hovered && !modalOpen && !dragging;
 
   // Pause auto-cycling while the IntroVideoLightbox is open
   useEffect(() => {
@@ -381,6 +406,8 @@ export function ShowcaseReel({ className }: { className?: string }) {
     prevIndexRef.current = activeIndex;
 
     const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+    const throwExit = throwExitRef.current;
+    throwExitRef.current = null;
 
     cards.forEach((el, i) => {
       if (!el) return;
@@ -388,53 +415,84 @@ export function ShowcaseReel({ className }: { className?: string }) {
       const target = getSlotStyle(nextOffset);
 
       if (i === prevIdx) {
-        // Outgoing front card: gracefully drops DOWN and sinks out of view, then quietly tucks to back of deck
+        // Outgoing front card: drops smoothly DOWN (or continues from drag release vector)
         gsap.set(el, { zIndex: 40 });
         tl.to(
           el,
-          {
-            y: 68,
-            scale: 0.92,
-            rotateX: -6,
-            opacity: 0,
-            filter: "brightness(0.7)",
-            duration: 0.56,
-            ease: "power3.inOut",
-            force3D: true,
-            onComplete: () => {
-              gsap.set(el, {
-                ...target,
+          throwExit
+            ? {
+                x: throwExit.dx + throwExit.dir * 120,
+                y: 84,
+                scale: 0.9,
+                rotation: throwExit.dir * 9,
+                rotateX: -5,
+                opacity: 0,
+                filter: "brightness(0.7)",
+                duration: 0.48,
+                ease: "power3.out",
                 force3D: true,
-              });
-            },
-          },
+                onComplete: () => {
+                  gsap.set(el, {
+                    x: 0,
+                    rotation: 0,
+                    ...target,
+                    force3D: true,
+                  });
+                },
+              }
+            : {
+                x: 0,
+                y: 68,
+                scale: 0.92,
+                rotation: 0,
+                rotateX: -6,
+                opacity: 0,
+                filter: "brightness(0.7)",
+                duration: 0.56,
+                ease: "power3.inOut",
+                force3D: true,
+                onComplete: () => {
+                  gsap.set(el, {
+                    x: 0,
+                    rotation: 0,
+                    ...target,
+                    force3D: true,
+                  });
+                },
+              },
           0,
         );
       } else if (i === activeIndex) {
-        // Incoming card from behind: rises smoothly UP from peeking deck slot into front focus
+        // Incoming card from behind: rises smoothly UP from its current/peeking slot into front focus
         const currentY = Number(gsap.getProperty(el, "y")) || -18;
-        const startY = currentY > -8 ? -20 : currentY;
+        const currentScale = Number(gsap.getProperty(el, "scale")) || 0.95;
+        const currentOpacity = Number(gsap.getProperty(el, "opacity")) || 0.8;
+        const startY = throwExit ? currentY : currentY > -8 ? -20 : currentY;
         gsap.set(el, { zIndex: 30 });
         tl.fromTo(
           el,
           {
+            x: 0,
+            rotation: 0,
             y: startY,
-            scale: 0.945,
-            rotateX: 2,
-            opacity: 0.78,
-            filter: "brightness(0.76)",
+            scale: throwExit ? currentScale : 0.945,
+            rotateX: throwExit ? 0 : 2,
+            opacity: throwExit ? Math.max(currentOpacity, 0.78) : 0.78,
+            filter: throwExit ? "brightness(0.9)" : "brightness(0.76)",
           },
           {
+            x: 0,
+            rotation: 0,
             y: 0,
             scale: 1,
             rotateX: 0,
             opacity: 1,
             filter: "brightness(1)",
-            duration: 0.72,
+            duration: throwExit ? 0.52 : 0.72,
             ease: "expo.out",
             force3D: true,
           },
-          0.04,
+          0.02,
         );
       } else {
         // All remaining deck cards glide smoothly to their new depth slot
@@ -442,16 +500,18 @@ export function ShowcaseReel({ className }: { className?: string }) {
         tl.to(
           el,
           {
+            x: 0,
+            rotation: 0,
             y: target.y,
             scale: target.scale,
             rotateX: 0,
             opacity: target.opacity,
             filter: target.filter,
-            duration: 0.66,
+            duration: 0.62,
             ease: "expo.out",
             force3D: true,
           },
-          0.04,
+          0.03,
         );
       }
     });
@@ -469,6 +529,173 @@ export function ShowcaseReel({ className }: { className?: string }) {
     }, 5600);
     return () => window.clearInterval(timer);
   }, [isPlaying]);
+
+  // Tactile horizontal drag / swipe handlers on the front card
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      // Ignore right-click or clicks on buttons/links inside the card
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("button, a")) return;
+
+      dragRef.current = {
+        active: true,
+        locked: "none",
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startTime: performance.now(),
+        lastX: e.clientX,
+        dx: 0,
+      };
+    },
+    [],
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = dragRef.current;
+      if (!d.active || d.pointerId !== e.pointerId) return;
+
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+
+      if (d.locked === "none") {
+        if (Math.hypot(dx, dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.1) {
+          // Vertical scroll intent on mobile — bail immediately so page scrolls naturally
+          d.locked = "vertical";
+          d.active = false;
+          return;
+        }
+        d.locked = "horizontal";
+        setDragging(true);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture errors on synthetic events
+        }
+      }
+
+      if (d.locked !== "horizontal") return;
+      d.dx = dx;
+      d.lastX = e.clientX;
+
+      const frontEl = cardRefs.current[activeIndex];
+      const nextEl = cardRefs.current[(activeIndex + 1) % TOTAL];
+      const next2El = cardRefs.current[(activeIndex + 2) % TOTAL];
+      const progress = Math.min(Math.abs(dx) / 160, 1);
+
+      if (frontEl) {
+        gsap.set(frontEl, {
+          x: dx,
+          y: Math.abs(dx) * 0.14,
+          rotation: dx * 0.032,
+          scale: 1 - progress * 0.045,
+          force3D: true,
+        });
+      }
+
+      // Live-scrub the peeking card behind upward as the user pulls the front card
+      if (nextEl) {
+        gsap.set(nextEl, {
+          y: -15 + progress * 12,
+          scale: 0.955 + progress * 0.038,
+          opacity: 0.88 + progress * 0.1,
+          filter: `brightness(${0.74 + progress * 0.22})`,
+          force3D: true,
+        });
+      }
+
+      if (next2El) {
+        gsap.set(next2El, {
+          y: -28 + progress * 10,
+          scale: 0.91 + progress * 0.035,
+          opacity: 0.56 + progress * 0.24,
+          force3D: true,
+        });
+      }
+    },
+    [activeIndex],
+  );
+
+  const finishDrag = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = dragRef.current;
+      if (!d.active || d.pointerId !== e.pointerId) return;
+
+      const wasHorizontal = d.locked === "horizontal";
+      const dx = d.dx;
+      const elapsed = Math.max(performance.now() - d.startTime, 16);
+      const velocity = dx / elapsed; // px per ms
+
+      d.active = false;
+      d.locked = "none";
+      if (wasHorizontal) {
+        setDragging(false);
+        try {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          }
+        } catch {
+          // Ignore release errors
+        }
+      } else {
+        return;
+      }
+
+      const shouldCommit = Math.abs(dx) > 64 || Math.abs(velocity) > 0.42;
+
+      if (shouldCommit) {
+        const dir = dx < 0 ? -1 : 1;
+        throwExitRef.current = { dx, dir };
+        // Swipe left (dx < 0) advances to next card; swipe right goes to previous card
+        switchTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      } else {
+        // Elastic spring snap-back if user didn't drag far enough
+        const frontEl = cardRefs.current[activeIndex];
+        const nextEl = cardRefs.current[(activeIndex + 1) % TOTAL];
+        const next2El = cardRefs.current[(activeIndex + 2) % TOTAL];
+
+        if (frontEl) {
+          gsap.to(frontEl, {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            duration: 0.52,
+            ease: "elastic.out(1, 0.72)",
+            force3D: true,
+          });
+        }
+        if (nextEl) {
+          const slot1 = getSlotStyle(1);
+          gsap.to(nextEl, {
+            y: slot1.y,
+            scale: slot1.scale,
+            opacity: slot1.opacity,
+            filter: slot1.filter,
+            duration: 0.42,
+            ease: "power3.out",
+            force3D: true,
+          });
+        }
+        if (next2El) {
+          const slot2 = getSlotStyle(2);
+          gsap.to(next2El, {
+            y: slot2.y,
+            scale: slot2.scale,
+            opacity: slot2.opacity,
+            filter: slot2.filter,
+            duration: 0.42,
+            ease: "power3.out",
+            force3D: true,
+          });
+        }
+      }
+    },
+    [activeIndex, switchTo],
+  );
 
   const active = ALL_SHOWCASE_SYSTEMS[activeIndex];
 
@@ -492,9 +719,13 @@ export function ShowcaseReel({ className }: { className?: string }) {
               ref={(node) => {
                 cardRefs.current[idx] = node;
               }}
-              className={`srCard${isFront ? " isFront" : ""}`}
+              className={`srCard${isFront ? " isFront" : ""}${isFront && dragging ? " isDragging" : ""}`}
               aria-hidden={!isFront}
               style={{ ["--card-accent" as string]: sys.accent }}
+              onPointerDown={isFront ? handlePointerDown : undefined}
+              onPointerMove={isFront ? handlePointerMove : undefined}
+              onPointerUp={isFront ? finishDrag : undefined}
+              onPointerCancel={isFront ? finishDrag : undefined}
             >
               {/* Clean top studio bar ABOVE screenshot (zero overlap on product UI) */}
               <div className="srCardBar">
@@ -535,6 +766,7 @@ export function ShowcaseReel({ className }: { className?: string }) {
                   src={currentView.src}
                   alt={currentView.alt}
                   className="srMediaImg"
+                  draggable={false}
                   loading={idx < 3 ? "eager" : "lazy"}
                 />
                 {sys.views.length > 1 && (
@@ -588,6 +820,11 @@ export function ShowcaseReel({ className }: { className?: string }) {
             </div>
           );
         })}
+      </div>
+
+      {/* Subtle swipe cue on mobile & touch screens */}
+      <div className="srSwipeHint" aria-hidden="true">
+        <span>← Drag or swipe card to switch →</span>
       </div>
 
       {/* Sleek, compact 8-System Selector Strip below the floating 3D stack */}
