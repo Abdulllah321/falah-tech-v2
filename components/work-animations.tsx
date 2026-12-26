@@ -16,6 +16,9 @@ import { useSiteMotionPaused } from "@/components/use-site-motion-paused";
 import "./work-animations.css";
 
 gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  window.__ftSyncScrollTrigger = () => ScrollTrigger.update();
+}
 
 /* -------------------------------------------------------------------------- */
 /* 1. Falah Tech Ripple Reveal (ported faithfully from Falah Tech Ripple Reveal) */

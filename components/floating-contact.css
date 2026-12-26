@@ -1,0 +1,138 @@
+.fcRoot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.fcTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  border-radius: 999px;
+  background: #0d262b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 16px 38px rgba(10, 28, 32, 0.28);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.fcTrigger:hover {
+  transform: translateY(-2px);
+  background: #11343b;
+  box-shadow: 0 20px 44px rgba(10, 28, 32, 0.36);
+}
+
+.fcDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 10px #2dd4bf;
+}
+
+.fcPanel {
+  width: 264px;
+  padding: 14px;
+  border: 1px solid rgba(16, 43, 47, 0.14);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 26px 60px rgba(10, 28, 32, 0.24);
+  color: var(--ink);
+}
+
+.fcHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fcHead strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.88rem;
+}
+
+.fcHead span {
+  display: block;
+  margin-top: 2px;
+  color: var(--soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.fcClose {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f8f2;
+  color: var(--ink);
+}
+
+.fcList {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.fcAction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fafbf8;
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.fcAction:hover {
+  border-color: rgba(20, 184, 166, 0.45);
+  background: var(--mint);
+}
+
+.fcActionPrimary {
+  border-color: #102b2f;
+  background: #102b2f;
+  color: #ffffff;
+}
+
+.fcActionPrimary:hover {
+  background: #163a3f;
+  color: #ffffff;
+}
+
+.fcActionWa {
+  border-color: #25d366;
+  background: #25d366;
+  color: #052312;
+}
+
+.fcActionWa:hover {
+  background: #20bd5a;
+}
+
+@media (max-width: 600px) {
+  .fcRoot {
+    right: 14px;
+    bottom: 14px;
+  }
+}

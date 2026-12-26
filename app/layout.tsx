@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Inter, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
-import { LenisProvider } from "@/components/lenis-provider";
+import { FloatingContact } from "@/components/floating-contact";
 import { IntroVideoLightbox } from "@/components/intro-video-lightbox";
+import { LenisProvider } from "@/components/lenis-provider";
 import {
   CORE_KEYWORDS,
   DEFAULT_OG_IMAGE,
@@ -14,6 +16,20 @@ import {
   buildRootJsonLd,
 } from "@/lib/seo";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -100,18 +116,8 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -121,6 +127,7 @@ export default function RootLayout({
         <LenisProvider />
         {children}
         <IntroVideoLightbox />
+        <FloatingContact />
         <Script src="/site.js" strategy="afterInteractive" />
       </body>
     </html>

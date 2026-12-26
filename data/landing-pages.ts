@@ -38,56 +38,56 @@ export const servicePages: ServiceLandingPageEntry[] = [
     kind: "service",
     visualKind: "workflow",
     slug: "custom-business-systems",
-    title: "Custom Business Systems",
-    metaTitle: "Custom Business Systems & ERP Development | Falah Tech",
+    title: "Custom Business Software",
+    metaTitle: "Custom Business Software & ERP Development with Dedicated Support | Falah Tech",
     description:
-      "Custom ERP and business software built around your workflows, roles, reporting needs, and integrations.",
-    eyebrow: "Software services",
+      "Replace scattered spreadsheets with custom ERP, inventory, billing, and workflow software built around how your business actually operates — backed by dedicated ongoing support.",
+    eyebrow: "Business software solutions",
     intro:
-      "Falah Tech designs operational software around the way your business works, from ERP and workflow automation to web and mobile applications.",
-    overviewHeading: "Software shaped around your operation",
+      "Off-the-shelf software forces your staff to change how they work. We build practical, easy-to-use business systems tailored around your exact branches, approvals, billing, and profit reports — with hands-on support after launch.",
+    overviewHeading: "Built around how your business makes money",
     overview:
-      "Start with the users, processes, reporting requirements, and systems your team relies on. The scope can bring those needs together in a purpose-built business system.",
+      "We start by understanding your daily floor bottlenecks, staff roles, and management reports — then turn them into one reliable system that saves hours every day and eliminates costly mistakes.",
     capabilities: [
       {
-        title: "ERP and workflow automation",
+        title: "End-to-end ERP & daily workflows",
         description:
-          "Map connected business processes into practical workflows for the roles involved.",
+          "Connect purchasing, stock, billing, staff attendance, payroll, and accounts so every department stays on the same page automatically.",
       },
       {
-        title: "Web and mobile applications",
+        title: "Easy screens for desktop & mobile",
         description:
-          "Build interfaces for the operational tasks people need to complete across devices.",
+          "Clean, fast interfaces that cashiers, branch managers, field teams, and owners can learn in minutes — even without internet.",
       },
       {
-        title: "Dashboards and integrations",
+        title: "Instant profit & owner dashboards",
         description:
-          "Connect systems and present the reporting information your operation needs.",
+          "See today's sales, pending collections, branch stock, and true monthly profit at a glance without waiting weeks for manual reports.",
       },
       {
-        title: "Business-first discovery",
+        title: "Dedicated training & post-launch support",
         description:
-          "Define users, bottlenecks, integrations, and success criteria before development.",
+          "We train your team, migrate your existing records, and stay directly reachable whenever you need help or new features.",
       },
     ],
-    deliveryHeading: "From discovery through deployment",
+    deliveryHeading: "Clear milestones, safe rollout, and long-term support",
     delivery:
-      "Work begins by mapping users, workflows, bottlenecks, integrations, and success criteria. Architecture and data models shape the delivery phases, followed by development, testing, deployment, documentation, and support.",
+      "You see working demos at every stage, go live without interrupting your daily operations, and keep direct access to our support team as your company adds new branches and workflows.",
     related: [
       {
-        title: "System adaptation",
+        title: "Ready-to-adapt systems",
         href: "/services/system-adaptation",
-        description: "Start from proven operational patterns with custom modules and branding.",
+        description: "Launch faster by tailoring one of our 8 proven industry systems to your brand.",
       },
       {
-        title: "Product engineering",
+        title: "Dedicated support & upgrades",
         href: "/services/product-engineering",
-        description: "Direct technical ownership for architecture, build, and deployment.",
+        description: "Priority software maintenance, performance rescues, and ongoing feature expansion.",
       },
       {
-        title: "Selected work",
+        title: "Watch live system demos",
         href: "/work",
-        description: "Explore eight production systems built for operational teams.",
+        description: "Explore eight proven business systems across retail, gyms, restaurants, banking, and legal.",
       },
     ],
   },
@@ -95,56 +95,56 @@ export const servicePages: ServiceLandingPageEntry[] = [
     kind: "service",
     visualKind: "adaptation",
     slug: "system-adaptation",
-    title: "System Adaptation",
-    metaTitle: "Business System Adaptation & Custom Modules | Falah Tech",
+    title: "Ready-to-Adapt Industry Systems",
+    metaTitle: "Tailored Retail, POS, Gym, Restaurant & Legal Software | Falah Tech",
     description:
-      "Adapt established software concepts with industry-specific workflows, custom modules, and branding.",
-    eyebrow: "Software services",
+      "Launch in weeks instead of months by adapting our proven retail ERP, offline POS, restaurant, gym, or legal systems to your exact rules and branding — with full support.",
+    eyebrow: "Faster time to launch",
     intro:
-      "Start from experience in retail, membership, hospitality, and legal operations, then adapt the system concept to your users and workflows.",
-    overviewHeading: "A practical starting point for familiar workflows",
+      "Why start from zero when we have already solved the hard problems for retail chains, hardware shops, gyms, restaurants, banks, and law firms? We adapt a proven foundation to match your rules, receipts, and brand.",
+    overviewHeading: "Proven in real businesses, customized for yours",
     overview:
-      "System adaptation can shorten discovery when the operation shares patterns with an established product concept. The selected workflows, modules, and branding are then tailored to your requirements.",
+      "You get the reliability of battle-tested operational software without rigid one-size-fits-all limits. Keep what already works and customize the exact workflows, tax rules, and reports your business needs.",
     capabilities: [
       {
-        title: "Industry-specific workflows",
+        title: "Proven industry workflows",
         description:
-          "Draw on existing experience across retail, membership, hospitality, and legal operations.",
+          "Start from working systems built for multi-branch retail, offline counter POS, gyms & clubs, restaurants, banking audits, and law practices.",
       },
       {
-        title: "Custom modules",
+        title: "Your rules, receipts & reports",
         description:
-          "Shape the system around the functions and operational steps your team needs.",
+          "Customize discount policies, tax invoices, WhatsApp alerts, branch permissions, and management reports to fit your team.",
       },
       {
-        title: "Custom branding",
+        title: "Your brand & full ownership",
         description:
-          "Adapt product presentation and interface details to your organization.",
+          "Delivered under your business identity with no per-seat surprises or locked-in monthly subscriptions.",
       },
       {
-        title: "Focused discovery",
+        title: "Onboarding & priority support",
         description:
-          "Use proven workflow patterns to make early scoping more direct.",
+          "Includes smooth data migration, hands-on staff training, and responsive post-launch support so your team is never stuck.",
       },
     ],
-    deliveryHeading: "Adapt the concept, not your whole operation",
+    deliveryHeading: "Adapt the software — never force your team to adapt",
     delivery:
-      "Discovery identifies which workflows fit an existing concept and where custom modules are needed. The resulting scope covers the system structure, interface, integrations, and phased implementation.",
+      "We walk through a live demo together, mark what matches your business and what needs tailoring, and roll out cleanly in phases with direct support at every step.",
     related: [
       {
-        title: "Custom business systems",
+        title: "Custom business software",
         href: "/services/custom-business-systems",
-        description: "Purpose-built ERP, workflow automation, dashboards, and integrations.",
+        description: "Purpose-built ERP, workflow automation, and reporting shaped from scratch.",
       },
       {
-        title: "Product engineering",
+        title: "Dedicated support & upgrades",
         href: "/services/product-engineering",
-        description: "Hands-on technical ownership for teams building difficult products.",
+        description: "Ongoing software care, reliability improvements, and feature growth.",
       },
       {
-        title: "Selected work",
+        title: "Watch live system demos",
         href: "/work",
-        description: "Explore eight production systems built for real operating teams.",
+        description: "See all eight real systems in action with video walkthroughs.",
       },
     ],
   },
@@ -152,56 +152,56 @@ export const servicePages: ServiceLandingPageEntry[] = [
     kind: "service",
     visualKind: "engineering",
     slug: "product-engineering",
-    title: "Product Engineering",
-    metaTitle: "Product Engineering & Development Support | Falah Tech",
+    title: "Dedicated Support & Upgrades",
+    metaTitle: "Dedicated Business Software Support, Maintenance & Upgrades | Falah Tech",
     description:
-      "Direct technical ownership for product teams, including architecture, development, improvement, deployment, and support.",
-    eyebrow: "Software services",
+      "Never get left alone with critical business software. Get priority post-launch support, fast bug resolution, upgrades for existing systems, and direct founder accountability.",
+    eyebrow: "Long-term software care",
     intro:
-      "Falah Tech provides hands-on technical ownership for founders and teams building difficult products or improving an existing product.",
-    overviewHeading: "Engineering support across the product lifecycle",
+      "In the software industry, support is everything. Whether we built your system or you need a dependable partner to stabilize, speed up, and maintain an existing business platform, we stand behind your operation every day.",
+    overviewHeading: "A dependable partner when your business is on the line",
     overview:
-      "Bring in direct engineering support for architecture and development, focused improvement to an existing product, or the work required to deploy and support a system.",
+      "Software is never truly finished — tax laws update, new branches open, and staff need quick answers during peak hours. You get direct access to a dedicated partner who fixes issues fast and keeps your system improving.",
     capabilities: [
       {
-        title: "Architecture",
+        title: "Priority issue resolution",
         description:
-          "Define the system structure and data models around product requirements.",
+          "Fast, direct help when counters, billing, or reports need immediate attention — no slow ticket queues or call-center handoffs.",
       },
       {
-        title: "Development",
+        title: "Fix & modernize existing software",
         description:
-          "Build practical milestones with working demonstrations throughout delivery.",
+          "Rescue slow, unreliable, or half-finished business software and turn it into a dependable daily tool your staff trusts.",
       },
       {
-        title: "Existing product improvement",
+        title: "Continuous feature growth",
         description:
-          "Improve a product's workflows, integrations, or implementation with focused engineering.",
+          "Add new branch controls, automated WhatsApp alerts, tax updates, and executive reports smoothly as your company scales.",
       },
       {
-        title: "Deployment and support",
+        title: "Monitoring, backups & peace of mind",
         description:
-          "Test, release, document, and maintain the product as requirements change.",
+          "Automated backups, uptime checks, and security updates so your business data stays safe and available around the clock.",
       },
     ],
-    deliveryHeading: "Direct technical responsibility",
+    deliveryHeading: "Direct ownership — zero excuses",
     delivery:
-      "Technical discovery, architecture, and core development are handled directly by the founder. When additional design, quality assurance, or specialist support is needed, collaborators can join the delivery.",
+      "One accountable partner handles support, improvements, and rollout so nothing gets lost between salespeople and developers.",
     related: [
       {
-        title: "Selected work",
+        title: "Watch live system demos",
         href: "/work",
-        description: "Explore systems and tools built for operational teams.",
+        description: "Explore eight proven production systems backed by dedicated support.",
       },
       {
-        title: "Custom business systems",
+        title: "Custom business software",
         href: "/services/custom-business-systems",
-        description: "Purpose-built systems for complex operational workflows.",
+        description: "Build a tailored system around your workflows and profit goals.",
       },
       {
-        title: "System adaptation",
+        title: "Ready-to-adapt systems",
         href: "/services/system-adaptation",
-        description: "Adapt product concepts to industry-specific requirements.",
+        description: "Launch faster with proven retail, POS, gym, restaurant, and legal software.",
       },
     ],
   },

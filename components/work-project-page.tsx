@@ -181,7 +181,7 @@ export function WorkProjectPage({ project }: { project: WorkProject }) {
                         {project.kicker}
                       </span>
                     </div>
-                    <div className="visual workDetailVisual">
+                    <div className="visual workDetailVisual" aria-hidden="true">
                       {visualEntry.node}
                     </div>
                   </div>
@@ -287,12 +287,12 @@ export function WorkProjectPage({ project }: { project: WorkProject }) {
           <div className="container">
             <div className="sectionHead">
               <div>
-                <span className="eyebrow">Engineering & delivery</span>
-                <h2>Built to hold up in daily operations.</h2>
+                <span className="eyebrow">Why businesses choose this</span>
+                <h2>Built for daily speed — backed by dedicated support.</h2>
               </div>
               <p>
-                Practical architecture choices designed for speed, reliability,
-                and clean future expansion.
+                Practical tools your team learns fast, reliable during busy
+                hours, and supported directly long after launch.
               </p>
             </div>
 

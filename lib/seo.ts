@@ -5,31 +5,32 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Falah Tech";
-export const SITE_TAGLINE = "Custom Software Studio & Enterprise Business Systems";
+export const SITE_TAGLINE =
+  "Custom Business Software, ERP, Offline POS & Dedicated Support";
 export const SITE_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const SITE_DESCRIPTION =
-  "Founder-led custom software studio building production ERP systems, multi-branch POS & KDS platforms, banking compliance portals, offline-first gym operating systems, legal case portals, and Linux infrastructure tools.";
+  "Custom business software built around how your team actually operates — multi-branch retail ERP, offline-first POS, restaurant KDS, gym management, banking compliance, and legal case portals, backed by dedicated ongoing support.";
 
 export const SITE_EMAIL = "hello@falah-tech.com";
 export const DEFAULT_OG_IMAGE = "/brand/og-cover.png";
 export const BRAND_LOGO_PATH = "/brand/falah-tech-logo.png";
 
 export const CORE_KEYWORDS: string[] = [
-  "Falah Tech",
-  "custom software development",
-  "enterprise business systems",
-  "custom ERP development",
-  "multi-branch POS software",
-  "restaurant POS and KDS",
-  "gym membership management system",
-  "Islamic banking Shariah compliance software",
-  "legal case management software",
-  "Linux server command center",
-  "multi-database REST API engine",
-  "offline-first Tauri desktop software",
-  "founder-led software studio",
-  "Next.js enterprise web applications",
-  "NestJS PostgreSQL architecture",
+  "custom business software development",
+  "custom ERP software for retail and wholesale",
+  "offline-first POS software for retail",
+  "multi-branch inventory and accounting ERP",
+  "FBR Tier-1 POS billing software",
+  "restaurant POS software with kitchen display system",
+  "gym membership management software with turnstile access",
+  "legal case management and court calendar software",
+  "banking Shariah compliance audit software",
+  "business software with dedicated ongoing support",
+  "24/7 POS and ERP maintenance and support",
+  "customer khata and udhaar POS software",
+  "custom workflow automation software",
+  "multi-branch retail management system",
+  "Falah Tech custom software studio",
 ];
 
 export function absoluteUrl(path: string): string {
@@ -107,10 +108,10 @@ export function buildRootJsonLd() {
         contactPoint: [
           {
             "@type": "ContactPoint",
-            contactType: "sales",
+            contactType: "customer support",
             email: SITE_EMAIL,
             url: `${SITE_URL}/contact`,
-            availableLanguage: ["English"],
+            availableLanguage: ["English", "Urdu"],
           },
         ],
       },
@@ -136,14 +137,14 @@ export function buildRootJsonLd() {
         priceRange: "$$$",
         provider: { "@id": `${SITE_URL}/#organization` },
         serviceType: [
-          "Custom Software Development",
-          "Enterprise ERP Systems",
-          "Multi-Branch Retail & Restaurant POS",
-          "Membership & Access Control Platforms",
-          "Banking Compliance & Audit Portals",
-          "Legal Case Management Systems",
-          "Infrastructure & Developer Tooling",
-          "Workflow Automation & Product Engineering",
+          "Custom Business Software Development",
+          "Multi-Branch Retail & Wholesale ERP",
+          "Offline-First Retail POS & Khata Systems",
+          "Restaurant POS & Kitchen Display Platforms",
+          "Gym & Fitness Club Membership Software",
+          "Banking Compliance & Field Audit Portals",
+          "Legal Case Management & Court Calendars",
+          "Dedicated Ongoing Software Support & Maintenance",
         ],
       },
     ],

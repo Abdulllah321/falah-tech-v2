@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { useReducedMotion } from "@/kit/reduced-motion";
@@ -35,8 +36,8 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
     shortName: "Retail ERP",
     domain: "Enterprise Retail Suite",
     name: "Full Retail ERP",
-    stackLine: "208 Models · 5 Portals + Electron Offline POS · FBR IMS · GL & Payroll",
-    proofBadge: "208 Models · DB-per-Tenant",
+    stackLine: "Offline Counter Billing · Multi-Branch Stock · Auto Profit & Loss · Payroll & Tax",
+    proofBadge: "All-in-One ERP · Dedicated Support",
     accent: "#a78bfa",
     introDuration: "1:50",
     views: [
@@ -65,10 +66,10 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   {
     slug: "membership-management",
     shortName: "MMS Club OS",
-    domain: "Gym & Club OS",
-    name: "MMS — V-FIT Arena",
-    stackLine: "React 19 · NestJS · Prisma 7 · Tauri Offline Edge · QR/RFID",
-    proofBadge: "18 Modules · Multi-Tenant",
+    domain: "Gyms & Wellness Clubs",
+    name: "Membership Management (MMS)",
+    stackLine: "Turnstile Gate Access · Pro-Shop Billing · Auto WhatsApp Renewals · Member Portal",
+    proofBadge: "Stop Leakage · Multi-Branch",
     accent: "#a3e635",
     introDuration: "1:30",
     views: [
@@ -80,15 +81,15 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
       {
         label: "POS & Retention",
         src: "/projects/membership-management/finance-and-pos.jpeg",
-        alt: "MMS pro-shop 80mm POS, tax invoicing, and WhatsApp retention",
+        alt: "MMS pro-shop billing, tax invoicing, and WhatsApp retention",
       },
       {
-        label: "Architecture",
+        label: "How It Works",
         src: "/projects/membership-management/system-flow.jpeg",
-        alt: "MMS Bun Turborepo web, NestJS API, and Tauri edge architecture",
+        alt: "How MMS connects front desk, turnstile gates, POS, and member portal",
       },
       {
-        label: "Poster",
+        label: "Intro Film",
         src: "/projects/membership-management/intro-poster.jpeg",
         alt: "MMS Membership Management System product intro poster",
       },
@@ -96,63 +97,63 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   },
   {
     slug: "server-command-center",
-    shortName: "Server Fleet",
-    domain: "Infrastructure Ops",
+    shortName: "Server Control",
+    domain: "Business Uptime & Ops",
     name: "Server Command Center",
-    stackLine: "10-Server Linux Fleet · Tauri v2 + Rust · Live SSH & Backups",
-    proofBadge: "10 Nodes · Real-Time Ops",
+    stackLine: "Monitor Every Server in One View · 1-Click Restarts, Safe Backups & Downtime Alerts",
+    proofBadge: "Prevent Downtime · 24/7 Control",
     accent: "#38bdf8",
     introDuration: "1:00",
     views: [
       {
-        label: "Fleet Cockpit",
+        label: "Live Cockpit",
         src: "/projects/server-command-center/intro-poster.png",
-        alt: "Server Command Center ten-server telemetry dashboard",
+        alt: "Server Command Center multi-server live health dashboard",
       },
       {
-        label: "Terminal & SFTP",
+        label: "Files & Control",
         src: "/projects/server-command-center/terminal-and-sftp.jpeg",
-        alt: "Server Command Center PTY terminal and native SFTP",
+        alt: "Server Command Center remote control and file manager",
       },
       {
-        label: "Security & DB",
+        label: "Security & Backups",
         src: "/projects/server-command-center/security-and-backups.jpeg",
-        alt: "Server Command Center encrypted vault, firewall and DB snapshots",
+        alt: "Server Command Center encrypted vault, firewall and automatic backups",
       },
       {
-        label: "Architecture",
+        label: "Overview",
         src: "/projects/server-command-center/system-flow.jpeg",
-        alt: "Server Command Center Rust backend and SQLite architecture",
+        alt: "Server Command Center desktop and mobile operations overview",
       },
     ],
   },
   {
     slug: "shariah-support-services",
-    shortName: "Shariah Bank",
-    domain: "Banking Operations",
+    shortName: "Banking Audits",
+    domain: "Banking Compliance",
     name: "Shariah Support & Services",
-    stackLine: "DAR Field App · Photo Audits · KPI Appraisals · 800+ Branches",
-    proofBadge: "800+ Branches · Web + Mobile",
+    stackLine: "Photo-Verified Branch Audits · Daily Staff Activity Logs · Instant Executive KPI Reports",
+    proofBadge: "800+ Branches · Live Oversight",
     accent: "#2dd4bf",
     introDuration: "2:15",
     views: [
       {
-        label: "Command BI",
+        label: "Executive BI",
         src: "/projects/shariah-support-services/command-center-analytics.jpg",
         alt: "Shariah Support & Services executive compliance analytics",
       },
       {
-        label: "Field Mobile",
+        label: "Field Mobile App",
         src: "/projects/shariah-support-services/field-audit-mobile.jpg",
-        alt: "Scholar mobile field audit, dress-code evidence and DAR app",
+        alt: "Scholar mobile field audit, photo evidence and daily activity app",
       },
       {
-        label: "System Flow",
+        label: "How It Connects",
         src: "/projects/shariah-support-services/system-flow.jpg",
-        alt: "Two synchronized environments for Shariah banking compliance",
+        alt: "Field mobile app synced live to the management command center",
       },
       {
-        label: "Poster",
+        label: "Intro Film",
         src: "/projects/shariah-support-services/intro-poster.jpg",
         alt: "Shariah Support & Services walkthrough poster",
       },
@@ -161,10 +162,10 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   {
     slug: "dineora",
     shortName: "Dineora POS",
-    domain: "Hospitality Platform",
-    name: "Dineora — Restaurant OS",
-    stackLine: "POS · Live Kitchen Pass (KDS) · Multi-Branch · Catering & Loyalty",
-    proofBadge: "Live POS → KDS Flow",
+    domain: "Restaurants & Catering",
+    name: "Dineora — Restaurant Platform",
+    stackLine: "Fast Table Billing · Live Kitchen Screen · Instant Sold-Out Alerts · Customer Loyalty",
+    proofBadge: "Faster Service · Multi-Branch",
     accent: "#fb923c",
     introDuration: "2:00",
     views: [
@@ -178,10 +179,10 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   {
     slug: "case-management",
     shortName: "Legal Cases",
-    domain: "Legal Operations",
+    domain: "Law Firms & Advocates",
     name: "Case Management Portal",
-    stackLine: "Court Calendar · Case Diary · 1-Click Cause Lists · 15 WA Templates",
-    proofBadge: "Multi-District Litigation",
+    stackLine: "Never Miss a Court Hearing · 1-Click Printable Cause Lists · Instant Client WhatsApp Alerts",
+    proofBadge: "Zero Missed Dates · All Districts",
     accent: "#f59e0b",
     introDuration: "1:20",
     views: [
@@ -201,7 +202,7 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
         alt: "One-click printable cause list and 15 WhatsApp client templates",
       },
       {
-        label: "Poster",
+        label: "Intro Film",
         src: "/projects/case-management/intro-poster.jpg",
         alt: "Case Management System product film poster",
       },
@@ -210,42 +211,42 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   {
     slug: "omni-rest",
     shortName: "OmniREST",
-    domain: "Developer Tooling",
+    domain: "For Engineering Teams",
     name: "OmniREST API Engine",
-    stackLine: "1 Prisma Schema → 7 Runtime Adapters · OpenAPI & Field Guards",
-    proofBadge: "Zero-Boilerplate APIs",
+    stackLine: "Launch Secure Backend APIs in Minutes Instead of Weeks · Built-in Docs & Guardrails",
+    proofBadge: "Ship 10× Faster · Open-Source",
     accent: "#c084fc",
     introDuration: "1:06",
     views: [
       {
-        label: "Architecture",
+        label: "How It Works",
         src: "/projects/omni-rest/system-flow.jpeg",
-        alt: "OmniREST Prisma schema to 7 runtime adapters flow",
+        alt: "OmniREST instant backend API generation overview",
       },
       {
-        label: "Query Engine",
+        label: "Queries & Filters",
         src: "/projects/omni-rest/adapters-and-queries.jpeg",
-        alt: "OmniREST dot-notation relation filters and cursor pagination",
+        alt: "OmniREST automatic filtering, reporting and pagination",
       },
       {
         label: "Security & Docs",
         src: "/projects/omni-rest/security-and-openapi.jpeg",
-        alt: "OmniREST field guards, complexity scoring and Swagger UI",
+        alt: "OmniREST built-in security controls and interactive docs",
       },
       {
-        label: "Poster",
+        label: "Intro Film",
         src: "/projects/omni-rest/intro-poster.jpeg",
-        alt: "OmniREST v0.5 product film poster",
+        alt: "OmniREST product film poster",
       },
     ],
   },
   {
     slug: "retail-pos",
     shortName: "Retail POS",
-    domain: "Offline-First Retail",
+    domain: "Shops & Hardware Counters",
     name: "Al Madina Retail POS",
-    stackLine: "Tauri v2 + SQLite WAL · 80mm Thermal · Derived Customer Khata",
-    proofBadge: "Zero Internet · Instant POS",
+    stackLine: "Keep Billing Without Internet · Error-Free Customer Khata · Thermal Slips & Owner Profit",
+    proofBadge: "100% Offline · Zero Monthly Fees",
     accent: "#34d399",
     introDuration: "1:00",
     views: [
@@ -257,15 +258,15 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
       {
         label: "Billing & Khata",
         src: "/projects/retail-pos/billing-and-khata.jpg",
-        alt: "Keyboard-first billing, thermal receipt and derived Udhaar ledger",
+        alt: "Fast counter billing, thermal receipt and customer Khata ledger",
       },
       {
         label: "Hisaab & Stock",
         src: "/projects/retail-pos/hisaab-and-inventory.jpg",
-        alt: "Size/brand variant inventory, supplier payables and PIN-locked profit",
+        alt: "Variant inventory, supplier payables and PIN-locked owner profit",
       },
       {
-        label: "Poster",
+        label: "Intro Film",
         src: "/projects/retail-pos/intro-poster.jpg",
         alt: "Al Madina POS built for retail by Falah Tech",
       },
@@ -329,11 +330,50 @@ export function ShowcaseReel({ className }: { className?: string }) {
   );
   const [hovered, setHovered] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState<number[]>([0]);
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const prevIndexRef = useRef<number>(0);
   const mountedRef = useRef(false);
   const [dragging, setDragging] = useState(false);
+
+  // Preload adjacent deck cards after initial paint so LCP downloads only 1 hero image
+  useEffect(() => {
+    const nextIdx = (activeIndex + 1) % TOTAL;
+    const prevIdx = (activeIndex - 1 + TOTAL) % TOTAL;
+
+    const addNeeded = () => {
+      setLoadedSlides((prev) => {
+        const set = new Set(prev);
+        let changed = false;
+        for (const candidate of [activeIndex, nextIdx, prevIdx]) {
+          if (!set.has(candidate)) {
+            set.add(candidate);
+            changed = true;
+          }
+        }
+        return changed ? Array.from(set) : prev;
+      });
+    };
+
+    if (activeIndex !== 0) {
+      addNeeded();
+      return;
+    }
+
+    const id =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(addNeeded, { timeout: 1500 })
+        : window.setTimeout(addNeeded, 800);
+
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(id);
+      } else {
+        window.clearTimeout(id);
+      }
+    };
+  }, [activeIndex]);
 
   // Tactile drag state (pointer events — works with mouse, trackpad & mobile touch)
   const dragRef = useRef<{
@@ -761,14 +801,23 @@ export function ShowcaseReel({ className }: { className?: string }) {
 
               {/* Unobstructed 16:9 Product Visual Viewport (shows ALL screens per system) */}
               <div className="srMediaFrame">
-                <img
-                  key={currentView.src}
-                  src={currentView.src}
-                  alt={currentView.alt}
-                  className="srMediaImg"
-                  draggable={false}
-                  loading={idx < 3 ? "eager" : "lazy"}
-                />
+                {loadedSlides.includes(idx) || isFront ? (
+                  <Image
+                    key={currentView.src}
+                    src={currentView.src}
+                    alt={currentView.alt}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 980px) 92vw, 680px"
+                    quality={80}
+                    priority={idx === 0}
+                    fetchPriority={idx === 0 ? "high" : "auto"}
+                    className="srMediaImg"
+                    draggable={false}
+                  />
+                ) : (
+                  <div className="srMediaImg" aria-hidden="true" />
+                )}
                 {sys.views.length > 1 && (
                   <div
                     className="srViewChips"

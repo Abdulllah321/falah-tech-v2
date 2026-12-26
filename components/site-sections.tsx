@@ -1,3 +1,4 @@
+import { ContactFormSection } from "@/components/contact-section";
 import { ServiceVisual } from "@/components/service-visuals";
 import { ShowcaseReel } from "@/components/showcase-reel";
 import { fragments } from "./fragments";
@@ -15,19 +16,20 @@ export function HeroSection() {
     <section className="hero" id="home">
       <div className="heroGrid heroGridShowcase container">
         <div className="heroCopy">
-          <span className="eyebrow">Founder-led software studio</span>
+          <span className="eyebrow">Custom business software &amp; support</span>
           <h1>
             Software built around how your business{" "}
             <span>actually works.</span>
           </h1>
           <p>
-            Falah Tech designs complete operational systems, from ERP, retail
-            POS and banking workflows to restaurant platforms, club operating
-            systems, legal case management and infrastructure tools.
+            No complicated tech jargon — just reliable ERP, offline POS,
+            restaurant, gym, banking, and legal systems designed to save your
+            staff hours, stop revenue leakage, and stay backed by dedicated
+            ongoing support after launch.
           </p>
           <div className="heroActions">
             <a className="btn btnPrimary" href="/work">
-              Explore all 8 systems{" "}
+              Watch all 8 system demos{" "}
               <svg
                 aria-hidden="true"
                 width="17"
@@ -41,18 +43,18 @@ export function HeroSection() {
               </svg>
             </a>
             <a className="btn btnOutline" href="/contact#contact">
-              Discuss your project
+              Book a free walkthrough
             </a>
           </div>
           <div className="heroProof">
             <div className="proofPips">
-              <i>MMS</i>
-              <i>SCC</i>
-              <i>SSS</i>
+              <i>ERP</i>
+              <i>POS</i>
+              <i>24/7</i>
             </div>
             <span>
-              8 production systems across banking, retail, hospitality, gyms,
-              legal services and DevOps.
+              Hands-on staff training, smooth setup &amp; dedicated post-launch
+              support included.
             </span>
           </div>
         </div>
@@ -73,44 +75,44 @@ export function ServicesSection() {
     {
       number: "01",
       kind: "workflow",
-      title: "Custom business systems",
+      title: "Custom business software",
       description:
-        "Software designed around your workflows, roles, reporting needs and integrations.",
+        "Replace messy spreadsheets and manual follow-ups with software tailored around your exact branches, billing, and profit reports.",
       features: [
-        "ERP and workflow automation",
-        "Web and mobile applications",
-        "Dashboards and integrations",
+        "Built around your team's daily workflow",
+        "Works cleanly on desktop, counter & mobile",
+        "Clear owner profit & branch visibility",
       ],
       href: "/services/custom-business-systems",
-      link: "Explore custom systems",
+      link: "Explore custom software",
     },
     {
       number: "02",
       kind: "adaptation",
-      title: "System adaptation",
+      title: "Ready-to-adapt systems",
       description:
-        "Start from proven experience in retail, membership, hospitality and legal operations.",
+        "Launch faster by starting from our proven systems for retail ERP, offline POS, gyms, restaurants, banking audits, and law firms.",
       features: [
-        "Faster discovery process",
-        "Industry-specific workflows",
-        "Custom modules and branding",
+        "Go live in weeks instead of months",
+        "Tailored receipts, tax rules & WhatsApp alerts",
+        "Your brand with zero forced monthly rent",
       ],
       href: "/services/system-adaptation",
-      link: "Explore system adaptation",
+      link: "Explore ready systems",
     },
     {
       number: "03",
       kind: "engineering",
-      title: "Product engineering",
+      title: "Dedicated support & care",
       description:
-        "Hands-on technical ownership for founders and teams building difficult products.",
+        "Support is everything in software. We train your staff, answer fast during busy hours, and keep upgrading your system as you grow.",
       features: [
-        "Architecture and development",
-        "Existing product improvement",
-        "Deployment and support",
+        "Direct priority help — no slow ticket queues",
+        "Hands-on onboarding & safe data migration",
+        "Ongoing updates as you add branches & staff",
       ],
       href: "/services/product-engineering",
-      link: "Explore product engineering",
+      link: "Explore dedicated support",
     },
   ] as const;
 
@@ -119,12 +121,12 @@ export function ServicesSection() {
       <div className="container">
         <div className="sectionHead reveal">
           <div>
-            <span className="eyebrow">Services</span>
-            <h2>The right delivery model for serious software.</h2>
+            <span className="eyebrow">How we help your business</span>
+            <h2>Practical software that fits your floor — backed by real support.</h2>
           </div>
           <p>
-            Commission a tailored system, adapt an established product concept
-            or bring in direct engineering support.
+            Start from scratch, adapt a proven industry system, or count on a
+            dependable support partner that never disappears after launch.
           </p>
         </div>
         <div className="serviceGrid">
@@ -167,7 +169,7 @@ export function ProcessSection() {
 }
 
 export function ContactSection() {
-  return <>{fragments.contact}</>;
+  return <ContactFormSection />;
 }
 
 export function SiteFooter() {

@@ -11,7 +11,8 @@
     document.body.classList.toggle("motion-paused",paused);
     motionToggle.disabled=RM;
     motionToggle.setAttribute("aria-pressed",String(paused));
-    motionToggle.setAttribute("aria-label",RM?"Decorative animations are disabled by your system preference":paused?"Resume decorative animations":"Pause decorative animations");
+    motionToggle.removeAttribute("aria-label");
+    motionToggle.title=RM?"Decorative animations are disabled by your system preference":paused?"Resume decorative animations":"Pause decorative animations";
     motionToggle.textContent=RM?"Motion reduced":paused?"Resume motion":"Pause motion";
   };
   if(motionToggle){
@@ -40,13 +41,18 @@
   let ticking=false;
   const onScroll=()=>{
     const y=window.scrollY;
-    const max=document.documentElement.scrollHeight-window.innerHeight;
     header.classList.toggle("scrolled",y>18);
-    if(!RM&&prog)prog.style.transform=`scaleX(${max>0?y/max:0})`;
+    if(!RM&&prog){
+      if(y<=0){prog.style.transform="scaleX(0)";}
+      else{
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        prog.style.transform=`scaleX(${max>0?y/max:0})`;
+      }
+    }
     ticking=false;
   };
   window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
-  onScroll();
+  if(window.scrollY>0)onScroll();
 
   const menuBtn=document.getElementById("menuButton");
   const navLinks=document.getElementById("navLinks");
@@ -208,8 +214,17 @@
     filterPill.style.top=(r.top-p.top)+"px";
     filterPill.style.height=r.height+"px";
   };
+  const filtersWrap=document.getElementById("filters");
   const activeFilter=document.querySelector(".filter.active");
-  if(activeFilter)moveFPill(activeFilter);
+  if(filtersWrap&&activeFilter){
+    const fpObs=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){
+        moveFPill(activeFilter);
+        fpObs.disconnect();
+      }
+    },{rootMargin:"200px 0px"});
+    fpObs.observe(filtersWrap);
+  }
 
   filterBtns.forEach(btn=>{
     btn.addEventListener("click",()=>{
@@ -231,82 +246,6 @@
       });
     });
   });
-
-  document.querySelectorAll(".fitChips button").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      document.querySelectorAll(".fitChips button").forEach(b=>{
-        const picked=b===btn;
-        b.classList.toggle("picked",picked);
-        b.setAttribute("aria-pressed",String(picked));
-      });
-      const sel=document.getElementById("need");
-      if(sel){
-        const val=btn.dataset.need;
-        for(const opt of sel.options){if(opt.value===val){sel.value=val;break;}}
-      }
-      btn.closest(".contactCopy").nextElementSibling.querySelector("#need").focus();
-    });
-  });
-
-  const msgEl=document.getElementById("message");
-  const countEl=document.getElementById("charCount");
-  if(msgEl&&countEl){
-    msgEl.addEventListener("input",()=>{
-      const n=msgEl.value.length;
-      countEl.textContent=n+" / 30 minimum";
-      countEl.style.color=n>=30?"var(--tealDark)":"var(--soft)";
-    });
-  }
-
-  const toastEl=document.getElementById("toast");
-  const toastMsg=document.getElementById("toastMsg");
-  let toastTimer;
-  const showToast=(msg,ok=true)=>{
-    if(!toastEl)return;
-    toastEl.querySelector("i").style.background=ok?"var(--teal2)":"#f0795a";
-    toastMsg.textContent=msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>toastEl.classList.remove("show"),4000);
-  };
-
-  const form=document.getElementById("projectForm");
-  const submitBtn=document.getElementById("submitBtn");
-  if(form){
-    form.addEventListener("submit",e=>{
-      e.preventDefault();
-      if(!form.checkValidity()){
-        form.reportValidity();
-        showToast("Please fill in all required fields.",false);
-        return;
-      }
-      const msg=document.getElementById("message");
-      if(msg&&msg.value.trim().length<30){
-        showToast("Please add a bit more detail to your project overview.",false);
-        msg.focus();
-        return;
-      }
-      submitBtn.classList.add("loading");
-      submitBtn.textContent="Sending…";
-      const data=new FormData(form);
-      const subject=encodeURIComponent("Project enquiry: "+data.get("need"));
-      const body=encodeURIComponent(
-        "Name: "+data.get("name")+
-        "\nCompany: "+(data.get("company")||"Not provided")+
-        "\nEmail: "+data.get("email")+
-        "\nProject type: "+data.get("need")+
-        "\nBudget: "+(data.get("budget")||"Not provided")+
-        "\nTimeline: "+(data.get("timeline")||"Not provided")+
-        "\n\nProject overview:\n"+data.get("message")
-      );
-      setTimeout(()=>{
-        window.location.href="mailto:hello@falah-tech.com?subject="+subject+"&body="+body;
-        submitBtn.classList.remove("loading");
-        submitBtn.innerHTML='Send project enquiry <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-        showToast("Your email client is opening. See you soon!");
-      },700);
-    });
-  }
 
   document.querySelectorAll('a[href="/#home"]').forEach(a=>{
     a.addEventListener("click",e=>{

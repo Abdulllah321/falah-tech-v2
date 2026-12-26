@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import type {
   WorkProjectGalleryItem,
@@ -34,10 +35,14 @@ export function ProjectIntroVideo({
         ) : (
           <div className="workVideoPosterWrap">
             {!posterMissing ? (
-              <img
+              <Image
                 className="workVideoPoster"
                 src={video.posterSrc}
                 alt={`${projectTitle} walkthrough preview`}
+                width={1280}
+                height={720}
+                sizes="(max-width: 960px) 94vw, 1180px"
+                quality={82}
                 onError={() => setPosterMissing(true)}
               />
             ) : (
@@ -59,7 +64,6 @@ export function ProjectIntroVideo({
             <button
               type="button"
               className="workVideoPlayBtn"
-              aria-label={`Play ${video.title}`}
               onClick={() => setPlaying(true)}
             >
               <span className="workVideoPlayIcon" aria-hidden="true">
@@ -68,6 +72,7 @@ export function ProjectIntroVideo({
               <span>
                 <strong>Watch intro</strong>
                 <small>{video.duration}</small>
+                <span className="srOnly"> — {video.title}</span>
               </span>
             </button>
           </div>
@@ -103,10 +108,17 @@ export function ProjectVisualGallery({
           >
             <div className="workGalleryMedia">
               {!isMissing ? (
-                <img
+                <Image
                   src={item.src}
                   alt={item.title}
-                  loading="lazy"
+                  width={1280}
+                  height={720}
+                  sizes={
+                    idx === 0
+                      ? "(max-width: 960px) 94vw, 1180px"
+                      : "(max-width: 960px) 94vw, 580px"
+                  }
+                  quality={82}
                   onError={() =>
                     setMissingMap((prev) => ({ ...prev, [item.src]: true }))
                   }

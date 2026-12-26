@@ -312,28 +312,28 @@ export function WorkPageHero() {
     <section className="pageHero pageHeroWork" aria-labelledby="work-page-title">
       <div className="container pageHeroGrid">
         <div className="pageHeroCopy">
-          <span className="eyebrow">Selected work</span>
+          <span className="eyebrow">Proven business systems</span>
           <h1 id="work-page-title">
-            Systems built for the work behind the business.
+            See exactly how our software works for your business.
           </h1>
           <p>
-            Explore all eight production systems across banking, retail,
-            hospitality, membership operations, legal services, and developer
-            tooling. Preview any system&apos;s intro film directly or open the
-            full architecture breakdown.
+            No complicated tech jargon — explore eight proven systems across
+            retail ERP, offline POS, restaurants, gyms, banking audits, and
+            legal firms. Watch any short intro demo directly, backed by hands-on
+            training and dedicated ongoing support.
           </p>
           <div className="pageHeroActions">
             <a className="btn btnPrimary" href="/contact#contact">
-              Discuss a project <span aria-hidden="true">→</span>
+              Book a free walkthrough <span aria-hidden="true">→</span>
             </a>
             <a className="btn btnOutline" href="#work">
-              Browse selected work
+              Browse all 8 systems
             </a>
           </div>
-          <ul className="pageHeroTags" aria-label="Work categories">
-            <li>8 production systems</li>
-            <li>Interactive intro films</li>
-            <li>Direct technical ownership</li>
+          <ul className="pageHeroTags" aria-label="Work highlights">
+            <li>8 proven systems</li>
+            <li>Short video demos</li>
+            <li>Dedicated ongoing support</li>
           </ul>
         </div>
         <ShowcaseReel />
@@ -347,33 +347,34 @@ export function DiscussProjectHero() {
     <section className="pageHero pageHeroDiscuss" aria-labelledby="discuss-page-title">
       <div className="container pageHeroGrid">
         <div className="pageHeroCopy">
-          <span className="eyebrow">Discuss a project</span>
+          <span className="eyebrow">Easy direct contact</span>
           <h1 id="discuss-page-title">
-            Let&apos;s make the workflow easier to run.
+            Tell us your daily problem. We&apos;ll show you how to fix it.
           </h1>
           <p>
-            Describe the process, the people involved, and the result you need.
-            You&apos;ll speak directly with the developer about a practical next
-            step, without a sales handoff.
+            Share your workflow, branches, and goals — by form, WhatsApp, or
+            email. You speak directly with the founder who builds and supports
+            your software, with a fast reply and zero sales runaround.
           </p>
           <div className="pageHeroActions">
             <a className="btn btnPrimary" href="#contact">
-              Start a project brief <span aria-hidden="true">→</span>
+              Send a quick inquiry <span aria-hidden="true">→</span>
             </a>
             <a className="btn btnOutline" href="/work">
-              Explore selected work
+              Watch system demos
             </a>
           </div>
           <ul className="pageHeroTags" aria-label="What to expect">
-            <li>Direct technical conversation</li>
-            <li>Workflow-first discovery</li>
+            <li>Fast direct reply</li>
+            <li>Free live walkthrough</li>
+            <li>Dedicated post-launch support</li>
           </ul>
         </div>
         <HeroScene
           kind="discussion"
           title="Project discussion"
-          heading="A focused first conversation"
-          subheading="Start with the workflow, people, and outcome"
+          heading="Simple, zero-jargon first call"
+          subheading="Focused on how software saves your team time & money"
           rows={discussionRows}
         />
       </div>
@@ -389,34 +390,35 @@ export function ServicesPageHero() {
     >
       <div className="container pageHeroGrid">
         <div className="pageHeroCopy">
-          <span className="eyebrow">Services</span>
+          <span className="eyebrow">Services &amp; ongoing support</span>
           <h1 id="services-page-title">
-            The right delivery model for serious software.
+            Business software built to fit — supported for the long run.
           </h1>
           <p>
-            Commission a tailored operational system, adapt an established
-            product concept to your workflows, or bring in direct engineering
-            ownership from discovery through deployment.
+            Build a custom business system from scratch, launch faster by
+            tailoring one of our 8 proven industry systems, or bring in
+            dedicated ongoing support, training, and upgrades for software you
+            already run.
           </p>
           <div className="pageHeroActions">
             <a className="btn btnPrimary" href="/contact#contact">
-              Discuss a project <span aria-hidden="true">→</span>
+              Book a free walkthrough <span aria-hidden="true">→</span>
             </a>
             <a className="btn btnOutline" href="#services">
-              Compare delivery models
+              Compare options
             </a>
           </div>
           <ul className="pageHeroTags" aria-label="Service models">
-            <li>Custom business systems</li>
-            <li>System adaptation</li>
-            <li>Product engineering</li>
+            <li>Custom business software</li>
+            <li>Ready-to-adapt systems</li>
+            <li>Dedicated ongoing support</li>
           </ul>
         </div>
         <HeroScene
           kind="services"
           title="Services"
-          heading="Three ways to work together"
-          subheading="Tailored to the stage and complexity of your system"
+          heading="Three practical ways to work together"
+          subheading="Every engagement includes training & priority support"
           rows={servicesRows}
         />
       </div>

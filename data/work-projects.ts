@@ -187,16 +187,16 @@ export const workProjects: WorkProject[] = [
     ],
     highlights: [
       {
-        title: "100% configurable layout & branding",
-        detail: "Widgets, menu hierarchies, field placements, and visual theming adapt to exact departmental standards.",
+        title: "Tailored to your exact banking rules",
+        detail: "Reports, branch lists, staff rosters, and audit checklists are configured directly around your department's exact standards.",
       },
       {
-        title: "Client-ready data & tailored exports",
-        detail: "Populated with your exact branch lists, staff directories, audit questions, and management PDF/Excel templates.",
+        title: "Board-ready exports & automatic document reading",
+        detail: "Flag compliance issues in real time, scan uploaded documents automatically, and export clean PDF and Excel reports in one click.",
       },
       {
-        title: "Transaction review & OCR automation",
-        detail: "Flags Shariah-compliance transaction discrepancies in real time and extracts uploaded document data server-side.",
+        title: "Dedicated onboarding & priority ongoing support",
+        detail: "Includes full scholar & admin training, safe branch data setup, and direct ongoing support whenever audit rules or reports change.",
       },
     ],
     faqs: [
@@ -215,169 +215,174 @@ export const workProjects: WorkProject[] = [
         answer:
           "Yes. Both the Staff Interview module and Branch Review framework support mandatory photo uploads and qualitative comment boxes so every observation is verifiable.",
       },
+      {
+        question: "What training and ongoing support do our scholars and admins get after launch?",
+        answer:
+          "We onboard your admins and field scholars hands-on, load your branch and staff rosters, and stay directly available for ongoing priority support whenever reporting templates or Shariah audit rules update.",
+      },
     ],
   },
   {
     slug: "full-retail-erp",
     title: "Full Retail ERP",
-    metaTitle: "Full Retail ERP — 208-Model Multi-Tenant POS, Supply Chain, Finance & HRMS | Falah Tech",
-    kicker: "Enterprise retail suite",
+    metaTitle: "Custom Multi-Branch Retail ERP, Offline POS, Accounting & Payroll | Falah Tech",
+    kicker: "Multi-branch retail & wholesale",
     category: "Enterprise",
     shortDescription:
-      "Multi-tenant, database-per-company Enterprise ERP Suite (208 Prisma models, 5 web portals + Electron/SQLite Offline POS) uniting Omnichannel POS & FBR Tier-1, P2P & Customs Landed Costing, Double-Entry GL, and Statutory HRMS/Payroll.",
+      "Run every store, warehouse, supplier purchase, FBR tax receipt, accounting ledger, and monthly payroll from one system — with offline counter billing and dedicated long-term support.",
     heroSummary:
-      "An enterprise, database-per-company Retail, Wholesale, Finance, and Workforce ERP Suite (208 database models across 49 schemas, 5 web portals + offline-first Electron/NestJS/SQLite Desktop POS) where every counter sale, import shipment, and payroll run flows automatically into the General Ledger.",
-    tags: ["208 Models · DB-per-Tenant", "Offline Electron POS", "FBR Tier-1 + Landed Cost", "Double-Entry GL & HRMS"],
+      "One complete business system for multi-branch retail chains and wholesalers: keep billing even when the internet drops, track exact stock and import landed costs across every outlet, automate daily accounting and monthly payroll, and see true profit anytime — backed by dedicated ongoing support.",
+    tags: ["Offline Counter POS", "Multi-Branch Stock", "Automatic Profit & Loss", "Dedicated Support"],
     inquiryNeed: "ERP or workflow platform",
     introVideo: {
-      title: "Full Retail ERP — From the First Scan to the Final Ledger Entry",
+      title: "Full Retail ERP — From Counter Sale to Final Profit & Loss",
       subtitle:
-        "Follow a two-item retail purchase from offline-capable counter POS and 7-type vouchers through multi-warehouse transfers, customs landed costing, midnight RSRV General Ledger posting, and statutory payroll.",
+        "See how one retail purchase automatically updates branch stock, FBR tax receipts, vouchers, supplier purchasing, daily accounting entries, and monthly staff payroll.",
       duration: "1:50 film",
       posterSrc: "/projects/full-retail-erp/intro-poster.jpg",
       videoSrc: "/projects/full-retail-erp/intro.mp4",
     },
     gallery: [
       {
-        tag: "Point of Sale & Omnichannel",
-        title: "Retail Across Every Outlet — Web + Offline-First Desktop POS",
+        tag: "Point of Sale & Counters",
+        title: "Fast Billing Across Every Outlet — Even Without Internet",
         caption:
-          "Keyboard-first checkout (F1–F9), split tenders, hardware-locked Electron + SQLite offline queue with 30s auto-sync, silent 80mm thermal printing with FBR QR codes, 7 voucher types, cross-store exchanges, and PLM warranty claims.",
+          "Ring up customers in seconds with keyboard shortcuts, split cash/card/voucher payments, instant FBR QR receipts, cross-branch exchanges, warranty claims, and automatic offline syncing when internet returns.",
         src: "/projects/full-retail-erp/retail-checkout.jpg",
       },
       {
-        tag: "Supply Chain & B2B Wholesale",
-        title: "From Supplier Quotation & Customs Landed Cost to Storefront",
+        tag: "Purchasing, Imports & Stock",
+        title: "From Supplier Quotes & Import Costs Straight to Store Shelves",
         caption:
-          "Full P2P (PR → RFQ → Vendor Comparison → PO → GRN → Import Landed Costing with CD/RD/ACD/ST), multi-warehouse SRN/STN stock transfers, WAC valuation, B2B Wholesale O2C, and live EZCommerce HMAC stock APIs.",
+          "Compare vendor quotes, calculate exact import landed costs (freight, customs duties & taxes), move stock between warehouses and outlets, and manage B2B wholesale orders without losing track of a single piece.",
         src: "/projects/full-retail-erp/procurement-and-stock.jpg",
       },
       {
-        tag: "Finance, HRMS & Statutory Payroll",
-        title: "From Attendance & Statutory Payroll Directly to the General Ledger",
+        tag: "Accounts, Staff & Payroll",
+        title: "From Daily Attendance & Payroll Directly to Your Profit & Loss",
         caption:
-          "Hierarchical COA with tag sub-ledgers, Maker-Checker-Authorizer JV/PV/RV/RSRV, automated midnight POS RSRV & Monthly Salary JVs, FBR CPR Tax, EOBI, PF, PESSI/SESSI, KPI reviews, and 40+ Bull/SSE/S3 reports.",
+          "Approval-controlled vouchers, automatic midnight retail accounting, live Profit & Loss and Balance Sheet, plus attendance, tax, EOBI, Provident Fund, bank salary files, and 40+ management reports.",
         src: "/projects/full-retail-erp/finance-and-payroll.jpg",
       },
     ],
     stats: [
-      { label: "Database scale", value: "208 Prisma Models" },
-      { label: "Multi-tenancy", value: "DB-per-Company" },
-      { label: "Interfaces", value: "5 Portals + Desktop" },
-      { label: "Reporting", value: "40+ Bull/SSE Reports" },
+      { label: "All-in-one", value: "POS + Stock + GL + HR" },
+      { label: "Reliability", value: "Works Offline 24/7" },
+      { label: "Company data", value: "Private & Isolated" },
+      { label: "After launch", value: "Dedicated Support" },
     ],
     problem: {
-      heading: "Disconnected POS, accounting, Excel costing, and payroll silos break enterprise visibility",
+      heading: "Disconnected POS, accounting, Excel costing, and payroll hide your true profit",
       points: [
-        "Multi-branch retail chains stitch together separate POS tools, Tally/QuickBooks accounting, Excel import costing sheets, and standalone payroll — causing constant stock drift and manual journal re-entry.",
-        "When mall or branch internet drops, cloud-only POS terminals halt checkout lines, lose shift reconciliation accuracy, and delay FBR Tier-1 fiscalization.",
-        "Finance teams wait weeks after month-end for true profit because POS bank commissions, Leopards/PostEx COD receivables, customs duties (CD/RD/ACD), vouchers, and statutory payroll sit in disconnected systems.",
+        "Retail chains often pay for separate billing, accounting, Excel import sheets, and payroll tools — causing constant stock mistakes and hours of manual double-entry every week.",
+        "When mall or branch internet drops during weekend rush, ordinary cloud POS software freezes queues, breaks shift tallies, and delays tax receipts.",
+        "Owners wait weeks after month-end to see real profit because card commissions, courier COD collections, customs import costs, vouchers, and salaries live in separate places.",
       ],
     },
     solution: {
-      heading: "Four deeply integrated enterprise pillars on bank-grade database-per-company isolation",
+      heading: "One business backbone where every sale, shipment, and salary updates profit automatically",
       points: [
-        "Engineered 208 Prisma models across 49 modular schemas on PostgreSQL 17, NestJS 11 + Fastify 5, Next.js 16 + React 19, Redis/Bull queues, and 5 subdomain portals (pos., erp., hr., master., admin.) with isolated PostgreSQL databases per company.",
-        "Built an exclusive Hybrid Cloud + Electron 36 / embedded NestJS / SQLite Offline-First Desktop POS with 30-second auto-sync, silent 80mm FBR QR printing, 7-type voucher engine, cross-outlet returns, and automated 00:00 AM midnight RSRV accounting.",
-        "Unified full P2P + Pakistan Customs import landed costing, B2B wholesale O2C, Maker-Checker-Authorizer double-entry Finance (Trial Balance, Comparative P&L, Balance Sheet), and statutory HRMS/Payroll (FBR CPR, EOBI, PF, PESSI/SESSI) with automated GL posting.",
+        "Connects counter billing, multi-warehouse stock, supplier imports, wholesale orders, double-entry accounting, and staff payroll inside one unified system — with a separate private database for each company.",
+        "Offline-capable desktop checkout keeps queues moving with instant thermal receipts, FBR QR codes, 7 voucher types, cross-branch exchanges, and automatic background sync every 30 seconds.",
+        "Every night at midnight, branch sales automatically post into Finance (separating cash, card commissions, courier COD, and vouchers) alongside live Trial Balance, Profit & Loss, and Balance Sheet reports.",
       ],
     },
     modules: [
       {
         number: "01",
-        tag: "Pillar 1 · Exclusive POS",
-        title: "Hybrid Offline Desktop POS, 7 Vouchers, FBR Tier-1 & Omnichannel",
+        tag: "Pillar 1 · Counter POS",
+        title: "Zero-Downtime Counter Billing, Vouchers, FBR & Online Orders",
         summary:
-          "Zero-downtime Electron + embedded NestJS + SQLite counter checkout with keyboard-first F1–F9 flow, silent 80mm thermal receipts (CODE128 + FBR QR), hardware device locking, cross-store returns, PLM warranty claims, and online COD batch posting.",
+          "Keep busy retail counters fast and error-free with offline desktop checkout, silent thermal receipt printing, 7 voucher types, cross-store returns, warranty claims, and online COD order processing.",
         bullets: [
-          "True offline resilience: queues orders, holds & shifts in SQLite and syncs automatically every 30s with exponential backoff",
-          "7-Type Voucher Ecosystem (Gift, Outlet Gift, Exchange, Auto-Cascade Credit, Bulk Corporate up to 500/batch, Refund & PLM Claim vouchers)",
-          "Live Pakistan FBR Tier-1 IMS fiscalization, Charles & Keith / Pedro Singapore franchisor compliance reports, and midnight automated RSRV GL posting",
+          "Works smoothly even when branch internet goes down — syncs sales, holds, and shifts automatically",
+          "Complete voucher control: Gift, Outlet Gift, Exchange, Credit, Corporate bulk batches, Refund & Warranty Claim vouchers",
+          "Built-in FBR Tier-1 QR invoicing, international franchisor reporting, and automatic midnight sales posting to accounts",
         ],
-        metricLabel: "POS engine",
-        metricValue: "Electron + FBR IMS",
+        metricLabel: "Counter speed",
+        metricValue: "Offline + FBR Ready",
         tone: "navy",
       },
       {
         number: "02",
-        tag: "Pillar 2 · Supply Chain & B2B",
-        title: "P2P Procurement, Customs Landed Costing, Multi-WH & Wholesale O2C",
+        tag: "Pillar 2 · Stock & Supply",
+        title: "Purchasing, Import Landed Costing, Multi-Warehouse & Wholesale",
         summary:
-          "Complete Procure-to-Pay (PR → RFQ → Vendor Comparison → PO → GRN → Landed Cost → PI), fashion/footwear variant SKU catalog, 4-mode stock transfers, WAC valuation, B2B Wholesale Order-to-Cash, and HMAC-authenticated e-commerce sync.",
+          "Control every rupee from supplier quotation to store shelf — compare vendor prices, calculate exact landed cost per piece, replenish branches automatically, and manage B2B wholesale margins.",
         bullets: [
-          "Pakistan Customs import landed costing (LC, B/L, GD, FX rate, CD, RD, ACD, Sales Tax, AST, IT, clearing, DO/THC & bank charges) for exact PKR unit cost",
-          "Replenishment candidate suggestions, SRN-to-STN conversion, SKU-Swap adjustments, Moving WAC valuation, and automated July 1st FY closing cron",
-          "B2B Wholesale margin tiers, Warehouse Verification gate, Delivery Challans, Sales Invoices/Credit Notes, and live EZCommerce HMAC delta stock APIs",
+          "Exact import & local landed costing including freight, insurance, customs duties, taxes, and clearing charges",
+          "Smart replenishment suggestions and tracked stock transfers between warehouses and retail branches",
+          "Full B2B wholesale orders, warehouse verification, delivery challans, and automatic stock updates for online stores",
         ],
-        metricLabel: "Supply chain",
-        metricValue: "P2P + Customs + O2C",
+        metricLabel: "Stock truth",
+        metricValue: "Zero Stock Drift",
         tone: "paper",
       },
       {
         number: "03",
-        tag: "Pillar 3 · Double-Entry Finance",
-        title: "Hierarchical COA, Maker-Checker Vouchers & Real-Time Statements",
+        tag: "Pillar 3 · Finance & Profit",
+        title: "Approval-Controlled Accounting & Live Profit & Loss Statements",
         summary:
-          "Natively wired into POS, Procurement, Wholesale, and Payroll with unlimited COA depth, tag sub-ledgers, 47-role GL mapping, strict Maker-Checker-Authorizer governance, and real-time Trial Balance, Comparative P&L, and Balance Sheet.",
+          "Stop re-typing bills into accounting software. Every purchase, wholesale invoice, branch POS shift, and monthly payroll flows into your accounts with strict Maker-Checker-Approver control.",
         bullets: [
-          "Full voucher suite (JV, BPV/CPV with AP settlement & FBR CPR tracking, BRV/CRV with AR settlement, and dedicated RSRV retail settlement)",
-          "Strict Draft → Check → Approval lifecycle: GL entries post only upon approval and cleanly reverse on unapprove/edit",
-          "Automated GL posting from Purchase Invoices/Returns, Wholesale Invoices/Returns, Midnight POS RSRV, and Monthly Confirmed Payroll JVs",
+          "Every journal, payment, and receipt voucher follows strict prepare → check → approve accountability",
+          "Real-time Trial Balance, Comparative Profit & Loss, and Balance Sheet ready to print or export to Excel anytime",
+          "Tracks supplier payables, customer receivables, advance payments, bank commissions, and tax certificates cleanly",
         ],
-        metricLabel: "Accounting",
-        metricValue: "Auto GL + 47 Roles",
+        metricLabel: "Owner clarity",
+        metricValue: "Live Profit & Loss",
         tone: "mint",
       },
       {
         number: "04",
-        tag: "Pillar 4 · HRMS, Payroll & Tasks",
-        title: "360° HR, Statutory Payroll (CPR/EOBI/PF), KPI & Kanban Projects",
+        tag: "Pillar 4 · Staff & Support",
+        title: "Attendance, Statutory Payroll, Tasks & Dedicated Ongoing Support",
         summary:
-          "Full employee lifecycle with 4-department exit clearance, GPS attendance & weekend sandwich rule, dynamic multi-level approval chains, Preview→Confirm statutory payroll, automated bank advice & HTML payslips, KPIs, and built-in Kanban task management.",
+          "Run accurate monthly payroll with tax, EOBI, Provident Fund, and social security built in — send digital payslips and bank files in minutes, track team tasks, and rely on priority post-launch support.",
         bullets: [
-          "Two-step Payroll Engine with annualized/YTD income tax slabs, tax rebates, FBR CPR Tax, EOBI, Provident Fund, PESSI/SESSI, loans, and retroactive arrears",
-          "One-click confirmation automatically posts the consolidated Monthly Salary JV (Office/Store Salaries, EOBI, PF, WHT, Loans & Salary Payable) to Finance",
-          "Built-in Kanban projects, subtasks, 1–5 star task reviews, hourly due-date reminders, and 40+ background Bull/SSE/S3 enterprise reports",
+          "Smart attendance, leave approvals, loans, bonuses, tax rebates, and one-click bank salary advice reports",
+          "Confirming monthly payroll automatically prepares the complete salary journal entry for your Finance team",
+          "40+ ready management reports plus hands-on staff training and dedicated ongoing support as your branches expand",
         ],
-        metricLabel: "Workforce",
-        metricValue: "HRMS + Payroll + KPI",
+        metricLabel: "Peace of mind",
+        metricValue: "Payroll + Support",
         tone: "warm",
       },
     ],
     highlights: [
       {
-        title: "Bank-grade database-per-company isolation",
-        detail: "Every company provisions its own isolated PostgreSQL 17 database and encrypted credentials routed via AsyncLocalStorage — zero cross-tenant leakage.",
+        title: "Dedicated onboarding, training & ongoing support",
+        detail: "We migrate your catalog and balances, train your cashiers, warehouse staff, and accountants, and stay directly reachable whenever you need fast help or new features.",
       },
       {
-        title: "Local & international compliance built in",
-        detail: "Live FBR Tier-1 POS QR e-invoicing, Pakistan Customs import costing, FBR CPR/EOBI/PF/PESSI-SESSI payroll, and Charles & Keith / Pedro Singapore franchisor reports.",
+        title: "Built for real local & international compliance",
+        detail: "Live FBR Tier-1 QR receipts, full customs import costing, EOBI/PF/Social Security payroll, and international franchisor sales & stock reports work out of the box.",
       },
       {
-        title: "Non-blocking scale & modular Phase 2–4 roadmap",
-        detail: "13+ bulk CSV/Excel imports and 40+ reports run on Redis/Bull workers with live SSE progress and AWS S3 downloads — architected to add BRS, Budgeting, Fixed Assets, Live Shopify/Courier APIs, and AI BI cleanly.",
+        title: "Private per-company data & phased growth",
+        detail: "Every company keeps its own isolated data and strict staff permissions — start with POS & Stock and turn on Finance, Payroll, or future add-ons whenever you're ready.",
       },
     ],
     faqs: [
       {
-        question: "What happens at retail counters if mall or branch internet drops?",
+        question: "What happens at our retail counters if mall or branch internet drops?",
         answer:
-          "The hybrid Electron 36 Desktop POS embeds a local NestJS service + SQLite database. If the internet goes down, checkout switches seamlessly to local offline billing with silent 80mm thermal printing and automatically syncs queued orders, holds, and shifts to the cloud every 30 seconds once reconnected.",
+          "Checkout keeps running smoothly offline on your counter computer with instant thermal receipts. As soon as the internet comes back, every queued sale, hold, and shift syncs automatically without losing a single rupee.",
       },
       {
-        question: "How does multi-company isolation work for business groups?",
+        question: "What kind of support and training do we get after going live?",
         answer:
-          "Rather than sharing one table across tenants, creating a company dynamically provisions a dedicated PostgreSQL 17 database and encrypted credentials. Each company's data is physically isolated for security, compliance, and effortless per-company backups or on-premise migration.",
+          "Support is our biggest commitment. We train your counter staff, store managers, and finance team hands-on, and give you direct priority support for troubleshooting, tax changes, and new branch rollouts — no slow call-center ticket queues.",
       },
       {
-        question: "How do POS sales, procurement, and payroll reach the General Ledger?",
+        question: "Do we have to switch everything on Day 1, or can we roll out in phases?",
         answer:
-          "Every operational pillar posts automatically through a 47-role GL mapping with Maker-Checker-Authorizer controls: a midnight scheduler generates POS Retail Sale Receipt Vouchers (splitting cash, card net of bank commission, COD, and vouchers), while Purchase Invoices, Wholesale Invoices, and Confirmed Monthly Payroll auto-generate balanced JVs.",
+          "You can roll out comfortably in phases. Many chains start with POS counters and warehouse stock first, then activate automated Finance accounting and HRMS payroll once the floor team is settled.",
       },
       {
-        question: "Can we roll out in phases and add modules like Bank Reconciliation, Budgeting, or Live Shopify/Courier APIs later?",
+        question: "Can we manage multiple sister companies without mixing their accounts or stock?",
         answer:
-          "Yes. Because the core is cleanly split across 49 modular schemas and 60+ domain modules with Redis/Bull queues and HMAC webhooks, organizations can deploy POS + Inventory first and cleanly expand into Finance, HRMS, and Phase 2–4 extensions (BRS, AR/AP Aging, Fixed Assets, Shopify/WooCommerce, Leopards/TCS APIs, or Mobile Approval Apps).",
+          "Yes. Each company gets its own completely separate, private database and role permissions so stock, cash, and financial statements never mix between entities.",
       },
     ],
   },
@@ -487,23 +492,23 @@ export const workProjects: WorkProject[] = [
     ],
     highlights: [
       {
-        title: "Built for rush-hour clarity",
-        detail: "High-contrast dark interface reduces eye strain at counters and kitchen passes under bright lighting.",
+        title: "Calm rush-hour service across tables & kitchen",
+        detail: "Servers, cashiers, and kitchen stations stay instantly synced with live sold-out dish toggles so guests never wait on unavailable items.",
       },
       {
-        title: "Catering + daily service together",
-        detail: "No separate spreadsheet needed for bulk event orders, deposits, and branch prep schedules.",
+        title: "Daily service + big catering events in one place",
+        detail: "No separate spreadsheets needed for bulk event orders, customer deposits, loyalty points, or multi-branch oversight.",
       },
       {
-        title: "Adaptable to your brand",
-        detail: "Can be customized with your branch structure, receipt layouts, loyalty rules, and delivery integrations.",
+        title: "Hands-on menu setup & dedicated ongoing support",
+        detail: "We load your menus, train your counter and kitchen staff, and stay directly reachable during busy service weeks whenever you need help.",
       },
     ],
     faqs: [
       {
         question: "Can Dineora be adapted for our restaurant group and branding?",
         answer:
-          "Yes. Through our System Adaptation model, we tailor the modules, menu structure, branch permissions, and branding directly to your restaurant or catering business.",
+          "Yes. We tailor menus, branch permissions, receipt layouts, loyalty rules, and catering workflows directly around your restaurant brand.",
       },
       {
         question: "Does it handle both dine-in table service and catering events?",
@@ -511,168 +516,168 @@ export const workProjects: WorkProject[] = [
           "Yes. Daily POS, table management, and kitchen tickets sit alongside a dedicated Events & Catering module inside the same platform.",
       },
       {
-        question: "Can each branch have its own menu availability?",
+        question: "What ongoing support do we get if we need menu updates or help during service?",
         answer:
-          "Yes. Branch managers can toggle sold-out items locally while central management controls core menus and reporting.",
+          "Dedicated post-launch support is built in. We train your team hands-on and give you direct priority access to us for fast adjustments, new branch setups, and troubleshooting.",
       },
     ],
   },
   {
     slug: "membership-management",
     title: "Membership Management",
-    metaTitle: "MMS — Multi-Tenant Gym & Club Operating System | Falah Tech",
-    kicker: "Enterprise gyms & clubs",
+    metaTitle: "Gym & Fitness Club Membership Management Software with Turnstile & POS | Falah Tech",
+    kicker: "Gyms & wellness clubs",
     category: "Business product",
     shortDescription:
-      "Multi-tenant, multi-branch fitness club OS built on React 19, NestJS + Fastify, Prisma 7, and a Tauri Windows offline-first edge app — uniting Kiosk QR/RFID turnstiles, POS, inventory, billing, WhatsApp alerts, and a self-service member portal.",
+      "Stop expired entries at the gate, collect renewals automatically over WhatsApp, run your supplement shop POS, and manage multiple gym branches from one easy screen — backed by dedicated support.",
     heroSummary:
-      "A full-stack, multi-tenant, multi-branch enterprise gym & wellness club operating system (Bun Turborepo: React 19 + TanStack, NestJS + Fastify + Prisma 7 PostgreSQL, and Tauri Windows edge console) unifying member CRM, QR/RFID turnstile access, pro-shop POS, tax invoicing, class scheduling, automated WhatsApp/SMS alerts, and a self-service member portal.",
-    tags: ["Multi-Tenant OS", "QR/RFID Turnstile", "Tauri Offline Edge", "POS + Portal"],
+      "Everything you need to run a busy gym or multi-branch wellness club smoothly: automated QR/RFID turnstile access that stops unpaid walk-ins, fast pro-shop supplement billing, class bookings, automatic WhatsApp renewal reminders, a self-service member app, and offline front-desk reliability — backed by hands-on training and dedicated support.",
+    tags: ["Turnstile Gate Control", "Auto WhatsApp Renewals", "Pro-Shop POS", "Dedicated Support"],
     inquiryNeed: "Membership management",
     introVideo: {
-      title: "MMS — Enterprise Gym & Club Operating System Walkthrough",
+      title: "MMS — Complete Gym & Wellness Club Management Walkthrough",
       subtitle:
-        "See how multi-branch member CRM, optical QR/RFID turnstile check-ins, pro-shop 80mm POS, automated WhatsApp expiry reminders, and the self-service /portal work together.",
+        "See how multi-branch member records, instant QR/RFID turnstile gates, pro-shop receipt billing, automatic WhatsApp expiry reminders, and the member self-service portal work together.",
       duration: "1:30 walkthrough",
       posterSrc: "/projects/membership-management/intro-poster.jpeg",
       videoSrc: "/projects/membership-management/intro.mp4",
     },
     gallery: [
       {
-        tag: "Monorepo & Hybrid Edge",
-        title: "Web Portal + NestJS/Fastify API + Tauri Windows Offline Edge",
+        tag: "Connected Club Operations",
+        title: "Front Desk, Turnstile Gates, Pro-Shop & Member Portal — All Synced",
         caption:
-          "How request-scoped multi-tenant isolation, BullMQ background jobs, hybrid offline-first sync, optical QR/RFID turnstiles, and 80mm ESC/POS receipt printers operate seamlessly across branches.",
+          "Manage multiple branches from one owner screen while front-desk check-ins, QR/RFID gates, and thermal receipt printers keep running smoothly even if branch Wi-Fi drops.",
         src: "/projects/membership-management/system-flow.jpeg",
       },
       {
-        tag: "Access Control & Member Portal",
-        title: "Kiosk Turnstile (Anti-Passback), Live Occupancy & Self-Service /portal",
+        tag: "Access Control & Member Experience",
+        title: "Instant QR/RFID Gate Entry, Live Floor Count & Member Self-Service",
         caption:
-          "Verify QR/RFID passes in milliseconds with anti-passback protection, live floor occupancy, HIIT/Yoga/CrossFit class bookings, and a member portal with digital QR passes and multi-branch VIP roaming.",
+          "Verify passes in under a second with anti-passback protection, see live floor occupancy, manage HIIT/CrossFit/Yoga bookings, and give members their own digital QR pass and VIP multi-branch roaming.",
         src: "/projects/membership-management/kiosk-and-portal.jpeg",
       },
       {
-        tag: "Pro-Shop POS, Billing & Retention",
-        title: "80mm Thermal POS, Tax Invoicing, Staff Commissions & WhatsApp Alerts",
+        tag: "Pro-Shop Billing & Member Retention",
+        title: "Fast Supplement POS, Tax Invoices, Trainer Commissions & WhatsApp Alerts",
         caption:
-          "Run pro-shop supplement sales with automatic SKU deduction, NTN-ready tax invoices & credit notes, expiring-soon retention alerts (24h/48h WhatsApp/SMS), and immutable security audit logs.",
+          "Sell supplements, gear, and personal training with instant receipts and stock deduction, send automatic 24h/48h WhatsApp renewal reminders, and keep complete owner audit logs.",
         src: "/projects/membership-management/finance-and-pos.jpeg",
       },
     ],
     stats: [
-      { label: "Architecture", value: "Multi-Tenant + Edge" },
-      { label: "Modules", value: "18 Core Modules" },
-      { label: "Hardware", value: "QR/RFID + 80mm POS" },
-      { label: "Retention", value: "WhatsApp / SMS / Portal" },
+      { label: "Control", value: "Multi-Branch Ready" },
+      { label: "Reliability", value: "Works Offline at Desk" },
+      { label: "Gate & POS", value: "QR/RFID + Receipts" },
+      { label: "After launch", value: "Dedicated Support" },
     ],
     problem: {
-      heading: "Disconnected gym tools, turnstile revenue leakage, and front desks that freeze offline",
+      heading: "Unpaid walk-ins, forgotten renewals, and front desks that freeze when Wi-Fi drops",
       points: [
-        "Fitness clubs juggle separate tools for member records, turnstile gates, pro-shop supplement POS, class bookings, and manual WhatsApp renewal reminders.",
-        "When branch internet drops, cloud-only gym software halts front-desk check-ins, gate unlocks, and counter sales during peak evening rush.",
-        "Owners lack unified multi-branch visibility across active/expiring members, floor occupancy, staff commissions, and tax-compliant invoices.",
+        "Gyms lose serious revenue every month when expired members slip past the front desk or staff forget to follow up on upcoming renewals over WhatsApp.",
+        "When branch internet goes down during evening rush hour, ordinary cloud gym tools stop check-ins, lock up turnstile gates, and halt counter sales.",
+        "Owners waste hours piecing together separate spreadsheets for active members, supplement stock, trainer commissions, and tax invoices across branches.",
       ],
     },
     solution: {
-      heading: "One multi-tenant, hybrid offline-first operating system from gate turnstile to owner BI",
+      heading: "One easy-to-run club system from turnstile gate to owner profit reports",
       points: [
-        "Engineered a Bun Turborepo monorepo combining a React 19 + TanStack dashboard & self-service /portal, NestJS + Fastify + Prisma 7 PostgreSQL API, and a Tauri Windows desktop edge console with offline sync.",
-        "Connected optical QR/RFID kiosk turnstiles (with anti-passback & gate timing), live occupancy, group class schedules, pro-shop 80mm POS + SKU inventory, and automated 24h/48h WhatsApp/SMS expiry reminders.",
-        "Built enterprise governance: branch-scoped TenantContext, NTN tax invoicing & credit notes, staff commissions, Help Desk + FAQ, immutable activity logs, and session/token-reuse breach detection.",
+        "Brings member records, flexible plans, freeze/unfreeze controls, class schedules, and a self-service member portal together so both staff and members save time daily.",
+        "Connects directly to QR/RFID turnstile gates (blocking shared passes automatically) and thermal POS printers — keeping your front desk running smoothly even during internet outages.",
+        "Sends automatic 24h/48h WhatsApp and SMS renewal reminders to boost retention, while tracking every rupee of memberships, supplement sales, and trainer commissions.",
       ],
     },
     modules: [
       {
         number: "01",
         tag: "Members & Portal",
-        title: "Full Member CRM, Flexible Plans & Self-Service /portal",
+        title: "Complete Member Profiles, Flexible Plans & Digital QR Pass",
         summary:
-          "Manage the complete member lifecycle (ACTIVE, FROZEN, EXPIRED, BANNED) with medical notes, family linking, document vaults, promo codes, and a self-service member portal with digital QR passes.",
+          "Track every member's status, medical notes, family links, ID waivers, and freeze history — while members view their digital QR pass, remaining days, invoices, and class bookings from their phone.",
         bullets: [
-          "Time-based, session punch-card, trial & unlimited plans with promo codes and auto-renewal",
-          "Self-service /portal shows digital QR pass, remaining days, attendance, invoices & class bookings",
-          "Multi-branch VIP roaming with instant Expiring Soon views and freeze/unfreeze workflows",
+          "Monthly, punch-card, trial, and unlimited plans with promo codes and auto-renewal tracking",
+          "Member self-service portal shows digital QR pass, attendance history, receipts, and class bookings",
+          "VIP multi-branch roaming plus instant Expiring Soon lists so renewals never slip through the cracks",
         ],
-        metricLabel: "Member UX",
-        metricValue: "CRM + /portal",
+        metricLabel: "Retention",
+        metricValue: "CRM + Member Pass",
         tone: "navy",
       },
       {
         number: "02",
-        tag: "Kiosk & Classes",
-        title: "QR/RFID Turnstile Kiosk, Live Occupancy & Class Schedule",
+        tag: "Gates & Classes",
+        title: "QR/RFID Turnstile Control, Live Occupancy & Group Classes",
         summary:
-          "Dedicated optical QR/RFID gate check-in screen with anti-passback protection, sound chimes, live floor occupancy, visit duration analytics, and group fitness class scheduling.",
+          "Dedicated gate check-in screen verifies passes instantly, blocks card sharing with anti-passback rules, displays live floor occupancy, and manages group class capacities.",
         bullets: [
-          "Real-time QR/RFID verification with anti-passback enforcement and configurable gate unlock delay",
-          "Group class calendar (HIIT, CrossFit, Yoga, Powerlifting) with trainer assignment & capacity caps",
-          "Tauri Windows desktop edge app keeps check-ins & hardware running even during internet outages",
+          "Instant QR/RFID gate unlock with anti-passback protection and clear audio chimes",
+          "Group class calendar (HIIT, CrossFit, Yoga, Powerlifting) with trainer assignments and seat limits",
+          "Offline-ready front desk desktop app keeps gates and check-ins running even if Wi-Fi cuts out",
         ],
-        metricLabel: "Access",
+        metricLabel: "Gate control",
         metricValue: "QR/RFID · Offline",
         tone: "paper",
       },
       {
         number: "03",
-        tag: "POS, Inventory & Finance",
-        title: "80mm Thermal Pro-Shop POS, SKU Inventory & Tax Invoicing",
+        tag: "Pro-Shop & Billing",
+        title: "Fast Supplement POS, Stock Control, Invoices & Commissions",
         summary:
-          "Sell supplements, gear, day passes, and PT packages with 80mm ESC/POS receipts, automatic stock deduction, supplier POs, NTN tax invoices, credit notes, and staff commissions.",
+          "Sell supplements, apparel, day passes, and personal training right at the front desk with instant thermal receipts, automatic stock deduction, tax invoices, and staff commission tracking.",
         bullets: [
-          "Integrated POS with cart, discounts, tax breakdown, and instant 80mm thermal receipt printing",
-          "SKU inventory with low-stock alerts, movement logs, suppliers, and purchase orders",
-          "Automated tax-compliant invoices, QR receipts, credit notes, financial ledger & staff commissions",
+          "Fast checkout with discounts, tax breakdown, and instant 80mm thermal receipt printing",
+          "Automatic stock alerts, supplier orders, and full inventory history so supplement stock stays accurate",
+          "Tax-ready invoices, credit notes, payment verification, and clear trainer/staff commission reports",
         ],
         metricLabel: "Revenue",
-        metricValue: "POS + Ledger",
+        metricValue: "POS + Billing",
         tone: "mint",
       },
       {
         number: "04",
-        tag: "Retention & Governance",
-        title: "WhatsApp/SMS Automation, Help Desk, BI Reports & Security",
+        tag: "Alerts & Support",
+        title: "Automatic WhatsApp Renewals, Help Desk & Dedicated Care",
         summary:
-          "Prevent churn with automated 24h/48h WhatsApp/SMS/Email triggers, track member support tickets & staff tasks, run background BI exports, and enforce enterprise session security.",
+          "Keep members renewing on time with automated WhatsApp/SMS reminders, handle member questions and staff tasks in one place, and count on responsive ongoing support whenever you need help.",
         bullets: [
-          "Multi-channel Notifications (WhatsApp, SMS, Email, In-App) with templates, campaigns & logs",
-          "Built-in Help Desk tickets, publishable FAQ knowledge base, and daily front-desk Tasks",
-          "Immutable Activity Logs, device/IP session revocation, token-reuse detection & 2GB S3 streaming",
+          "Automated 24h/48h expiry reminders, welcome greetings, and broadcast campaigns over WhatsApp, SMS & Email",
+          "Built-in member Help Desk, FAQ answers, daily staff checklists, and full owner audit trails",
+          "Hands-on front-desk training, hardware setup help, and priority ongoing support after launch",
         ],
-        metricLabel: "Enterprise",
-        metricValue: "18 Modules",
+        metricLabel: "Peace of mind",
+        metricValue: "18 Tools + Support",
         tone: "warm",
       },
     ],
     highlights: [
       {
-        title: "Multi-tenant & multi-branch isolation",
-        detail: "Request-scoped TenantContext isolates organizations and physical branches (x-branch-id) with seat limits and self-onboarding.",
+        title: "Stops revenue leakage from day one",
+        detail: "Automated turnstile checks, anti-passback protection, and 24h/48h WhatsApp renewal reminders pay for the system quickly.",
       },
       {
-        title: "Hybrid offline-first Tauri desktop edge",
-        detail: "Front-desk check-ins, QR/RFID turnstiles, and 80mm ESC/POS receipt printers stay operational even when branch Wi-Fi drops.",
+        title: "Never freezes during evening rush hour",
+        detail: "Front-desk check-ins, QR/RFID turnstiles, and thermal POS receipt printers keep working even when branch internet goes down.",
       },
       {
-        title: "Built on modern high-throughput stack",
-        detail: "Bun Turborepo with React 19 + TanStack, NestJS + Fastify + Prisma 7 PostgreSQL, BullMQ jobs, and 2 GB S3/local streaming uploads.",
+        title: "Hands-on setup, staff training & dedicated support",
+        detail: "We help connect your gates and printers, train your front desk, and provide direct ongoing support as you open new branches.",
       },
     ],
     faqs: [
       {
-        question: "Can MMS run across multiple gym branches with shared VIP roaming?",
+        question: "Can we manage multiple gym branches and allow VIP members to visit any branch?",
         answer:
-          "Yes. MMS uses a multi-tenant, multi-branch architecture (x-branch-id scoping) so owners manage all locations from one dashboard while eligible VIP members roam seamlessly across branches.",
+          "Yes. You control every branch from one owner dashboard with clear branch-by-branch reports, while eligible VIP members can scan into any location seamlessly.",
       },
       {
-        question: "What happens to turnstile check-ins and POS billing if branch internet drops?",
+        question: "What happens to turnstile gates and front-desk billing if Wi-Fi drops?",
         answer:
-          "The Tauri Windows desktop edge app includes a hybrid offline-first sync module that keeps optical QR/RFID turnstile verification and 80mm thermal POS billing running locally, syncing mutations once online.",
+          "Your front-desk desktop app continues checking members in, unlocking QR/RFID gates, and printing pro-shop receipts offline — then syncs everything automatically once Wi-Fi returns.",
       },
       {
-        question: "Does it include automated WhatsApp/SMS renewal reminders and a member portal?",
+        question: "Do you help set up the turnstile hardware and support our staff after launch?",
         answer:
-          "Yes. MMS ships automated 24h/48h expiry reminders and check-in greetings over WhatsApp, SMS, and Email, plus a self-service /portal where members view their digital QR pass, invoices, and class bookings.",
+          "Yes. Support is our top priority — we guide hardware setup, train your front-desk staff and managers, and stay directly reachable for ongoing help and future upgrades.",
       },
     ],
   },
@@ -805,16 +810,16 @@ export const workProjects: WorkProject[] = [
     ],
     highlights: [
       {
-        title: "Zero missed hearings",
-        detail: "Monthly and daily hearing summaries keep every appearance visible before court opens.",
+        title: "Zero missed hearings across every district",
+        detail: "Visual monthly & daily calendars, printable cause lists, and full case diaries keep every advocate prepared before court opens.",
       },
       {
-        title: "Built for real litigation workflows",
-        detail: "Designed around cause lists, districts, and adjournments rather than generic US-centric legal bloat.",
+        title: "Instant client updates with 15 WhatsApp templates",
+        detail: "Stop typing repetitive messages — notify clients of new dates, adjournments, or orders in seconds straight from the case file.",
       },
       {
-        title: "Extensible modules",
-        detail: "Can be extended with document vaults, client billing, or automated SMS/WhatsApp reminders.",
+        title: "Direct staff onboarding & dedicated ongoing support",
+        detail: "We set up your courts, districts, and clerk accounts, train your team, and provide fast ongoing support as your firm grows.",
       },
     ],
     faqs: [
@@ -826,12 +831,12 @@ export const workProjects: WorkProject[] = [
       {
         question: "Can advocates check their hearings from mobile while at court?",
         answer:
-          "Yes. The portal is web-based and responsive so lawyers can check today's cause list and case references from their phone.",
+          "Yes. The portal works cleanly on phones so advocates can check today's cause list, past orders, and send WhatsApp client updates right from court.",
       },
       {
-        question: "Can we add document storage or client portals later?",
+        question: "Do you train our clerks and provide ongoing support after setup?",
         answer:
-          "Yes. The architecture is modular so document uploads, fee tracking, or client notifications can be added in a second phase.",
+          "Yes. We help import active cases, train your clerks and associates, and provide direct ongoing support whenever your firm needs new reports or workflow additions.",
       },
     ],
   },
@@ -999,232 +1004,232 @@ export const workProjects: WorkProject[] = [
   {
     slug: "server-command-center",
     title: "Server Command Center",
-    metaTitle: "Server Command Center v1.6 — Tauri v2 & Rust Fleet Ops Cockpit | Falah Tech",
-    kicker: "Infrastructure & DevOps",
+    metaTitle: "Multi-Server Monitoring, Zero-Downtime Updates & Backup Control | Falah Tech",
+    kicker: "Business uptime & server control",
     category: "Developer tool",
     shortDescription:
-      "Cross-platform Windows & Android infrastructure cockpit (v1.6.1) built with Tauri v2, Rust, and React 19 — uniting SSH PTY terminal, PM2, zero-downtime atomic rebuilds, SFTP, UFW/Nginx/Cloudflare, backups, and a 3-tier Argon2id + Windows Hello vault.",
+      "Monitor all your business servers from Windows or Android in one place — prevent downtime, deploy updates safely without cutting off users, automate database backups, and keep credentials locked with biometric security.",
     heroSummary:
-      "A native Windows 10/11 and Android 8.0+ infrastructure management cockpit (v1.6.1) powered by Tauri v2, Rust (Tokio, russh, SQLite), and React 19 — consolidating multi-server health, PM2, zero-downtime atomic rebuilds, Xterm.js SSH terminals, native SFTP, UFW/Nginx/Cloudflare, database backups, and a 3-tier encrypted credential vault.",
-    tags: ["Tauri v2.11 + Rust", "Windows & Android", "Argon2id + TPM 2.0", "Zero-Downtime CI/CD"],
+      "One fast Windows and Android control app to keep all your company servers healthy, backed up, and online 24/7 — monitor live server load, restart stalled apps in one tap, publish updates with zero customer downtime, and respond to alerts right from your phone.",
+    tags: ["Prevent Downtime", "Windows & Android", "Automated Backups", "Biometric Security"],
     inquiryNeed: "Product engineering support",
     introVideo: {
-      title: "Server Command Center v1.6 — Fleet Cockpit Film",
+      title: "Server Command Center — Complete Multi-Server Control Film",
       subtitle:
-        "See how multi-server telemetry, Ctrl+K quick jump, atomic zero-downtime rebuilds, multi-tab SSH terminals, SFTP, and the 3-tier encrypted vault run natively on Windows and Android.",
+        "See how live server health monitoring, one-click safe updates, remote file control, automated database backups, and biometric credential locking work on Windows and Android.",
       duration: "1:00 film",
       posterSrc: "/projects/server-command-center/intro-poster.png",
       videoSrc: "/projects/server-command-center/intro.mp4",
     },
     gallery: [
       {
-        tag: "Architecture & 3-Tier Vault",
-        title: "Rust Backend, Embedded SQLite & Zero-Knowledge Security",
+        tag: "Security & Speed",
+        title: "Fast Desktop & Mobile Control with Biometric Vault Security",
         caption:
-          "How Tokio + russh + russh-sftp connect your Windows & Android cockpit to Linux fleets through Windows DPAPI, Windows Hello TPM 2.0, Argon2id + AES-256-GCM vaulting, and global secret redaction.",
+          "Connect securely to your entire server fleet with Windows Hello biometric locking, encrypted credentials, and automatic hiding of sensitive keys across every log.",
         src: "/projects/server-command-center/system-flow.jpeg",
       },
       {
-        tag: "Zero-Downtime CI/CD & SFTP",
-        title: "Parallel Swap Deployment Engine & Native SFTP File Manager",
+        tag: "Zero-Downtime Updates & Files",
+        title: "Publish Updates Safely Without Interrupting Live Customers",
         caption:
-          "Run automated staged pipelines (git pull → isolate tmp sync → cached deps → staged build → atomic .next swap → pm2 reload), schedule nightly deploys, and manage remote files with bookmarked paths and octal chmod.",
+          "Run automated staged updates that only switch live once verified, schedule overnight maintenance, and browse or edit remote server files effortlessly.",
         src: "/projects/server-command-center/terminal-and-sftp.jpeg",
       },
       {
-        tag: "Env & Secrets + Multi-Engine Databases",
-        title: "Encrypted .env Deck & 6-Engine SQL/NoSQL Studio",
+        tag: "Backups, Databases & Protection",
+        title: "Protected Configs, Automated Backups & Built-In Database Manager",
         caption:
-          "Manage remote .env files with masked secrets, Compare/Diff, and .bak auto-backups alongside a built-in database studio for PostgreSQL, MySQL, SQLite, MongoDB, ClickHouse, and Redis with ER Diagrams, Schema Diff, and Safe Mode.",
+          "Edit environment configs safely with automatic rollback backups, inspect databases visually with Safe Mode, check SSL expiry, and automate scheduled database backups.",
         src: "/projects/server-command-center/security-and-backups.jpeg",
       },
     ],
     stats: [
-      { label: "Release", value: "v1.6.1 Native" },
       { label: "Platforms", value: "Windows & Android" },
-      { label: "Core stack", value: "Tauri v2 + Rust" },
-      { label: "Vault", value: "TPM 2.0 + Argon2id" },
+      { label: "Updates", value: "Zero Downtime" },
+      { label: "Protection", value: "Biometric Vault" },
+      { label: "Recovery", value: "1-Click Backups" },
     ],
     problem: {
-      heading: "Scattered SSH tabs, risky manual deploys, exposed secrets, and painful mobile incident response",
+      heading: "Scattered tools, risky manual updates, and stressful server outages on mobile",
       points: [
-        "Engineers juggle 5+ separate tools for SSH terminals, SFTP file transfers, PM2 restarts, Nginx configs, UFW firewalls, Cloudflare, and database backup scripts across every Linux server.",
-        "Running manual git pull + build commands directly in production risks downtime and broken deployments.",
-        "Responding to a server alert from an Android phone is slow without a touch-friendly SSH toolbar, while plain terminal logs easily leak API keys, DB URIs, and SSH credentials.",
+        "Teams waste time jumping across 5+ separate apps just to check server health, transfer files, restart stalled services, inspect SSL certificates, and verify backups.",
+        "Updating live business apps manually risks breaking active customer sessions and causing costly downtime.",
+        "Handling an urgent outage from a phone is painful without a dedicated mobile control interface, while plain logs easily expose sensitive business credentials.",
       ],
     },
     solution: {
-      heading: "One native Rust-powered cockpit across Windows & Android with 3-tier cryptographic protection",
+      heading: "One calm, secure control center across Windows and Android to keep systems online",
       points: [
-        "Consolidated fleet health polling, Ctrl+K command palette, PM2 cluster reloads, streaming logs, multi-tab Xterm.js SSH PTY, native SFTP, UFW/Nginx/Cloudflare, and automated DB backups into one native app.",
-        "Engineered an atomic rebuild pipeline (git pull → tmp sync → cached install → staged build → atomic swap → pm2 reload) with Next.js, NestJS, Bun, Node, and Docker profiles plus Tokio cron scheduling.",
-        "Protected credentials with a 3-tier vault (OS Keychain/DPAPI, Windows Hello TPM 2.0, Argon2id + AES-256-GCM), zeroize memory wiping, SSH host-key pinning, and centralized secret redaction even inside Rust panic hooks.",
+        "Brings live health monitoring, instant jump search, one-tap service restarts, live logs, file management, firewall/SSL checks, and automated backups into one fast app.",
+        "Runs staged zero-downtime updates that prepare and verify the new version before switching live traffic — plus optional scheduled overnight maintenance.",
+        "Locks every server password and key behind biometric/encrypted vault protection and automatically hides secrets from every screen and activity log.",
       ],
     },
     modules: [
       {
         number: "01",
-        tag: "Fleet & Ctrl+K",
-        title: "Multi-server cockpit, live health polling & workspace tabs",
+        tag: "Live Fleet View",
+        title: "See every server's health, alerts & history in one place",
         summary:
-          "Organize Production, Staging, Development, and Edge servers into hierarchical groups with historical metrics, custom alert rules, OS notifications, guided provisioning, and instant Ctrl+K jump.",
+          "Group Production, Staging, and Edge servers cleanly with live uptime, CPU, memory, and disk alerts so you catch issues before customers ever notice.",
         bullets: [
-          "Live health polling (uptime, load, CPU, RAM, disk) with embedded SQLite metrics history",
-          "Command Palette (Ctrl+K) jumps straight to servers, PM2 processes, open ports, or remote paths",
-          "Per-server sudo mode, saved quick actions, workspace tabs, and full activity audit telemetry",
+          "Instant alerts when disk space, memory, or CPU crosses safe thresholds",
+          "Quick jump search reaches any server, running app, or log folder in a second",
+          "Full activity history showing exactly who ran which update or restart",
         ],
-        metricLabel: "Cockpit",
-        metricValue: "Fleet + Ctrl+K",
+        metricLabel: "Visibility",
+        metricValue: "24/7 Live Alerts",
         tone: "navy",
       },
       {
         number: "02",
-        tag: "PM2 & Atomic CI/CD",
-        title: "Zero-downtime rebuild pipeline, live logs & cron scheduler",
+        tag: "Safe Updates",
+        title: "Zero-downtime deployments, live logs & scheduled tasks",
         summary:
-          "Manage PM2 cluster lifecycles, stream real-time logs with regex search, and run atomic zero-downtime deployments with reusable stack profiles and scheduled Tokio cron rebuilds.",
+          "Publish updates safely without kicking users offline, search live server logs in real time, and automate recurring server maintenance cleanly.",
         bullets: [
-          "Atomic pipeline: git pull → tmp sync → cached install → staged build → atomic swap → pm2 reload",
-          "Pre-built profiles for Next.js, NestJS, Bun, Node, and Docker with scheduled rebuilds",
-          "Sanitized env drawers, cron job manager, and live Tauri event log streaming (pm2 + /var/log)",
+          "Staged updates build and verify first, then swap seamlessly with zero downtime",
+          "One-click service restarts and real-time searchable logs for fast troubleshooting",
+          "Schedule overnight rebuilds and recurring server jobs without manual scripts",
         ],
-        metricLabel: "Deployments",
-        metricValue: "Zero-downtime",
+        metricLabel: "Reliability",
+        metricValue: "Zero Downtime",
         tone: "paper",
       },
       {
         number: "03",
-        tag: "Terminal & SFTP",
-        title: "Multi-tab Xterm.js PTY, mobile soft-keys & native SFTP",
+        tag: "Mobile & Files",
+        title: "Desktop + Android emergency control & built-in file manager",
         summary:
-          "Full UTF-8/ANSI SSH terminals with resize support and a mobile touch toolbar (ESC, TAB, ^C, ^D, arrows, |, ~, /), paired with an in-app SFTP browser, file editor, bookmarks, and octal chmod calculator.",
+          "Fix an urgent issue from your Windows laptop or Android phone with touch-friendly controls, plus browse, upload, download, and edit server files visually.",
         bullets: [
-          "Native Rust russh & russh-sftp backend — fast, lightweight, zero Electron bloat",
-          "Android-ready 100dvh responsive UI with MobileBottomNav and touch terminal soft-keys",
-          "Browse, upload, download, edit remote configs, and bookmark /var/www, /etc/nginx, /var/log",
+          "Fast native experience on both Windows desktop and Android mobile phones",
+          "Touch-friendly emergency controls let you respond to alerts anywhere",
+          "Bookmark key folders and update configs with automatic safety backups",
         ],
         metricLabel: "Access",
-        metricValue: "SSH + SFTP",
+        metricValue: "Desktop + Mobile",
         tone: "mint",
       },
       {
         number: "04",
-        tag: "Security, Cloud & Backups",
-        title: "3-tier encrypted vault, UFW/Nginx/Cloudflare & DB snapshots",
+        tag: "Vault & Backups",
+        title: "Biometric security, SSL monitoring & automated DB backups",
         summary:
-          "Audit sshd_config (0–100 score), control UFW rules, inspect Nginx SSL expiry, manage Cloudflare & SSH tunnels, schedule pg_dump/mongodump/mysqldump backups, and protect secrets with TPM 2.0 + Argon2id.",
+          "Protect server credentials with biometric locking, monitor firewall and SSL expiry dates, and schedule automated database backups with one-click recovery.",
         bullets: [
-          "3-tier vault: OS Keychain/DPAPI, Windows Hello TPM 2.0, and Argon2id + AES-256-GCM SSH vault",
-          "Zeroized secret memory + centralized redaction across logs, IPC errors, activity DB, and panic hooks",
-          "Automated pg_dump, mongodump, mysqldump, and tar.gz backups with retention policies & one-click restore",
+          "Biometric & encrypted vault locking with automatic secret masking across all logs",
+          "Monitors firewall rules, SSL certificate expiry, and server security scores",
+          "Automated database backups with retention cleanup and instant one-click restore",
         ],
-        metricLabel: "Security",
-        metricValue: "TPM 2.0 + Argon2id",
+        metricLabel: "Safety",
+        metricValue: "Encrypted + Backups",
         tone: "warm",
       },
     ],
     highlights: [
       {
-        title: "True native speed (Tauri v2 + Rust)",
-        detail: "Built on Tokio async Rust, russh, russh-sftp, and embedded SQLite (13 migrations) for Windows x64 and Android APK.",
+        title: "Stops downtime before customers notice",
+        detail: "Live health alerts, safe zero-downtime updates, and automated backups protect your revenue around the clock.",
       },
       {
-        title: "Defense-in-depth secret hygiene",
-        detail: "Windows Hello TPM 2.0, Argon2id + AES-256-GCM, zeroize memory wiping, SSH host-key pinning, and global log/panic redaction.",
+        title: "Respond from anywhere on Windows or Android",
+        detail: "Check server health, view live logs, and restart services right from your phone in seconds.",
       },
       {
-        title: "Desktop + Android incident response",
-        detail: "Full Xterm.js terminal with mobile soft-key bar, SFTP, PM2 reloads, and alerts right from your Android phone.",
+        title: "Bank-grade credential safety & dedicated support",
+        detail: "Biometric vault protection, automatic secret masking, and direct ongoing support from the Falah Tech team.",
       },
     ],
     faqs: [
       {
-        question: "How are SSH keys, passwords, and server tokens protected inside the app?",
+        question: "How does it prevent downtime when we publish updates?",
         answer:
-          "Server Command Center uses a 3-tier security architecture: OS Keychain/Windows DPAPI, Windows Hello TPM 2.0 biometric unlock, and an Argon2id + AES-256-GCM encrypted vault for SSH keys—backed by zeroize memory wiping and centralized redaction across all logs, IPC errors, and Rust panic hooks.",
+          "Updates are prepared and verified in an isolated staging folder first and swapped live atomically — so active customers never hit half-built pages or broken sessions.",
       },
       {
-        question: "How does the zero-downtime rebuild pipeline avoid breaking live traffic?",
+        question: "Are our server passwords and keys safe inside the app?",
         answer:
-          "The Rust rebuild engine executes an atomic staged flow (git pull → tmp sync → cached install → staged build → atomic swap → pm2 reload), supporting Next.js, NestJS, Bun, Node, and Docker profiles plus scheduled cron rebuilds.",
+          "Yes. Every credential is stored in an encrypted biometric-locked vault, and sensitive keys are automatically hidden from terminal logs and activity history.",
       },
       {
-        question: "Can I manage production servers and run SSH commands from my Android phone?",
+        question: "Can our team manage servers from a mobile phone during emergencies?",
         answer:
-          "Yes. The Android APK includes a responsive 100dvh layout, 5-item bottom navigation, live PM2/health controls, and a touch-friendly MobileTerminalToolbar with ESC, TAB, ^C, ^D, arrow keys, |, ~, and /.",
+          "Yes. The Android app gives full live visibility, service restarts, file access, and touch-friendly emergency controls whenever you are away from your desk.",
       },
     ],
   },
   {
     slug: "retail-pos",
     title: "Retail POS",
-    metaTitle: "Offline-First Retail POS, Khata & Inventory (Windows & Android) | Falah Tech",
-    kicker: "Offline-first retail",
+    metaTitle: "Offline-First Retail POS, Customer Khata & Profit Software | Falah Tech",
+    kicker: "Offline-first retail shops",
     category: "Business product",
     shortDescription:
-      "100% offline-first Windows & Android POS built with Tauri v2, Rust & SQLite — faster than pen and paper with Roman Urdu search, Khata/Udhaar ledgers, Kachi Parchi, and PIN-locked profit reports.",
+      "Faster than pen and paper — 100% offline Windows & Android shop POS with Roman Urdu search, error-free Customer Khata (Udhaar), Kachi Parchi estimates, thermal receipts, and PIN-locked owner profit with dedicated support.",
     heroSummary:
-      "A 100% offline-first Point of Sale, Customer Khata/Udhaar, Supplier Ledger, and Variant Inventory app for Windows & Android — powered by Tauri v2, Rust, and local SQLite (WAL mode) with zero internet dependency and zero monthly cloud fees.",
-    tags: ["Tauri v2 + Rust", "Offline SQLite", "Khata / Udhaar", "58mm & 80mm POS"],
+      "A 100% offline Point of Sale, Customer Khata/Udhaar, Supplier Payable, and Stock system for Windows and Android shops — zero internet needed, zero monthly cloud fees, faster than a register, and backed by dedicated setup and ongoing support.",
+    tags: ["100% Offline Billing", "Customer Khata / Udhaar", "Roman Urdu Search", "Zero Monthly Fees"],
     inquiryNeed: "Retail POS",
     introVideo: {
       title: "Al Madina Retail POS — Offline Counter, Khata & Inventory Film",
       subtitle:
-        "See how keyboard-only billing (F2–F8), barcode scanning, hardware size/brand catalogs, quotations, Customer Khata/Udhaar, supplier purchases, and closing drawer reconciliation run 100% offline on Windows and Android.",
+        "See how fast keyboard billing, barcode scanning, hardware size/brand catalogs, customer quotations, error-free Khata/Udhaar ledgers, and closing cash reconciliation run 100% offline.",
       duration: "1:00 film",
       posterSrc: "/projects/retail-pos/intro-poster.jpg",
       videoSrc: "/projects/retail-pos/intro.mp4",
     },
     gallery: [
       {
-        tag: "Live Counter UI",
-        title: "Real Bilingual Hardware Counter Screen (F2–F8 Shortcuts & Quick Items)",
+        tag: "Live Counter Screen",
+        title: "Real Bilingual Counter Billing — Learned by Staff in Minutes",
         caption:
-          "Actual Al Madina POS counter screen featuring quick-tap hardware items, barcode auto-scan (F3), inline PKR rate editing, Walk-in/Udhaar toggle (F5), Hold bill (F4), and one-key Checkout (F8).",
+          "Quick-tap counter items, instant barcode scanning, inline bargaining rate edits, Cash/Udhaar toggle, Hold bill, and one-key Checkout built for busy retail and hardware shops.",
         src: "/projects/retail-pos/live-billing-ui.png",
       },
       {
-        tag: "Offline Architecture",
-        title: "Windows & Android Native Stack (Tauri v2 + Rust + SQLite WAL)",
+        tag: "100% Offline Reliability",
+        title: "Zero Internet Required & Safe Through Sudden Power Cuts",
         caption:
-          "How rush-hour counter billing, barcode scanning, Kachi Parchi quotes, Khata ledgers, and encrypted local backups run with zero internet and full power-cut safety.",
+          "Keep billing, printing receipts, issuing Kachi Parchi quotes, and updating Khata ledgers with zero internet — with automatic crash-safe local saving and portable backups.",
         src: "/projects/retail-pos/system-flow.jpg",
       },
       {
         tag: "Counter & Khata",
-        title: "Keyboard-First Billing, Thermal Receipts & Derived Udhaar Ledgers",
+        title: "Fast Billing, Thermal Slips & Dispute-Free Customer Khata",
         caption:
-          "Search in English, Urdu, or Roman Urdu ('kohni' / 'elbow'), edit rates inline for bargaining, split Cash + Udhaar payments, print 58mm/80mm slips, and track every customer statement.",
+          "Search in English, Urdu, or Roman Urdu ('kohni' / 'elbow'), split Cash + Udhaar payments, print 58mm/80mm receipts, and share clear customer balance statements anytime.",
         src: "/projects/retail-pos/billing-and-khata.jpg",
       },
       {
-        tag: "Inventory & Owner Hisaab",
-        title: "Size/Brand Variants, Supplier Payables & PIN-Locked Profit Analytics",
+        tag: "Stock & Owner Profit",
+        title: "Size/Brand Stock, Dealer Payables & PIN-Locked True Profit",
         caption:
-          "Manage hardware variants (1/2\", 3/4\", 1\"), dead-stock alerts, cost-at-sale profit snapshots, printable 80mm Z-Reports, and Owner PIN protection to keep margins private.",
+          "Track every size and brand variant, spot dead stock tying up cash, print 80mm End-of-Day Z-Reports, and lock your profit margins behind an Owner PIN.",
         src: "/projects/retail-pos/hisaab-and-inventory.jpg",
       },
     ],
     stats: [
-      { label: "Architecture", value: "100% Offline SQLite" },
+      { label: "Internet", value: "100% Offline Ready" },
       { label: "Platforms", value: "Windows & Android" },
-      { label: "Counter speed", value: "F2–F9 + Roman Urdu" },
-      { label: "Hardware", value: "58mm / 80mm + Scan" },
+      { label: "Counter speed", value: "Roman Urdu + Keys" },
+      { label: "Pricing", value: "Zero Monthly Fees" },
     ],
     problem: {
-      heading: "Rush-hour queues, Udhaar register disputes, and cloud software that dies when Wi-Fi drops",
+      heading: "Slow billing queues, Udhaar register disputes, and software that dies when Wi-Fi drops",
       points: [
-        "Pen-and-paper registers cause slow billing, lost Khata pages, and heated arguments with contractors or plumbers over old Udhaar balances.",
-        "Cloud-only POS tools freeze during internet outages or load-shedding and force recurring monthly subscription fees.",
-        "Rigid retail software fails on real shop floors where customers bargain on rates, ask for Kachi Parchi estimates, return leftover material, and search items in Roman Urdu.",
+        "Paper registers slow down rush-hour counters, lose Khata pages, and trigger stressful arguments with regular contractors or customers over old Udhaar balances.",
+        "Cloud-only POS software freezes when Wi-Fi or power drops and charges recurring monthly fees forever.",
+        "Rigid foreign POS tools fail on real shop floors where customers bargain on prices, ask for Kachi Parchi estimates, return leftover material, and search items in Roman Urdu.",
       ],
     },
     solution: {
-      heading: "Faster than pen and paper — native speed, zero internet, total owner control",
+      heading: "Faster than pen and paper — works offline, stops Udhaar disputes, protects owner margins",
       points: [
-        "Engineered on Tauri v2 (Rust) + React + local SQLite (WAL mode) so power cuts never corrupt a bill and carts auto-save even if the app closes.",
-        "Built keyboard-first billing (F2–F9), English/Urdu/Roman Urdu fuzzy search, USB & Android camera barcode scanning, inline bargaining, held bills, Kachi Parchi quotations, and sale returns.",
-        "Connected derived Customer Khata & Supplier Ledgers, size/brand variant inventory, cost-at-sale profit analytics, printable 80mm Z-Reports, and Owner PIN protection.",
+        "Runs 100% locally on Windows laptops and Android phones/tablets so power cuts never lose a bill and carts stay saved automatically.",
+        "Fast keyboard billing, English/Urdu/Roman Urdu search, USB & phone camera barcode scanning, inline bargaining, held bills, Kachi Parchi quotes, and instant returns.",
+        "Automatically calculates accurate Customer Khata & Supplier Payables, tracks variant stock, prints 80mm closing Z-Reports, and locks owner profits behind a PIN — backed by hands-on training and support.",
       ],
     },
     modules: [
@@ -1275,14 +1280,14 @@ export const workProjects: WorkProject[] = [
       },
       {
         number: "04",
-        tag: "Hisaab & Security",
-        title: "True profit analytics, 80mm Z-Report, Owner PIN & backups",
+        tag: "Profit & Support",
+        title: "True profit reports, 80mm Z-Report, Owner PIN & dedicated support",
         summary:
-          "Capture cost-at-sale snapshots for accurate historical profit, spot dead stock tying up cash, lock owner margins behind a PIN, and protect data with verified SQLite backups.",
+          "Know your exact daily and monthly profit, spot slow-moving dead stock tying up cash, lock owner margins behind a PIN, and protect your data with one-click backups and dedicated setup support.",
         bullets: [
           "Aaj Ka Hisaab & printable 80mm End-of-Day Z-Report (sales, cash, Udhaar, recoveries)",
-          "Best-sellers, category-wise profit, and dead-stock reports locked behind Owner PIN",
-          "Automatic pre-migration backups, portable .db export/restore, and one-click signed updates",
+          "Best-sellers, category-wise profit, and dead-stock alerts locked behind an Owner PIN",
+          "Automatic local backups, easy portable backup files, and hands-on support whenever you need help",
         ],
         metricLabel: "Owner control",
         metricValue: "PIN + Z-Report",
@@ -1292,32 +1297,32 @@ export const workProjects: WorkProject[] = [
     highlights: [
       {
         title: "Zero internet, zero monthly fees",
-        detail: "Runs 100% locally on Windows laptops and Android phones/tablets with SQLite WAL power-cut safety.",
+        detail: "Runs 100% locally on Windows laptops and Android phones/tablets with full power-cut safety.",
       },
       {
-        title: "Built for real subcontinental retail",
-        detail: "Roman Urdu aliases, inline bargaining, split Cash/Udhaar, Kachi Parchi estimates, and Urdu/English thermal slips.",
+        title: "Built for real shop counters",
+        detail: "Roman Urdu search, inline bargaining, split Cash/Udhaar, Kachi Parchi quotes, and Urdu/English thermal slips.",
       },
       {
-        title: "Staff speed + owner privacy",
-        detail: "Salesmen bill in seconds with F2–F9 shortcuts while cost prices, COGS, and true profits stay behind the Owner PIN.",
+        title: "Owner privacy & dedicated support",
+        detail: "Counter staff bill in seconds while cost prices and true profits stay behind your Owner PIN — backed by direct setup & support.",
       },
     ],
     faqs: [
       {
-        question: "Does it work without internet or during load-shedding?",
+        question: "Does it work without internet or during sudden power cuts?",
         answer:
-          "Yes. It runs 100% offline on local SQLite in WAL mode with atomic transactions and automatic cart draft persistence—so an internet drop or sudden power cut never loses a bill or corrupts data.",
+          "Yes. It runs 100% offline on your shop computer or Android device and saves bills safely in real time — so an internet drop or power cut never loses a bill or corrupts your Khata.",
       },
       {
         question: "Can staff use it without seeing our purchase cost prices and profit?",
         answer:
-          "Yes. Sensitive profit, COGS, and owner-only reports are locked behind an Owner PIN so counter staff can bill, print receipts, and record Khata freely without seeing margins.",
+          "Yes. All cost prices, profit margins, and owner reports stay locked behind your Owner PIN so counter staff can bill, print receipts, and record Khata freely without seeing your margins.",
       },
       {
-        question: "Does it work on both Windows counter PCs and Android phones/tablets?",
+        question: "Do you help set up our barcode scanner, printer, and train our counter staff?",
         answer:
-          "Yes. Built with Tauri v2 (Rust) + React, it runs natively on Windows (with USB barcode scanners & 58mm/80mm thermal printers) and Android (with built-in camera barcode scanning).",
+          "Yes. We help configure your barcode scanner and 58mm/80mm thermal printer, import your starting items, train your staff, and stay directly reachable for ongoing support.",
       },
     ],
   },
