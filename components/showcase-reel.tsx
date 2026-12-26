@@ -112,13 +112,14 @@ export const ALL_SHOWCASE_SYSTEMS: ShowcaseSystem[] = [
   {
     slug: "full-retail-erp",
     shortName: "Retail ERP",
-    domain: "Enterprise Retail",
+    domain: "Enterprise Retail Suite",
     name: "Full Retail ERP",
-    stackLine: "HRMS · Purchase & GRN · Multi-Outlet POS · Shopify Sync · Live P&L",
-    proofBadge: "End-to-End Retail Backbone",
-    accent: "#fbbf24",
-    imageSrc: "/projects/full-retail-erp/preview.png",
-    imageAlt: "Full Retail ERP unified ledger across HRMS, supply chain, POS, and P&L",
+    stackLine: "208 Models · 5 Portals + Electron Offline POS · FBR IMS · GL & Payroll",
+    proofBadge: "208 Models · DB-per-Company",
+    accent: "#a78bfa",
+    imageSrc: "/projects/full-retail-erp/intro-poster.jpg",
+    imageAlt: "Full Retail ERP — From the first scan to the final entry",
+    introDuration: "1:50",
   },
 ];
 

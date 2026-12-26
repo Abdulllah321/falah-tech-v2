@@ -79,6 +79,15 @@ export const INTRO_VIDEOS: Record<string, IntroVideoEntry> = {
     videoSrc: "/projects/retail-pos/intro.mp4",
     accent: "#34d399",
   },
+  "full-retail-erp": {
+    slug: "full-retail-erp",
+    title: "Full Retail ERP — From the First Scan to the Final Entry",
+    kicker: "Enterprise Retail ERP",
+    duration: "1:50 film",
+    posterSrc: "/projects/full-retail-erp/intro-poster.jpg",
+    videoSrc: "/projects/full-retail-erp/intro.mp4",
+    accent: "#a78bfa",
+  },
 };
 
 const OPEN_EVENT = "falah:open-intro";
