@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
-import { FloatingContact } from "@/components/floating-contact";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AiConciergeOrb } from "@/components/ai-concierge-orb";
 import { IntroVideoLightbox } from "@/components/intro-video-lightbox";
 import { LenisProvider } from "@/components/lenis-provider";
 import {
@@ -127,7 +129,13 @@ export default function RootLayout({
         <LenisProvider />
         {children}
         <IntroVideoLightbox />
-        <FloatingContact />
+        <AiConciergeOrb />
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
         <Script src="/site.js" strategy="afterInteractive" />
       </body>
     </html>

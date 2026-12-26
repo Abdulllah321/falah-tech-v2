@@ -1,0 +1,959 @@
+/* ========================================================================== */
+/* Falah AI — Sleek Kinetic Teal Liquid Orb & Glass Concierge Drawer          */
+/* All idle animations use GPU-composited transform/opacity only.             */
+/* ========================================================================== */
+
+.aiRoot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.aiRoot.isHidden {
+  display: none;
+}
+
+.aiRoot > * {
+  pointer-events: auto;
+}
+
+/* ── Page-Aware Smart Greeting Bubble ───────────────────────────────────── */
+.aiGreeting {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 248px;
+  padding: 10px 12px;
+  border: 1px solid rgba(16, 43, 47, 0.14);
+  border-radius: 18px 18px 4px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 44px -10px rgba(10, 28, 32, 0.22),
+    0 2px 6px rgba(10, 28, 32, 0.06);
+  color: var(--ink);
+  animation: aiBubbleIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aiGreetingBody {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aiGreetingKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #06635a;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.aiGreetingKicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b8a6;
+}
+
+.aiGreetingBody p {
+  margin: 4px 0 0;
+  color: #364b4a;
+  font-size: 0.77rem;
+  line-height: 1.42;
+}
+
+.aiGreetingClose {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #506361;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.aiGreetingClose:hover {
+  background: #eef5f2;
+  color: var(--navy);
+}
+
+@keyframes aiBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Sleek Kinetic Teal Liquid Orb Launcher ─────────────────────────────── */
+.aiOrbBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #102f35 0%, #091d22 100%);
+  color: #ffffff;
+  box-shadow:
+    0 20px 44px -10px rgba(7, 25, 30, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.aiOrbBtn:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: rgba(94, 234, 212, 0.65);
+}
+
+.aiOrbBtn:active {
+  transform: scale(0.97);
+}
+
+.aiOrbBtn.isOpen {
+  padding: 6px;
+}
+
+.aiOrbVisual {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+/* Concentric GPU-composited pulse ring */
+.aiOrbPulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(45, 212, 191, 0.55);
+  opacity: 0;
+  transform: scale(0.86);
+  animation: aiOrbSonar 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes aiOrbSonar {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+/* Liquid Teal Sphere Core */
+.aiOrbCore {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, #2dd4bf 0%, #0d6e66 48%, #071e23 100%);
+  box-shadow: inset 0 2px 6px rgba(153, 246, 228, 0.45);
+}
+
+.aiOrbLiquidA,
+.aiOrbLiquidB {
+  position: absolute;
+  inset: -28%;
+  border-radius: 42% 58% 60% 40% / 45% 44% 56% 55%;
+  pointer-events: none;
+}
+
+.aiOrbLiquidA {
+  background: conic-gradient(
+    from 0deg,
+    rgba(94, 234, 212, 0.85),
+    rgba(20, 184, 166, 0.15),
+    rgba(248, 239, 191, 0.52),
+    rgba(45, 212, 191, 0.75)
+  );
+  opacity: 0.78;
+  animation: aiLiquidSpin 7.5s linear infinite;
+}
+
+.aiOrbLiquidB {
+  inset: -18%;
+  border-radius: 56% 44% 40% 60% / 58% 48% 52% 42%;
+  background: radial-gradient(
+    circle at 72% 30%,
+    rgba(248, 239, 191, 0.65) 0%,
+    rgba(45, 212, 191, 0.45) 40%,
+    transparent 70%
+  );
+  animation: aiLiquidSpinReverse 5.6s linear infinite;
+}
+
+.aiOrbGlass {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 24%,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(7, 25, 30, 0.56) 100%
+  );
+  pointer-events: none;
+}
+
+.aiOrbGlyph {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aiOrbBtn:hover .aiOrbGlyph {
+  transform: scale(1.1);
+}
+
+@keyframes aiLiquidSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aiLiquidSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.aiOrbLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.aiOrbLabel strong {
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.aiOrbLabel span {
+  margin-top: 2px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #99f6e4;
+}
+
+/* ── Glass Concierge Drawer ─────────────────────────────────────────────── */
+.aiDrawer {
+  width: min(410px, calc(100vw - 28px));
+  height: min(620px, calc(100dvh - 108px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(16, 43, 47, 0.16);
+  border-radius: 24px;
+  background: rgba(249, 251, 248, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 32px 80px -16px rgba(7, 25, 30, 0.36),
+    0 4px 14px rgba(7, 25, 30, 0.08);
+  color: var(--ink);
+  transform-origin: bottom right;
+  animation: aiDrawerOpen 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aiDrawerOpen {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.aiHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #0f2c32 0%, #091d22 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.16);
+}
+
+.aiHeadBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.aiMiniOrb {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, #2dd4bf 0%, #0d6e66 52%, #071e23 100%);
+}
+
+.aiMiniOrb .aiOrbLiquidA {
+  animation-duration: 6s;
+}
+
+.aiMiniOrb.isBusy .aiOrbLiquidA {
+  animation-duration: 1.6s;
+}
+
+.aiMiniOrb.isBusy .aiOrbLiquidB {
+  animation-duration: 1.2s;
+}
+
+.aiHeadText {
+  min-width: 0;
+}
+
+.aiHeadText strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.aiHeadPill {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.18);
+  color: #99f6e4;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aiHeadText span {
+  display: block;
+  margin-top: 2px;
+  color: #b4d0cb;
+  font-size: 0.67rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aiHeadActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.aiIconBtn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6f5f3;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.aiIconBtn:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(45, 212, 191, 0.18);
+  color: #ffffff;
+}
+
+/* Quick Direct Contact Strip inside Drawer */
+.aiQuickBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #f1f7f4;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.aiQuickBarLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #065f56;
+}
+
+.aiQuickBarLeft i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #14b8a6;
+}
+
+.aiQuickBarLinks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiQuickLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid rgba(16, 43, 47, 0.14);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 0.65rem;
+  font-weight: 800;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.aiQuickLink:hover {
+  border-color: #14b8a6;
+  background: #ddf7f0;
+}
+
+.aiQuickLink--wa {
+  border-color: #16a34a;
+  background: #15803d;
+  color: #ffffff;
+}
+
+.aiQuickLink--wa:hover {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}
+
+/* Message Feed */
+.aiFeed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+
+.aiMsg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 92%;
+}
+
+.aiMsg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.aiMsg--assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.aiBubble {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.83rem;
+  line-height: 1.54;
+  word-wrap: break-word;
+}
+
+.aiMsg--user .aiBubble {
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(145deg, #133940 0%, #0d272c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -10px rgba(10, 28, 32, 0.35);
+}
+
+.aiMsg--assistant .aiBubble {
+  border: 1px solid rgba(16, 43, 47, 0.1);
+  border-bottom-left-radius: 4px;
+  background: #ffffff;
+  color: #183032;
+  box-shadow: 0 6px 18px -12px rgba(16, 43, 47, 0.16);
+}
+
+.aiBubble p {
+  margin: 0;
+}
+
+.aiBubble p + p,
+.aiBubble p + ul,
+.aiBubble ul + p {
+  margin-top: 8px;
+}
+
+.aiBubble ul {
+  margin: 0;
+  padding-left: 17px;
+  display: grid;
+  gap: 4px;
+}
+
+.aiBubble strong {
+  color: #0c2529;
+  font-weight: 800;
+}
+
+.aiMsg--user .aiBubble strong {
+  color: #ffffff;
+}
+
+/* Streaming Typing Indicator */
+.aiTypingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.aiTypingDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0d9488;
+  opacity: 0.35;
+  animation: aiDotBounce 1.1s ease-in-out infinite;
+}
+
+.aiTypingDots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.aiTypingDots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes aiDotBounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Contextual Starter Chips */
+.aiChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.aiChip {
+  padding: 7px 11px;
+  border: 1px solid rgba(8, 127, 115, 0.25);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f3336;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+.aiChip:hover {
+  border-color: #0d9488;
+  background: #ddf7f0;
+  transform: translateY(-1px);
+}
+
+/* Interactive System Action Card inside Chat */
+.aiSysCard {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid rgba(16, 43, 47, 0.12);
+  border-radius: 15px;
+  background: linear-gradient(155deg, #0d272c 0%, #081a1f 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -14px rgba(7, 25, 30, 0.45);
+}
+
+.aiSysCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aiSysKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #99f6e4;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.aiSysKicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sys-accent, #2dd4bf);
+}
+
+.aiSysTitle {
+  margin-top: 5px;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.aiSysTagline {
+  margin-top: 4px;
+  color: #bfd6d2;
+  font-size: 0.72rem;
+  line-height: 1.42;
+}
+
+.aiSysActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.aiSysPlayBtn,
+.aiSysLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.aiSysPlayBtn {
+  border: 0;
+  background: #2dd4bf;
+  color: #081e22;
+}
+
+.aiSysPlayBtn:hover {
+  background: #5eead4;
+  transform: translateY(-1px);
+}
+
+.aiSysPlayBtn em {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.63rem;
+  opacity: 0.82;
+}
+
+.aiSysLinkBtn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef8f6;
+}
+
+.aiSysLinkBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Inline Lead Capture Card inside Chat */
+.aiLeadCard {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(8, 127, 115, 0.28);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #effaf6 100%);
+  box-shadow: 0 10px 24px -16px rgba(16, 43, 47, 0.22);
+}
+
+.aiLeadHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aiLeadHead strong {
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-size: 0.86rem;
+  color: var(--navy);
+}
+
+.aiLeadHead span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ddf7f0;
+  color: #065f56;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.aiLeadSub {
+  margin-top: 4px;
+  color: #465b59;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.aiLeadFields {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.aiLeadRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.aiLeadCard input,
+.aiLeadCard textarea {
+  width: 100%;
+  border: 1px solid #cce0d9;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.76rem;
+  padding: 8px 10px;
+  height: auto;
+  min-height: 0;
+}
+
+.aiLeadCard textarea {
+  min-height: 58px;
+  resize: vertical;
+}
+
+.aiLeadError {
+  margin-top: 6px;
+  color: #b42318;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.aiLeadSubmit {
+  margin-top: 9px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  transition: background-color 150ms ease;
+}
+
+.aiLeadSubmit:hover:not(:disabled) {
+  background: #163e45;
+}
+
+.aiLeadSubmit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.aiLeadSuccess {
+  display: grid;
+  gap: 8px;
+}
+
+.aiLeadSuccessBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ddf7f0;
+  color: #065f56;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.aiLeadSuccess p {
+  font-size: 0.75rem;
+  color: #364b4a;
+  line-height: 1.45;
+}
+
+.aiLeadSuccessActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Composer Footer */
+.aiComposer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.aiComposer input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d2e3dd;
+  border-radius: 12px;
+  background: #f8faf8;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.aiComposer input:focus {
+  border-color: #14b8a6;
+  background: #ffffff;
+}
+
+.aiSendBtn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #2dd4bf;
+  transition: background-color 150ms ease, transform 140ms ease;
+}
+
+.aiSendBtn:hover:not(:disabled) {
+  background: #163d44;
+  transform: translateY(-1px);
+}
+
+.aiSendBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aiFootMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 14px 8px;
+  background: #ffffff;
+  color: #506361;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+/* Motion Reduction & Site Pause Toggle */
+body.motion-paused .aiOrbPulse,
+body.motion-paused .aiOrbLiquidA,
+body.motion-paused .aiOrbLiquidB,
+body.motion-paused .aiTypingDots i {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiOrbPulse,
+  .aiOrbLiquidA,
+  .aiOrbLiquidB,
+  .aiTypingDots i,
+  .aiGreeting,
+  .aiDrawer {
+    animation: none !important;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .aiRoot {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .aiDrawer {
+    width: calc(100vw - 24px);
+    height: min(560px, calc(100dvh - 88px));
+    border-radius: 20px;
+  }
+
+  .aiLeadRow {
+    grid-template-columns: 1fr;
+  }
+
+  .aiGreeting {
+    max-width: min(270px, calc(100vw - 36px));
+  }
+}

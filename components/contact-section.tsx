@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import "./contact-section.css";
 
@@ -53,6 +53,23 @@ export function ContactFormSection() {
   const [submitted, setSubmitted] = useState<SubmittedLead | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
+
+  // Allow the interactive ROI Estimator to pre-fill this form cleanly
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const detail = (
+        e as CustomEvent<{ need?: string; message?: string }>
+      ).detail;
+      if (!detail) return;
+      setSubmitted(null);
+      setError(null);
+      if (detail.need) setNeed(detail.need);
+      if (detail.message) setMessage(detail.message);
+    };
+    window.addEventListener("falah:prefill-contact", onPrefill);
+    return () =>
+      window.removeEventListener("falah:prefill-contact", onPrefill);
+  }, []);
 
   const copyText = async (text: string, which: "email" | "summary") => {
     try {

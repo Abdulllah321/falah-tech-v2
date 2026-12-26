@@ -1,3 +1,4 @@
+import { BrandAuthoritySection } from "@/components/brand-authority-sections";
 import {
   AboutSection,
   ContactSection,
@@ -24,6 +25,7 @@ export default function HomePage() {
         <WorkSection />
         <AboutSection />
         <ProcessSection />
+        <BrandAuthoritySection />
         <ContactSection />
       </main>
       <SiteFooter />

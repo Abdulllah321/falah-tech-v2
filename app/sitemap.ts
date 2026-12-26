@@ -34,6 +34,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.75,
     },
+    {
+      url: `${SITE_URL}/profile`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    },
+    {
+      url: `${SITE_URL}/brand`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [
+        absoluteUrl("/brand/linkedin-banner.png"),
+        absoluteUrl("/brand/whatsapp-facebook-cover.png"),
+      ],
+    },
     ...servicePages.map(({ slug }) => ({
       url: `${SITE_URL}/services/${slug}`,
       lastModified: now,
