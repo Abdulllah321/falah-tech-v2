@@ -3,7 +3,10 @@ node_modules/
 out/
 *.tsbuildinfo
 .vercel/
-# Local secrets written by `elevenlabs onboard`
+# Local secrets
 /.env
+.env.*
+.env*.local
 
 .vercel
+.env*
