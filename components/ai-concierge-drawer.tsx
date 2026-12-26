@@ -315,6 +315,7 @@ export default function AiConciergeDrawer({
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const drawerRef = useRef<HTMLElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -328,7 +329,7 @@ export default function AiConciergeDrawer({
     );
   }, [pageConfig.welcomeMessage]);
 
-  // Focus input on open and allow Escape to close
+  // Focus input on open, allow Escape to close, and trap wheel scrolling strictly inside the popup
   useEffect(() => {
     if (!isOpen) return;
     inputRef.current?.focus();
@@ -336,8 +337,51 @@ export default function AiConciergeDrawer({
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
+
+    const drawerEl = drawerRef.current;
+    const onWheel = (e: WheelEvent) => {
+      const target = e.target as HTMLElement | null;
+      // Let nested <textarea> scroll itself naturally if it overflows
+      if (target && target.tagName === "TEXTAREA") {
+        const ta = target as HTMLTextAreaElement;
+        if (ta.scrollHeight > ta.clientHeight) {
+          e.stopPropagation();
+          return;
+        }
+      }
+
+      const feed = feedRef.current;
+      if (!feed) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      const insideFeed = Boolean(target && feed.contains(target));
+      const atTop = feed.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom =
+        feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 1 &&
+        e.deltaY > 0;
+
+      if (!insideFeed) {
+        // Wheeling over header / quickbar / input forwards smoothly to the chat feed
+        e.preventDefault();
+        e.stopPropagation();
+        feed.scrollTop += e.deltaY;
+        return;
+      }
+
+      if (atTop || atBottom || feed.scrollHeight <= feed.clientHeight) {
+        // Prevent background page scroll-chaining at top/bottom limits
+        e.preventDefault();
+      }
+      e.stopPropagation();
+    };
+
+    drawerEl?.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      drawerEl?.removeEventListener("wheel", onWheel);
     };
   }, [isOpen, onClose]);
 
@@ -525,7 +569,11 @@ export default function AiConciergeDrawer({
 
   return (
     <section
+      ref={drawerRef}
       className="aiDrawer"
+      data-lenis-prevent=""
+      data-lenis-prevent-wheel=""
+      data-lenis-prevent-touch=""
       role="dialog"
       aria-label="Falah Tech AI Concierge"
     >
