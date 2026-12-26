@@ -157,11 +157,30 @@ export function RippleRevealTransition({
 const SNAKE_ICONS = [Workflow, Layers, Cpu, BarChart3, ShieldCheck, Activity];
 
 function splitTitleIntoTwoWords(tag: string): [string, string] {
-  const cleaned = tag.replace(/&/g, " ").trim().split(/\s+/).filter(Boolean);
-  if (cleaned.length >= 2) {
-    return [cleaned[0], cleaned.slice(1).join(" ")];
+  // Handle structured "Left · Right" labels cleanly (e.g. "Pillar 1 · Exclusive POS")
+  if (tag.includes("·")) {
+    const [leftPart, rightPart] = tag.split("·").map((s) => s.trim());
+    if (leftPart && rightPart) {
+      return [leftPart, rightPart];
+    }
   }
-  return [cleaned[0] ?? "Stage", "Flow"];
+  // Handle "A & B" or "A, B & C" cleanly without dropping '&' or leaving trailing commas
+  if (tag.includes("&")) {
+    const [leftPart, rightPart] = tag.split("&").map((s) => s.replace(/,\s*$/, "").trim());
+    if (leftPart && rightPart) {
+      return [leftPart, rightPart];
+    }
+  }
+  const words = tag
+    .replace(/,/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length >= 2) {
+    const mid = Math.ceil(words.length / 2);
+    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+  }
+  return [words[0] ?? "Stage", "Flow"];
 }
 
 function getSnakePathData(points: [number, number][]) {
@@ -224,6 +243,7 @@ export function SnakeWorkflowTimeline({
     const strokeWidth = 14;
 
     svg.setAttribute("viewBox", `0 0 ${viewWidth} ${viewHeight}`);
+    svg.style.aspectRatio = `${viewWidth} / ${viewHeight}`;
     [trackPath, progressPath].forEach((path) => {
       path.setAttribute("d", pathData);
       path.setAttribute("stroke-width", String(strokeWidth));
@@ -389,8 +409,8 @@ export function SnakeWorkflowTimeline({
 
       ScrollTrigger.create({
         trigger: section,
-        start: "top center",
-        end: "bottom center",
+        start: "top 75%",
+        end: "bottom 55%",
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const currentHeight = self.progress * viewHeight;
@@ -411,6 +431,15 @@ export function SnakeWorkflowTimeline({
           });
         },
       });
+
+      // Refresh ScrollTrigger once images above settle so trigger positions never drift
+      const onWinLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", onWinLoad);
+      const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 500);
+      return () => {
+        window.removeEventListener("load", onWinLoad);
+        window.clearTimeout(refreshTimer);
+      };
     }, section);
 
     return () => {
@@ -697,7 +726,7 @@ export function ChatFaq({ faqs }: { faqs: WorkProjectFaq[] }) {
 
         ScrollTrigger.create({
           trigger: faqRow,
-          start: "top 88%",
+          start: "top 94%",
           onEnter: () => {
             collapseWhenDone = false;
             enterTimeline.play();
@@ -713,11 +742,14 @@ export function ChatFaq({ faqs }: { faqs: WorkProjectFaq[] }) {
 
         ScrollTrigger.create({
           trigger: faqRow,
-          start: "top 76%",
+          start: "top 86%",
           onEnter: () => expandTimeline.play(),
           onLeaveBack: () => expandTimeline.reverse(),
         });
       });
+
+      const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+      return () => window.clearTimeout(refreshTimer);
     }, container);
 
     return () => {

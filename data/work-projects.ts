@@ -277,7 +277,7 @@ export const workProjects: WorkProject[] = [
     solution: {
       heading: "Four deeply integrated enterprise pillars on bank-grade database-per-company isolation",
       points: [
-        "Engineered 208 Prisma models across 49 modular schemas on PostgreSQL 17, NestJS 11 + Fastify 5, Next.js 16 + React 19, Redis/Bull queues, and 5 subdomain portals (`pos.`, `erp.`, `hr.`, `master.`, `admin.`) with isolated PostgreSQL databases per company.",
+        "Engineered 208 Prisma models across 49 modular schemas on PostgreSQL 17, NestJS 11 + Fastify 5, Next.js 16 + React 19, Redis/Bull queues, and 5 subdomain portals (pos., erp., hr., master., admin.) with isolated PostgreSQL databases per company.",
         "Built an exclusive Hybrid Cloud + Electron 36 / embedded NestJS / SQLite Offline-First Desktop POS with 30-second auto-sync, silent 80mm FBR QR printing, 7-type voucher engine, cross-outlet returns, and automated 00:00 AM midnight RSRV accounting.",
         "Unified full P2P + Pakistan Customs import landed costing, B2B wholesale O2C, Maker-Checker-Authorizer double-entry Finance (Trial Balance, Comparative P&L, Balance Sheet), and statutory HRMS/Payroll (FBR CPR, EOBI, PF, PESSI/SESSI) with automated GL posting.",
       ],

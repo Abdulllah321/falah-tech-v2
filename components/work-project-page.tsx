@@ -283,25 +283,6 @@ export function WorkProjectPage({ project }: { project: WorkProject }) {
           </div>
         </section>
 
-        {project.introVideo && (
-          <section className="section workVideoSection" id="walkthrough">
-            <div className="container">
-              <div className="sectionHead">
-                <div>
-                  <span className="eyebrow">Product introduction</span>
-                  <h2>{project.introVideo.title}</h2>
-                </div>
-                <p>{project.introVideo.subtitle}</p>
-              </div>
-
-              <ProjectIntroVideo
-                video={project.introVideo}
-                projectTitle={project.title}
-              />
-            </div>
-          </section>
-        )}
-
         <section className="section sectionAlt">
           <div className="container">
             <div className="sectionHead">
@@ -343,25 +324,6 @@ export function WorkProjectPage({ project }: { project: WorkProject }) {
             <ChatFaq faqs={project.faqs} />
           </div>
         </section>
-
-        {project.introVideo && (
-          <section className="section workVideoSection" id="walkthrough">
-            <div className="container">
-              <div className="sectionHead">
-                <div>
-                  <span className="eyebrow">Product introduction</span>
-                  <h2>{project.introVideo.title}</h2>
-                </div>
-                <p>{project.introVideo.subtitle}</p>
-              </div>
-
-              <ProjectIntroVideo
-                video={project.introVideo}
-                projectTitle={project.title}
-              />
-            </div>
-          </section>
-        )}
 
         <section className="section sectionAlt">
           <div className="container">

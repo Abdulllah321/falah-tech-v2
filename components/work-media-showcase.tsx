@@ -66,7 +66,7 @@ export function ProjectIntroVideo({
                 <Play size={22} fill="currentColor" />
               </span>
               <span>
-                <strong>Watch walkthrough</strong>
+                <strong>Watch intro</strong>
                 <small>{video.duration}</small>
               </span>
             </button>
