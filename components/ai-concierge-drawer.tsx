@@ -308,6 +308,41 @@ function InlineLeadCaptureCard({
   );
 }
 
+const CHAT_STORAGE_KEY = "falah-ai-chat-v1";
+const CHAT_TTL_MS = 24 * 60 * 60 * 1000;
+const CHAT_MAX_MESSAGES = 40;
+
+type StoredChat = {
+  savedAt: number;
+  messages: ChatMessage[];
+  dismissed: Record<string, boolean>;
+};
+
+function loadStoredChat(): StoredChat | null {
+  try {
+    const raw = window.localStorage.getItem(CHAT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as StoredChat;
+    if (
+      !parsed ||
+      typeof parsed.savedAt !== "number" ||
+      Date.now() - parsed.savedAt > CHAT_TTL_MS ||
+      !Array.isArray(parsed.messages) ||
+      !parsed.messages.some((m) => m.role === "user")
+    ) {
+      window.localStorage.removeItem(CHAT_STORAGE_KEY);
+      return null;
+    }
+    return {
+      savedAt: parsed.savedAt,
+      messages: parsed.messages.map((m) => ({ ...m, streaming: false })),
+      dismissed: parsed.dismissed ?? {},
+    };
+  } catch {
+    return null;
+  }
+}
+
 export default function AiConciergeDrawer({
   pathname,
   isOpen,
@@ -318,18 +353,23 @@ export default function AiConciergeDrawer({
   onClose: () => void;
 }) {
   const pageConfig = useMemo(() => getPageGreeting(pathname), [pathname]);
-  const [messages, setMessages] = useState<ChatMessage[]>(() => [
-    {
-      id: "welcome",
-      role: "assistant",
-      content: pageConfig.welcomeMessage,
-    },
-  ]);
+  // Drawer is client-only (ssr: false), so reading storage in the initializer is safe
+  const [restored] = useState<StoredChat | null>(() => loadStoredChat());
+  const [messages, setMessages] = useState<ChatMessage[]>(
+    () =>
+      restored?.messages ?? [
+        {
+          id: "welcome",
+          role: "assistant",
+          content: pageConfig.welcomeMessage,
+        },
+      ],
+  );
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [dismissedLeadIds, setDismissedLeadIds] = useState<
     Record<string, boolean>
-  >({});
+  >(() => restored?.dismissed ?? {});
 
   const drawerRef = useRef<HTMLElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
@@ -344,6 +384,29 @@ export default function AiConciergeDrawer({
         : prev,
     );
   }, [pageConfig.welcomeMessage]);
+
+  // Persist the conversation so refresh / page changes keep the history
+  useEffect(() => {
+    if (busy) return;
+    try {
+      const hasUserMsg = messages.some((m) => m.role === "user");
+      if (!hasUserMsg) {
+        window.localStorage.removeItem(CHAT_STORAGE_KEY);
+        return;
+      }
+      const payload: StoredChat = {
+        savedAt: Date.now(),
+        messages: messages
+          .filter((m) => !(m.role === "assistant" && m.streaming && !m.content))
+          .slice(-CHAT_MAX_MESSAGES)
+          .map((m) => ({ ...m, streaming: false })),
+        dismissed: dismissedLeadIds,
+      };
+      window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // storage full / unavailable — ignore
+    }
+  }, [messages, busy, dismissedLeadIds]);
 
   // Focus input on open, allow Escape to close, and trap wheel scrolling strictly inside the popup
   useEffect(() => {

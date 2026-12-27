@@ -14,6 +14,8 @@ const AiConciergeDrawer = dynamic(
   { ssr: false },
 );
 
+const OPEN_STATE_KEY = "falah-ai-open-v1";
+
 export function AiConciergeOrb() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -26,6 +28,26 @@ export function AiConciergeOrb() {
 
   const greeting = useMemo(() => getPageGreeting(pathname), [pathname]);
 
+  const persistOpen = (value: boolean) => {
+    try {
+      window.sessionStorage.setItem(OPEN_STATE_KEY, value ? "1" : "0");
+    } catch {
+      // storage unavailable (private mode) — ignore
+    }
+  };
+
+  // Restore the open drawer after refresh / full page navigation
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(OPEN_STATE_KEY) === "1") {
+        setHasOpened(true);
+        setOpen(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
   // Hide cleanly while IntroVideoLightbox is playing
   useEffect(() => {
     const onModalState = (e: Event) => {
@@ -33,7 +55,10 @@ export function AiConciergeOrb() {
         (e as CustomEvent<{ open?: boolean }>).detail?.open,
       );
       setHiddenByVideo(isOpen);
-      if (isOpen) setOpen(false);
+      if (isOpen) {
+        setOpen(false);
+        persistOpen(false);
+      }
     };
     window.addEventListener(INTRO_MODAL_STATE_EVENT, onModalState);
     return () =>
@@ -66,6 +91,12 @@ export function AiConciergeOrb() {
     setShowGreeting(false);
     setHasOpened(true);
     setOpen(true);
+    persistOpen(true);
+  };
+
+  const closeDrawer = () => {
+    setOpen(false);
+    persistOpen(false);
   };
 
   const dismissGreeting = () => {
@@ -82,7 +113,7 @@ export function AiConciergeOrb() {
         <AiConciergeDrawer
           pathname={pathname}
           isOpen={open}
-          onClose={() => setOpen(false)}
+          onClose={closeDrawer}
         />
       )}
 
@@ -113,7 +144,7 @@ export function AiConciergeOrb() {
       <button
         type="button"
         className={`aiOrbBtn${open ? " isOpen" : ""}`}
-        onClick={() => (open ? setOpen(false) : openDrawer())}
+        onClick={() => (open ? closeDrawer() : openDrawer())}
         aria-expanded={open}
         aria-label={open ? "Close Falah AI" : undefined}
       >
